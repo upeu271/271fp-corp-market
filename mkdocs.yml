@@ -1,0 +1,65 @@
+site_name: "Fundamentos de Programación"
+site_url: "https://upeu271.github.io/271fp-corp-market/"
+repo_url: "https://github.com/upeu271/271fp-corp-market"
+repo_name: "upeu271/271fp-corp-market"
+docs_dir: docs
+
+nav:
+  - Inicio: index.md
+  - Guía de Proyecto Sello:
+      - Guía del proyecto: proyecto-sello/index.md
+      - Brief técnico: proyecto-sello/brief.md
+      - Producto U1: proyecto-sello/u1-producto.md
+      - Producto U2: proyecto-sello/u2-producto.md
+      - Producto U3 / Producto Final: proyecto-sello/u3-producto.md
+      - Matriz de competencias: proyecto-sello/matriz-competencias.md
+  - Silabos:
+      - Silabo 2026-2: silabo_fp_2026_2.md
+      # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
+      # - Silabo 2027-1: silabo_fp_2027_1.md
+  - "I. Estructuras secuenciales y condicionales":
+      - "S1 - Introducción a la programación": sesiones/S01_Introduccion_Programacion.md
+      - "S2 - Programación secuencial": sesiones/S02_Programacion_Secuencial.md
+      - "S3 - Programación condicional": sesiones/S03_Programacion_Condicional.md
+      - "S4 - Funciones y desarrollo guiado por pruebas": sesiones/S04_Funciones_Desarrollo_Pruebas.md
+      - "S5 - Evaluación de la Unidad I": sesiones/S05_Evaluacion_Unidad_1.md
+  - "II. Estructuras repetitivas y operaciones algorítmicas":
+      - "S6 - Estructuras repetitivas definidas y arreglos unidimensionales": sesiones/S06_Repetitivas_Definidas_Arreglos.md
+      - "S7 - Estructuras repetitivas condicionales y menús": sesiones/S07_Repetitivas_Condicionales_Menus.md
+      - "S8 - Ciclos anidados, recursividad y procesamiento acumulativo": sesiones/S08_Anidados_Recursividad_Acumulativo.md
+      - "S9 - Operaciones con arreglos": sesiones/S09_Operaciones_Arreglos.md
+      - "S10 - Refactorización, optimización y persistencia básica": sesiones/S10_Refactorizacion_Persistencia.md
+      - "S11 - Evaluación de la Unidad II": sesiones/S11_Evaluacion_Unidad_2.md
+  - "III. Estructuras de datos e integración del producto":
+      - "S12 - Estructuras de datos estáticas": sesiones/S12_Estructuras_Estaticas.md
+      - "S13 - Estructuras de datos dinámicas lineales": sesiones/S13_Estructuras_Dinamicas_Lineales.md
+      - "S14 - Estructuras de datos dinámicas no lineales": sesiones/S14_Estructuras_No_Lineales.md
+      - "S15 - Integración de una solución CLI y evaluación de la Unidad III": sesiones/S15_Integracion_Solucion_CLI.md
+      - "S16 - Continuación de la evaluación de la Unidad III": sesiones/S16_Continuacion_Evaluacion.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.magiclink
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+plugins:
+  - search
