@@ -1,0 +1,2804 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271fp-corp-market/sesiones/S09_Operaciones_Arreglos/">
+      
+      
+        <link rel="prev" href="../S08_Anidados_Recursividad_Acumulativo/">
+      
+      
+        <link rel="next" href="../S10_Refactorizacion_Persistencia/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Fundamentos de Programación - S9 - Operaciones con arreglos</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s1-operaciones-con-arreglos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Fundamentos de Programación" class="md-header__button md-logo" aria-label="Fundamentos de Programación" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Fundamentos de Programación
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S9 - Operaciones con arreglos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271fp-corp-market" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271fp-corp-market
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Fundamentos de Programación" class="md-nav__button md-logo" aria-label="Fundamentos de Programación" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Fundamentos de Programación
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271fp-corp-market" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271fp-corp-market
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Proyecto Sello
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guía de Proyecto Sello
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brief técnico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u1-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u3-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U3 / Producto Final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_fp_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Estructuras secuenciales y condicionales
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Estructuras secuenciales y condicionales
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S01_Introduccion_Programacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Introducción a la programación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S02_Programacion_Secuencial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Programación secuencial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S03_Programacion_Condicional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Programación condicional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S04_Funciones_Desarrollo_Pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Funciones y desarrollo guiado por pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S05_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Estructuras repetitivas y operaciones algorítmicas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Estructuras repetitivas y operaciones algorítmicas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S06_Repetitivas_Definidas_Arreglos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Estructuras repetitivas definidas y arreglos unidimensionales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S07_Repetitivas_Condicionales_Menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Estructuras repetitivas condicionales y menús
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S08_Anidados_Recursividad_Acumulativo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Ciclos anidados, recursividad y procesamiento acumulativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Operaciones con arreglos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Operaciones con arreglos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-presentacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Presentación de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-proposito-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Propósito de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-producto-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Producto de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Metodología
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-motivacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Motivación de la sesión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Motivación de la sesión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-caso-el-producto-que-aparecio-dos-veces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 Caso: el producto que apareció dos veces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ubicacion-en-el-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ubicación en el curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-explica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Explica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Explica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-arquitectura-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Arquitectura de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-texto-con-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Texto con String
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-operaciones-sobre-un-arreglo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Operaciones sobre un arreglo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-control-de-duplicados-y-casos-limite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Control de duplicados y casos límite
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aplica-actividad-practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aplica: actividad práctica guiada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Aplica: actividad práctica guiada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-manipular-texto-con-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Manipular texto con String
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-escribir-las-pruebas-del-inventario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Escribir las pruebas del inventario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-registrar-sin-duplicar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Registrar sin duplicar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-consultar-por-codigo-y-por-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Consultar por código y por nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-actualizar-y-eliminar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Actualizar y eliminar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-verificar-los-casos-limite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Verificar los casos límite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-documentar-y-subir-el-avance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Documentar y subir el avance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crea-actividad-autonoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crea: actividad autónoma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crea: actividad autónoma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Actividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-indicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Indicaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Indicaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-estructura-del-informe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 Estructura del informe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-criterios-minimos-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Criterios mínimos de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-preguntas-de-defensa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Preguntas de defensa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliografía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S10_Refactorizacion_Persistencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Refactorización, optimización y persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S11_Evaluacion_Unidad_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 - Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Estructuras de datos e integración del producto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    III. Estructuras de datos e integración del producto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S12_Estructuras_Estaticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 - Estructuras de datos estáticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S13_Estructuras_Dinamicas_Lineales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 - Estructuras de datos dinámicas lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S14_Estructuras_No_Lineales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S14 - Estructuras de datos dinámicas no lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S15_Integracion_Solucion_CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 - Integración de una solución CLI y evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S16_Continuacion_Evaluacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S16 - Continuación de la evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-presentacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Presentación de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-proposito-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Propósito de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-producto-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Producto de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Metodología
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-motivacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Motivación de la sesión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Motivación de la sesión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-caso-el-producto-que-aparecio-dos-veces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 Caso: el producto que apareció dos veces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ubicacion-en-el-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ubicación en el curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-explica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Explica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Explica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-arquitectura-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Arquitectura de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-texto-con-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Texto con String
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-operaciones-sobre-un-arreglo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Operaciones sobre un arreglo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-control-de-duplicados-y-casos-limite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Control de duplicados y casos límite
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aplica-actividad-practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aplica: actividad práctica guiada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Aplica: actividad práctica guiada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-manipular-texto-con-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Manipular texto con String
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-escribir-las-pruebas-del-inventario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Escribir las pruebas del inventario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-registrar-sin-duplicar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Registrar sin duplicar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-consultar-por-codigo-y-por-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Consultar por código y por nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-actualizar-y-eliminar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Actualizar y eliminar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-verificar-los-casos-limite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Verificar los casos límite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-documentar-y-subir-el-avance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Documentar y subir el avance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crea-actividad-autonoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crea: actividad autónoma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crea: actividad autónoma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Actividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-indicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Indicaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Indicaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-estructura-del-informe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 Estructura del informe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-criterios-minimos-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Criterios mínimos de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-preguntas-de-defensa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Preguntas de defensa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliografía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="s1-operaciones-con-arreglos">S1 - Operaciones con arreglos<a class="headerlink" href="#s1-operaciones-con-arreglos" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion">1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 20 min.</p>
+<h3 id="11-presentacion-de-la-sesion">1.1 Presentación de la sesión<a class="headerlink" href="#11-presentacion-de-la-sesion" title="Permanent link">&para;</a></h3>
+<p>Un sistema que solo registra datos no sirve: hay que poder consultarlos, corregirlos y borrarlos, sin duplicar y sin romper nada cuando el arreglo está vacío o lleno. Hoy construyes las operaciones de gestión de tu inventario, y las pruebas que garantizan que funcionan en los casos difíciles.</p>
+<h3 id="12-indice">1.2 Índice<a class="headerlink" href="#12-indice" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Texto con <code>String</code>.</li>
+<li>Consulta y búsqueda en arreglos.</li>
+<li>Actualización y eliminación.</li>
+<li>Control de duplicados y casos límite.</li>
+</ol>
+<h3 id="13-proposito-de-aprendizaje">1.3 Propósito de aprendizaje<a class="headerlink" href="#13-proposito-de-aprendizaje" title="Permanent link">&para;</a></h3>
+<p>Al concluir la clase, estarás en condiciones de:</p>
+<ul>
+<li><strong>Integrar</strong> operaciones de gestión sobre arreglos (consulta, actualización, eliminación y control de duplicados) y <strong>validarlas</strong> con diferentes conjuntos de datos y casos límite.</li>
+</ul>
+<h3 id="14-producto-de-sesion">1.4 Producto de sesión<a class="headerlink" href="#14-producto-de-sesion" title="Permanent link">&para;</a></h3>
+<p>Clase <code>Inventario</code> con las funciones <code>buscarPorCodigo</code>, <code>registrar</code>, <code>actualizarPrecio</code>, <code>eliminar</code> y <code>buscarPorNombre</code>, con 18 pruebas en verde, y el programa <code>TextoProducto</code>.</p>
+<h3 id="15-metodologia">1.5 Metodología<a class="headerlink" href="#15-metodologia" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 1. Metodología de la sesión</strong></p>
+<table>
+<thead>
+<tr>
+<th>Actividades a Realizar en el Periodo</th>
+<th>Orientaciones generales (Orientaciones Metodológicas)</th>
+<th>Material de estudio recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisión previa individual</td>
+<td>Revisar el portafolio de S8 y repasar el registro en arreglos paralelos.</td>
+<td>Guías de las sesiones 6 y 8 y esta guía.</td>
+</tr>
+<tr>
+<td>Clase presencial</td>
+<td>El docente escribe en vivo las pruebas y las funciones; cada estudiante las replica y las adapta a los datos de su proyecto.</td>
+<td>Pasos 3.1 a 3.7 de esta guía.</td>
+</tr>
+<tr>
+<td>Evaluación formativa</td>
+<td>Revisión de las pruebas en verde. La evidencia se completa fuera del aula.</td>
+<td>Indicaciones de entrega (4.3), rúbrica de evaluación (4.6).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
+<h4 id="161-caso-el-producto-que-aparecio-dos-veces">1.6.1 Caso: el producto que apareció dos veces<a class="headerlink" href="#161-caso-el-producto-que-aparecio-dos-veces" title="Permanent link">&para;</a></h4>
+<p>Una tienda registró dos veces el mismo producto: una vez como <code>P01</code> y otra como <code>p01</code>. Cada uno tenía su propio stock y el sistema vendía de los dos. Al contar el almacén, las cifras no coincidían. Al eliminar un producto, además, el programa dejaba un hueco y la lista mostraba un nombre vacío.</p>
+<p><strong>Preguntas de análisis</strong></p>
+<p><strong>Activación de conocimientos previos</strong></p>
+<ol>
+<li>¿Por qué <code>P01</code> y <code>p01</code> pueden ser el mismo producto para una persona y distintos para un programa?</li>
+<li>¿Qué crees que pasa con un arreglo cuando eliminas un elemento del medio?</li>
+</ol>
+<p><strong>Comprensión</strong></p>
+<ol>
+<li>¿Por qué las funciones del inventario reciben los arreglos como parámetros en lugar de usar variables globales?</li>
+<li>¿Qué casos límite debe tener toda operación sobre un arreglo?</li>
+</ol>
+<h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Unidad: U2 - Estructuras repetitivas y operaciones algorítmicas.</li>
+<li>Producto del curso: Proyecto Integrador Final: solución CLI funcional para un problema real y acotado.</li>
+<li>Producto de unidad: Portafolio de Soluciones Modulares y Procesamiento Iterativo de Datos.</li>
+<li>Avance del producto en esta sesión: inventario completo con pruebas de casos límite.</li>
+</ul>
+<p><strong>Figura 1. Roadmap del producto de la unidad</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    N6["S6: Repetitivas y arreglos"]
+    N7["S7: Centinelas y menús"]
+    N8["S8: Anidados y recursividad"]
+    N9["S9: Operaciones con arreglos"]
+    N10["S10: Refactorización y archivos"]
+    N11["S11: Evaluación U2"]
+    N6 --&gt; N7 --&gt; N8 --&gt; N9 --&gt; N10 --&gt; N11
+    classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
+    class N9 today;</code></pre>
+<h2 id="2-explica">2. Explica<a class="headerlink" href="#2-explica" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 25 min.</p>
+<h3 id="21-arquitectura-de-la-sesion">2.1 Arquitectura de la sesión<a class="headerlink" href="#21-arquitectura-de-la-sesion" title="Permanent link">&para;</a></h3>
+<p><strong>Figura 2. Eliminar desplazando los elementos</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    A["Antes: P01 · P02 · P03 · vacío"] --&gt; B["Se elimina P01 (posición 0)"]
+    B --&gt; C["P02 pasa a la posición 0"]
+    C --&gt; D["P03 pasa a la posición 1"]
+    D --&gt; E["Después: P02 · P03 · vacío · vacío"]</code></pre>
+<p>Lectura del diagrama: un arreglo no puede "encoger"; para eliminar un elemento se <strong>desplazan hacia la izquierda</strong> los que le siguen y se reduce el contador de elementos válidos. Las posiciones que quedan al final dejan de usarse.</p>
+<h3 id="22-texto-con-string">2.2 Texto con <code>String</code><a class="headerlink" href="#22-texto-con-string" title="Permanent link">&para;</a></h3>
+<p>Un <code>String</code> es un <strong>objeto</strong> que guarda una secuencia de caracteres. Es <strong>inmutable</strong>: sus métodos no modifican el texto original, devuelven uno nuevo. Para trabajar con nombres y códigos de productos necesitas unos pocos métodos.</p>
+<p><strong>Tabla 2. Métodos de <code>String</code> más usados</strong></p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Para qué sirve</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length()</code></td>
+<td>Cantidad de caracteres</td>
+<td><code>"arroz".length()</code> da <code>5</code></td>
+</tr>
+<tr>
+<td><code>charAt(i)</code></td>
+<td>Carácter en la posición <code>i</code></td>
+<td><code>"arroz".charAt(0)</code> da <code>'a'</code></td>
+</tr>
+<tr>
+<td><code>substring(a, b)</code></td>
+<td>Parte del texto, de <code>a</code> hasta antes de <code>b</code></td>
+<td><code>"arroz".substring(0, 3)</code> da <code>"arr"</code></td>
+</tr>
+<tr>
+<td><code>trim()</code></td>
+<td>Quita espacios al inicio y al final</td>
+<td><code>"  hola ".trim()</code> da <code>"hola"</code></td>
+</tr>
+<tr>
+<td><code>toUpperCase()</code> / <code>toLowerCase()</code></td>
+<td>Cambia a mayúsculas o minúsculas</td>
+<td><code>"Ab".toLowerCase()</code> da <code>"ab"</code></td>
+</tr>
+<tr>
+<td><code>equals(otro)</code></td>
+<td>Compara el contenido, distinguiendo mayúsculas</td>
+<td><code>"A".equals("a")</code> da <code>false</code></td>
+</tr>
+<tr>
+<td><code>equalsIgnoreCase(otro)</code></td>
+<td>Compara sin distinguir mayúsculas</td>
+<td><code>"A".equalsIgnoreCase("a")</code> da <code>true</code></td>
+</tr>
+<tr>
+<td><code>contains(parte)</code></td>
+<td>Indica si contiene una parte</td>
+<td><code>"arroz".contains("rro")</code> da <code>true</code></td>
+</tr>
+<tr>
+<td><code>replace(a, b)</code></td>
+<td>Reemplaza texto</td>
+<td><code>"a-b".replace("-", " ")</code> da <code>"a b"</code></td>
+</tr>
+<tr>
+<td><code>isBlank()</code></td>
+<td>Indica si está vacío o solo tiene espacios</td>
+<td><code>"  ".isBlank()</code> da <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>TextoProducto.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TextoProducto</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// Deja el nombre en un formato único: sin espacios sobrantes y con la primera letra en mayúscula.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">normalizar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">limpio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">.</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">limpio</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">limpio</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">limpio</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">).</span><span class="na">toUpperCase</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpio</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="na">toLowerCase</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"  arroz Extra 5 KG "</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">limpio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="na">trim</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"original    : ["</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"]"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"trim        : ["</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpio</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"]"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"mayúsculas  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpio</span><span class="p">.</span><span class="na">toUpperCase</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"longitud    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpio</span><span class="p">.</span><span class="na">length</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"primer char : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpio</span><span class="p">.</span><span class="na">charAt</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"subcadena   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpio</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"contiene    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="na">toLowerCase</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="s">"extra"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"reemplazar  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpio</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="s">"5 KG"</span><span class="p">,</span><span class="w"> </span><span class="s">"1 kg"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"equalsIgnore: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"ARROZ"</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="s">"arroz"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"equals      : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"ARROZ"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"arroz"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"vacío       : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"   "</span><span class="p">.</span><span class="na">isBlank</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"normalizado : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">normalizar</span><span class="p">(</span><span class="s">"  aRROZ extra  "</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>original    : [  arroz Extra 5 KG ]
+trim        : [arroz Extra 5 KG]
+mayúsculas  : ARROZ EXTRA 5 KG
+longitud    : 16
+primer char : a
+subcadena   : arroz
+contiene    : true
+reemplazar  : arroz Extra 1 kg
+equalsIgnore: true
+equals      : false
+vacío       : true
+normalizado : Arroz extra
+</code></pre></div>
+<p><strong>Regla de oro:</strong> compara el contenido de dos textos con <code>equals</code> o <code>equalsIgnoreCase</code>, <strong>nunca con <code>==</code></strong>. El operador <code>==</code> compara si son el mismo objeto, no si dicen lo mismo. Comprueba también que un texto no sea <code>null</code> antes de llamar a sus métodos, o Java lanzará <code>NullPointerException</code>.</p>
+<h3 id="23-operaciones-sobre-un-arreglo">2.3 Operaciones sobre un arreglo<a class="headerlink" href="#23-operaciones-sobre-un-arreglo" title="Permanent link">&para;</a></h3>
+<p>Gestionar los datos significa poder <strong>registrar</strong>, <strong>consultar</strong>, <strong>actualizar</strong> y <strong>eliminar</strong> elementos. Con arreglos paralelos y un contador de elementos válidos, cada operación tiene una forma.</p>
+<p><strong>Tabla 3. Operaciones sobre un arreglo</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Cómo se hace</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registrar</td>
+<td>Agregar en la posición <code>cantidad</code> y aumentarla</td>
+<td>La nueva cantidad</td>
+</tr>
+<tr>
+<td>Consultar</td>
+<td>Recorrer hasta encontrar el dato</td>
+<td>La posición, o <code>-1</code></td>
+</tr>
+<tr>
+<td>Actualizar</td>
+<td>Buscar la posición y cambiar el valor</td>
+<td><code>true</code> o <code>false</code></td>
+</tr>
+<tr>
+<td>Eliminar</td>
+<td>Buscar, desplazar a la izquierda y reducir la cantidad</td>
+<td>La nueva cantidad</td>
+</tr>
+</tbody>
+</table>
+<p>Estas funciones <strong>no usan variables globales</strong>: reciben los arreglos y la cantidad como parámetros y devuelven lo que cambió. Por eso se pueden probar.</p>
+<h3 id="24-control-de-duplicados-y-casos-limite">2.4 Control de duplicados y casos límite<a class="headerlink" href="#24-control-de-duplicados-y-casos-limite" title="Permanent link">&para;</a></h3>
+<p>Un <strong>duplicado</strong> es un dato que debería ser único y aparece dos veces, como un código de producto repetido. El control se hace <strong>antes</strong> de registrar: se busca el código y, si ya existe, se rechaza. Los <strong>casos límite</strong> de una operación sobre arreglos son siempre los mismos: arreglo vacío, arreglo lleno, primera posición, última posición y dato inexistente.</p>
+<p><strong>Tabla 4. Qué devuelve cada función de <code>Inventario</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Éxito</th>
+<th>Falla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>buscarPorCodigo</code></td>
+<td>La posición</td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td><code>registrar</code></td>
+<td>La nueva cantidad</td>
+<td><code>-1</code> si el código existe, <code>-2</code> si no hay espacio</td>
+</tr>
+<tr>
+<td><code>actualizarPrecio</code></td>
+<td><code>true</code></td>
+<td><code>false</code> si el código no existe o el precio es negativo</td>
+</tr>
+<tr>
+<td><code>eliminar</code></td>
+<td>La nueva cantidad</td>
+<td><code>-1</code> si el código no existe</td>
+</tr>
+<tr>
+<td><code>buscarPorNombre</code></td>
+<td>Cuántos encontró</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>Inventario.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Inventario</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// Devuelve la posición del producto con ese código, o -1 si no existe.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">buscarPorCodigo</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cantidad</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">codigos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="n">codigo</span><span class="p">.</span><span class="na">trim</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Devuelve la nueva cantidad de productos, -1 si el código ya existe o -2 si no hay espacio.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">registrar</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span>
+<span class="w">                                </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">precio</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">stock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">buscarPorCodigo</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">codigo</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cantidad</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">codigos</span><span class="p">.</span><span class="na">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">codigos</span><span class="o">[</span><span class="n">cantidad</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">codigo</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">toUpperCase</span><span class="p">();</span>
+<span class="w">        </span><span class="n">nombres</span><span class="o">[</span><span class="n">cantidad</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">        </span><span class="n">precios</span><span class="o">[</span><span class="n">cantidad</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precio</span><span class="p">;</span>
+<span class="w">        </span><span class="n">stocks</span><span class="o">[</span><span class="n">cantidad</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stock</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">cantidad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">actualizarPrecio</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">nuevoPrecio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">posicion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buscarPorCodigo</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">codigo</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">posicion</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nuevoPrecio</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">precios</span><span class="o">[</span><span class="n">posicion</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevoPrecio</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Elimina desplazando a la izquierda los elementos que siguen. Devuelve la nueva cantidad o -1 si no existe.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">eliminar</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">posicion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buscarPorCodigo</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">codigo</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">posicion</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">posicion</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cantidad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">codigos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">codigos</span><span class="o">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="p">;</span>
+<span class="w">            </span><span class="n">nombres</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombres</span><span class="o">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="p">;</span>
+<span class="w">            </span><span class="n">precios</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precios</span><span class="o">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="p">;</span>
+<span class="w">            </span><span class="n">stocks</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stocks</span><span class="o">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">codigos</span><span class="o">[</span><span class="n">cantidad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">        </span><span class="n">nombres</span><span class="o">[</span><span class="n">cantidad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">        </span><span class="n">precios</span><span class="o">[</span><span class="n">cantidad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">stocks</span><span class="o">[</span><span class="n">cantidad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">cantidad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Busca por parte del nombre, sin distinguir mayúsculas. Llena 'resultados' con las posiciones y devuelve cuántas halló.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">buscarPorNombre</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">resultados</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">buscado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">toLowerCase</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">encontrados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cantidad</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nombres</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">toLowerCase</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">buscado</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">resultados</span><span class="o">[</span><span class="n">encontrados</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">                </span><span class="n">encontrados</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">encontrados</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="3-aplica-actividad-practica-guiada">3. Aplica: actividad práctica guiada<a class="headerlink" href="#3-aplica-actividad-practica-guiada" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 2h.</p>
+<p><strong>Actividad:</strong> construcción del inventario del <code>market</code>: consulta, actualización, eliminación y control de duplicados, con pruebas (Producto de la sesión en 1.4).</p>
+<p><strong>Propósito de la actividad:</strong> integrar las operaciones de gestión sobre arreglos y comprobarlas con conjuntos de datos y casos límite.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
+<p><strong>Actividades para realizar:</strong></p>
+<ul>
+<li><strong>3.1</strong> Manipular texto con <code>String</code>.</li>
+<li><strong>3.2</strong> Escribir las pruebas del inventario.</li>
+<li><strong>3.3</strong> Registrar sin duplicar.</li>
+<li><strong>3.4</strong> Consultar por código y por nombre.</li>
+<li><strong>3.5</strong> Actualizar y eliminar.</li>
+<li><strong>3.6</strong> Verificar los casos límite.</li>
+<li><strong>3.7</strong> Documentar y subir el avance.</li>
+</ul>
+<h3 id="31-manipular-texto-con-string">3.1 Manipular texto con <code>String</code><a class="headerlink" href="#31-manipular-texto-con-string" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> que <code>Arroz</code>, <code>arroz</code> y <code>ARROZ</code> se reconozcan como el mismo nombre. Ejecuta <code>TextoProducto.java</code> (2.2) y predice cada línea antes de ver la salida. Escribe dos funciones nuevas: <code>esVacio(String)</code> y <code>contarVocales(String)</code>.</p>
+<p><strong>Producto del paso:</strong> las funciones nuevas con tres casos de prueba cada una.</p>
+<p><strong>Error frecuente:</strong> <code>texto == "arroz"</code> da <code>false</code> aunque ambos digan lo mismo. Usa <code>equals</code> o <code>equalsIgnoreCase</code>.</p>
+<h3 id="32-escribir-las-pruebas-del-inventario">3.2 Escribir las pruebas del inventario<a class="headerlink" href="#32-escribir-las-pruebas-del-inventario" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> fijar el comportamiento esperado antes de programarlo. Las pruebas cubren las cuatro operaciones y los casos límite de 2.4.</p>
+<p><strong><code>InventarioTest.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InventarioTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">codigos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">nombres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">precios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">double</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">stocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="c1">// registrar</span>
+<span class="w">        </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"p01"</span><span class="p">,</span><span class="w"> </span><span class="s">"Teclado mecánico"</span><span class="p">,</span><span class="w"> </span><span class="mf">180.50</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"registrar el primero"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"el código se guarda en mayúsculas"</span><span class="p">,</span><span class="w"> </span><span class="s">"P01"</span><span class="p">,</span><span class="w"> </span><span class="n">codigos</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mouse óptico"</span><span class="p">,</span><span class="w"> </span><span class="mf">45.00</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
+<span class="w">        </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P03"</span><span class="p">,</span><span class="w"> </span><span class="s">"Cuaderno A4"</span><span class="p">,</span><span class="w"> </span><span class="mf">8.90</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"tres productos registrados"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"código duplicado se rechaza"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="n">Inventario</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"p01"</span><span class="p">,</span><span class="w"> </span><span class="s">"Otro"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"sin espacio se rechaza"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                </span><span class="n">Inventario</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P04"</span><span class="p">,</span><span class="w"> </span><span class="s">"Otro"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+
+<span class="w">        </span><span class="c1">// consultar</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"buscar p02 sin importar mayúsculas"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">buscarPorCodigo</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"p02"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"buscar un código que no existe"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">buscarPorCodigo</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P99"</span><span class="p">));</span>
+<span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">halladas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"buscar por parte del nombre"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">buscarPorNombre</span><span class="p">(</span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"ECLA"</span><span class="p">,</span><span class="w"> </span><span class="n">halladas</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"posición hallada por nombre"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">halladas</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"nombre que no existe"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">buscarPorNombre</span><span class="p">(</span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"zapato"</span><span class="p">,</span><span class="w"> </span><span class="n">halladas</span><span class="p">));</span>
+
+<span class="w">        </span><span class="c1">// actualizar</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"actualizar precio existente"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">actualizarPrecio</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"el precio cambió"</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"actualizar un código que no existe"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">actualizarPrecio</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P99"</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"precio negativo se rechaza"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">actualizarPrecio</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">));</span>
+
+<span class="w">        </span><span class="c1">// eliminar</span>
+<span class="w">        </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">eliminar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P02"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"eliminar el del medio"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"el siguiente ocupa su lugar"</span><span class="p">,</span><span class="w"> </span><span class="s">"P03"</span><span class="p">,</span><span class="w"> </span><span class="n">codigos</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"la última posición queda vacía"</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">codigos</span><span class="o">[</span><span class="mi">2</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"eliminar un código que no existe"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">eliminar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P99"</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">resumen</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">javac</span> <span class="n">-d</span> <span class="n">out</span> <span class="n">Pruebas</span><span class="p">.</span><span class="n">java</span> <span class="n">Inventario</span><span class="p">.</span><span class="n">java</span> <span class="n">InventarioTest</span><span class="p">.</span><span class="n">java</span>
+<span class="n">java</span> <span class="n">-cp</span> <span class="n">out</span> <span class="n">InventarioTest</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>OK    registrar el primero
+OK    el código se guarda en mayúsculas
+OK    tres productos registrados
+   ...
+18 de 18 pruebas correctas
+</code></pre></div>
+<p><strong>Producto del paso:</strong> las 18 pruebas correctas.</p>
+<h3 id="33-registrar-sin-duplicar">3.3 Registrar sin duplicar<a class="headerlink" href="#33-registrar-sin-duplicar" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> que el mismo código no entre dos veces ni se desborde el arreglo. La función <code>registrar</code> busca primero y recién después guarda; devuelve valores distintos para cada falla, de modo que el menú pueda mostrar el mensaje correcto.</p>
+<p><strong>Producto del paso:</strong> las pruebas de <code>registrar</code> en verde.</p>
+<p><strong>Error frecuente:</strong> registrar sin verificar la capacidad: <code>ArrayIndexOutOfBoundsException</code>. La función compara <code>cantidad</code> con <code>codigos.length</code> antes de guardar. El duplicado se revisa <strong>primero</strong>: si el código ya existe, ese es el aviso más útil aunque además no quede espacio.</p>
+<h3 id="34-consultar-por-codigo-y-por-nombre">3.4 Consultar por código y por nombre<a class="headerlink" href="#34-consultar-por-codigo-y-por-nombre" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> hallar un producto aunque el cajero escriba parte del nombre o cambie las mayúsculas. La consulta por código compara con <code>equalsIgnoreCase</code>; la consulta por nombre usa <code>contains</code> sobre el texto en minúsculas y puede devolver <strong>varios</strong> resultados, por eso llena un arreglo de posiciones y devuelve cuántas halló.</p>
+<p><strong>Producto del paso:</strong> las consultas de <code>P02</code>, <code>ECLA</code> y <code>zapato</code> ejecutadas con sus resultados.</p>
+<h3 id="35-actualizar-y-eliminar">3.5 Actualizar y eliminar<a class="headerlink" href="#35-actualizar-y-eliminar" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
+<p><strong>Necesidad:</strong> cambiar el precio de un producto y quitar uno que ya no se vende. Para comprobar visualmente el desplazamiento, ejecuta la demostración:</p>
+<p><strong><code>InventarioDemo.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InventarioDemo</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">mostrar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">titulo</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">titulo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" ("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">cantidad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" productos)"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cantidad</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"  %-4s %-18s %8.2f %5d%n"</span><span class="p">,</span><span class="w"> </span><span class="n">codigos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">java</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">Locale</span><span class="p">.</span><span class="na">setDefault</span><span class="p">(</span><span class="n">java</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">Locale</span><span class="p">.</span><span class="na">US</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">codigos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[</span><span class="mi">10</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">nombres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[</span><span class="mi">10</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">precios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">double</span><span class="o">[</span><span class="mi">10</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">stocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[</span><span class="mi">10</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P01"</span><span class="p">,</span><span class="w"> </span><span class="s">"Teclado mecánico"</span><span class="p">,</span><span class="w"> </span><span class="mf">180.50</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">);</span>
+<span class="w">        </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mouse óptico"</span><span class="p">,</span><span class="w"> </span><span class="mf">45.00</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
+<span class="w">        </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P03"</span><span class="p">,</span><span class="w"> </span><span class="s">"Cuaderno A4"</span><span class="p">,</span><span class="w"> </span><span class="mf">8.90</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">);</span>
+<span class="w">        </span><span class="n">mostrar</span><span class="p">(</span><span class="s">"Después de registrar"</span><span class="p">,</span><span class="w"> </span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">Inventario</span><span class="p">.</span><span class="na">actualizarPrecio</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="mf">49.90</span><span class="p">);</span>
+<span class="w">        </span><span class="n">mostrar</span><span class="p">(</span><span class="s">"Después de actualizar P02"</span><span class="p">,</span><span class="w"> </span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventario</span><span class="p">.</span><span class="na">eliminar</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="s">"P01"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">mostrar</span><span class="p">(</span><span class="s">"Después de eliminar P01"</span><span class="p">,</span><span class="w"> </span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="n">precios</span><span class="p">,</span><span class="w"> </span><span class="n">stocks</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>Después de registrar (3 productos)
+  P01  Teclado mecánico     180.50    25
+  P02  Mouse óptico          45.00    60
+  P03  Cuaderno A4            8.90   120
+Después de actualizar P02 (3 productos)
+  P01  Teclado mecánico     180.50    25
+  P02  Mouse óptico          49.90    60
+  P03  Cuaderno A4            8.90   120
+Después de eliminar P01 (2 productos)
+  P02  Mouse óptico          49.90    60
+  P03  Cuaderno A4            8.90   120
+</code></pre></div>
+<p><strong>Producto del paso:</strong> la demostración ejecutada y una explicación del desplazamiento al eliminar <code>P01</code>.</p>
+<p><strong>Error frecuente:</strong> eliminar y no reducir la cantidad. El producto "eliminado" seguiría apareciendo en el listado porque el programa recorre hasta <code>cantidad</code>.</p>
+<h3 id="36-verificar-los-casos-limite">3.6 Verificar los casos límite<a class="headerlink" href="#36-verificar-los-casos-limite" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Tabla 5. Casos de prueba por operación</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Caso límite</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registrar</td>
+<td>Arreglo lleno</td>
+<td><code>-2</code> y no se guarda</td>
+</tr>
+<tr>
+<td>Registrar</td>
+<td>Código repetido con otras mayúsculas</td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td>Consultar</td>
+<td>Arreglo vacío</td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td>Eliminar</td>
+<td>Primer elemento</td>
+<td>Los demás se desplazan</td>
+</tr>
+<tr>
+<td>Eliminar</td>
+<td>Último elemento</td>
+<td>Solo baja la cantidad</td>
+</tr>
+<tr>
+<td>Eliminar</td>
+<td>Código inexistente</td>
+<td><code>-1</code> y nada cambia</td>
+</tr>
+</tbody>
+</table>
+<p>Agrega a <code>InventarioTest.java</code> los casos de esta tabla que todavía no estén (arreglo vacío y eliminar el primero y el último) y comprueba que pasan.</p>
+<p><strong>Producto del paso:</strong> pruebas de al menos tres casos límite nuevos, en verde.</p>
+<p><strong>Reto para quien termina antes</strong> (elige uno; no está resuelto en la guía):</p>
+<ol>
+<li>Agrega <code>ajustarStock(codigo, variacion)</code> que no permita un stock negativo.</li>
+<li>Agrega <code>productoMasCaro(...)</code> y <code>productosBajoStock(...)</code>.</li>
+<li>Ordena el inventario por precio sin perder la relación entre los cuatro arreglos.</li>
+</ol>
+<h3 id="37-documentar-y-subir-el-avance">3.7 Documentar y subir el avance<a class="headerlink" href="#37-documentar-y-subir-el-avance" title="Permanent link">&para;</a></h3>
+<p>Guarda los archivos en <code>portafolio/u2/nivel3-avanzado/</code>, con un <code>README.md</code> que explique cómo compilar y ejecutar las pruebas.</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">add</span> <span class="p">.</span>
+<span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">"S9: inventario con consulta, actualizacion, eliminacion y duplicados"</span>
+<span class="n">git</span> <span class="n">tag</span> <span class="n">s09</span>
+<span class="n">git</span> <span class="n">push</span> <span class="n">origin</span> <span class="n">main</span> <span class="p">-</span><span class="n">-tags</span>
+</code></pre></div>
+<p><strong>Producto del paso:</strong> portafolio actualizado con la etiqueta <code>s09</code>.</p>
+<p><strong>Evidencia de aprendizaje:</strong> funciones del inventario con sus pruebas en verde, incluida la tabla de casos límite, y la demostración del desplazamiento al eliminar.</p>
+<h2 id="4-crea-actividad-autonoma">4. Crea: actividad autónoma<a class="headerlink" href="#4-crea-actividad-autonoma" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 3h fuera del aula.</p>
+<h3 id="41-actividad">4.1 Actividad<a class="headerlink" href="#41-actividad" title="Permanent link">&para;</a></h3>
+<p>Construye el <strong>inventario de tu proyecto</strong> con sus cuatro operaciones (registrar, consultar, actualizar y eliminar) y control de duplicados, usando funciones que reciban los arreglos como parámetros. Entrega el código, las pruebas con al menos <strong>tres casos límite</strong> por operación y la salida de su ejecución.</p>
+<p>Además, resuelve <strong>dos ejercicios</strong> del banco siguiente.</p>
+<p><strong>Tabla 6. Banco de ejercicios con texto y arreglos</strong></p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Ejercicio</th>
+<th>Idea clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Contar las vocales de una palabra</td>
+<td>Recorrer un <code>String</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Verificar si una palabra es un palíndromo</td>
+<td>Comparar extremos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Eliminar los espacios de una frase</td>
+<td><code>replace</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mostrar el primer y el último carácter de un nombre</td>
+<td><code>charAt</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Quitar duplicados de un arreglo de enteros</td>
+<td>Búsqueda dentro de un ciclo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Insertar un elemento en una posición dada, desplazando a la derecha</td>
+<td>Inverso de eliminar</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Rotar un arreglo una posición a la izquierda</td>
+<td>Desplazamiento</td>
+</tr>
+</tbody>
+</table>
+<p>Tu inventario debe trabajar con <strong>al menos tres datos por registro</strong> del dominio de tu proyecto (por ejemplo, código, nombre, precio, stock, categoría).</p>
+<h3 id="42-proposito">4.2 Propósito<a class="headerlink" href="#42-proposito" title="Permanent link">&para;</a></h3>
+<p>Demostrar que puedes gestionar los datos de tu proyecto con funciones probadas, incluidos los casos difíciles.</p>
+<p>Esta actividad autónoma se desarrolla sobre el proyecto de fin de ciclo del equipo. El producto de la unidad se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del proyecto.</p>
+<h3 id="43-indicaciones">4.3 Indicaciones<a class="headerlink" href="#43-indicaciones" title="Permanent link">&para;</a></h3>
+<p>Entrega un PDF con el siguiente nombre:</p>
+<div class="highlight"><pre><span></span><code>S09_ApellidoNombre.pdf
+</code></pre></div>
+<p>Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.</p>
+<h4 id="431-estructura-del-informe">4.3.1 Estructura del informe<a class="headerlink" href="#431-estructura-del-informe" title="Permanent link">&para;</a></h4>
+<p><strong>Datos del estudiante:</strong> nombre, equipo, sesión, rol o aporte realizado, link de GitHub.</p>
+<p><strong>Evidencia técnica:</strong> capturas o salidas de consola con una breve explicación, organizadas en los mismos bloques de la rúbrica (4.6).</p>
+<p><strong>Error o hallazgo:</strong> un error real diagnosticado.</p>
+<p><strong>Reflexión técnica breve</strong> (5 a 8 líneas):</p>
+<div class="highlight"><pre><span></span><code>¿Qué caso límite habías olvidado y qué prueba lo descubrió?
+</code></pre></div>
+<p><strong>Anexo: Feedback de la sesión</strong> (última hoja del PDF)</p>
+<ol>
+<li>¿Cuál es el aprendizaje más importante que te llevas de la clase de hoy?</li>
+<li>¿Qué punto de la clase te resultó más confuso o te dejó con dudas?</li>
+<li>¿Tienes alguna pregunta que te gustaría que sea respondida la siguiente clase?</li>
+<li>Sobre tu nivel de comprensión: ¡Entendido! / Más o menos / Necesito ayuda.</li>
+<li>¿Cómo puedo ayudarte a comprender mejor el tema?</li>
+<li>¿Cómo te autoevaluarías? Muy comprometido/a / Comprometido/a / Poco comprometido/a.</li>
+<li>Mi satisfacción con la clase fue... (del 1 al 10).</li>
+</ol>
+<h3 id="44-criterios-minimos-de-aceptacion">4.4 Criterios mínimos de aceptación<a class="headerlink" href="#44-criterios-minimos-de-aceptacion" title="Permanent link">&para;</a></h3>
+<ul>
+<li>El archivo respeta el nombre solicitado.</li>
+<li>El inventario del proyecto tiene las cuatro operaciones como funciones con parámetros y retornos.</li>
+<li>El registro rechaza duplicados y controla la capacidad.</li>
+<li>Cada operación tiene pruebas con al menos tres casos límite.</li>
+<li>Se usan métodos de <code>String</code> para comparar sin distinguir mayúsculas.</li>
+<li>Dos ejercicios del banco están resueltos.</li>
+<li>Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.</li>
+<li>Incluye un error o hallazgo, la reflexión y el Anexo de feedback.</li>
+</ul>
+<h3 id="45-preguntas-de-defensa">4.5 Preguntas de defensa<a class="headerlink" href="#45-preguntas-de-defensa" title="Permanent link">&para;</a></h3>
+<ol>
+<li>¿Cómo evitas que un código se registre dos veces?</li>
+<li>¿Qué hace tu función <code>eliminar</code> con los elementos que siguen?</li>
+<li>¿Por qué comparas con <code>equalsIgnoreCase</code> y no con <code>==</code>?</li>
+<li>¿Qué devuelve <code>registrar</code> en cada falla y para qué sirve?</li>
+<li>Elimina en vivo el primer elemento de tu inventario y explica qué ocurre.</li>
+</ol>
+<h3 id="46-rubrica-de-evaluacion">4.6 Rúbrica de evaluación<a class="headerlink" href="#46-rubrica-de-evaluacion" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 7. Rúbrica de evaluación</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Peso (%)</th>
+<th>A (20 pts)</th>
+<th>B (15 pts)</th>
+<th>C (10 pts)</th>
+<th>D (5 pts)</th>
+<th style="text-align: right;">Nivel obtenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Operaciones de gestión sobre arreglos*</td>
+<td style="text-align: right;">25</td>
+<td>Registro, consulta, actualización y eliminación funcionan y devuelven valores claros.</td>
+<td>Las cuatro operaciones funcionan con un caso sin cubrir.</td>
+<td>Alguna operación falla en un caso.</td>
+<td>No implementa las operaciones.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>2. Control de duplicados y capacidad*</td>
+<td style="text-align: right;">25</td>
+<td>Rechaza duplicados y controla el espacio con códigos de retorno distintos.</td>
+<td>Controla uno de los dos de forma completa.</td>
+<td>El control falla en algún caso.</td>
+<td>No controla duplicados.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>3. Pruebas y casos límite*</td>
+<td style="text-align: right;">25</td>
+<td>Pruebas con vacío, lleno, primero, último e inexistente, todas en verde.</td>
+<td>Pruebas correctas con casos límite parciales.</td>
+<td>Solo pruebas de casos normales.</td>
+<td>No hay pruebas.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>4. Uso de <code>String</code> y organización*</td>
+<td style="text-align: right;">25</td>
+<td>Compara texto correctamente y organiza el código en funciones sin estado global.</td>
+<td>Uso correcto con detalles menores.</td>
+<td>Compara con <code>==</code> o usa estado global.</td>
+<td>No usa funciones.</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>* Agregado manual (el criterio no es cita literal del sílabo).</p>
+<p>Nota final = suma de (<code>Peso</code> / 100 × <code>Puntos del nivel obtenido</code>) = ____ / 20.</p>
+<p>Para usar la rúbrica con IA, solicita:</p>
+<div class="highlight"><pre><span></span><code>Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
+Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
+</code></pre></div>
+<h2 id="5-cierre">5. Cierre<a class="headerlink" href="#5-cierre" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 5 min.</p>
+<p><strong>Resumen breve:</strong> tu inventario ya registra, consulta, actualiza y elimina, sin duplicar y con pruebas para los casos límite.</p>
+<p><strong>Dinámica participativa:</strong> en una ronda, cada estudiante dice un caso límite que su inventario debe resolver.</p>
+<p><strong>Metacognición:</strong> ¿qué prueba te salvó de un error que no habías previsto?</p>
+<p><strong>Proyección:</strong> en S10 mejorarás la estructura del código, medirás su eficiencia y guardarás los datos en un archivo.</p>
+<h2 id="bibliografia">Bibliografía<a class="headerlink" href="#bibliografia" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Joyanes Aguilar, L. (2020). <em>Fundamentos de programación: algoritmos, estructura de datos y objetos</em> (5.ª ed.). McGraw-Hill.</li>
+<li>Oracle. (s. f.). <em>Java Platform, Standard Edition 21 documentation</em>. <a href="https://docs.oracle.com/en/java/javase/21/">https://docs.oracle.com/en/java/javase/21/</a></li>
+<li>Condori Coaquira, A. R. (2026). <em>Java Programming Basics 5: la clase String</em> [Diapositivas del curso]. Universidad Peruana Unión.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2975 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271fp-corp-market/sesiones/S08_Anidados_Recursividad_Acumulativo/">
+      
+      
+        <link rel="prev" href="../S07_Repetitivas_Condicionales_Menus/">
+      
+      
+        <link rel="next" href="../S09_Operaciones_Arreglos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Fundamentos de Programación - S8 - Ciclos anidados, recursividad y procesamiento acumulativo</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s1-ciclos-anidados-recursividad-y-procesamiento-acumulativo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Fundamentos de Programación" class="md-header__button md-logo" aria-label="Fundamentos de Programación" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Fundamentos de Programación
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S8 - Ciclos anidados, recursividad y procesamiento acumulativo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271fp-corp-market" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271fp-corp-market
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Fundamentos de Programación" class="md-nav__button md-logo" aria-label="Fundamentos de Programación" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Fundamentos de Programación
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271fp-corp-market" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271fp-corp-market
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Proyecto Sello
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guía de Proyecto Sello
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brief técnico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u1-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u3-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U3 / Producto Final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_fp_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Estructuras secuenciales y condicionales
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Estructuras secuenciales y condicionales
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S01_Introduccion_Programacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Introducción a la programación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S02_Programacion_Secuencial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Programación secuencial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S03_Programacion_Condicional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Programación condicional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S04_Funciones_Desarrollo_Pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Funciones y desarrollo guiado por pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S05_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Estructuras repetitivas y operaciones algorítmicas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Estructuras repetitivas y operaciones algorítmicas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S06_Repetitivas_Definidas_Arreglos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Estructuras repetitivas definidas y arreglos unidimensionales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S07_Repetitivas_Condicionales_Menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Estructuras repetitivas condicionales y menús
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Ciclos anidados, recursividad y procesamiento acumulativo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Ciclos anidados, recursividad y procesamiento acumulativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-presentacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Presentación de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-proposito-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Propósito de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-producto-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Producto de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Metodología
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-motivacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Motivación de la sesión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Motivación de la sesión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-caso-buscar-una-aguja-entre-cincuenta-mil-productos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 Caso: buscar una aguja entre cincuenta mil productos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ubicacion-en-el-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ubicación en el curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-explica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Explica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Explica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-arquitectura-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Arquitectura de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ciclos-anidados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Ciclos anidados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-procesamiento-acumulativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Procesamiento acumulativo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-busqueda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Búsqueda
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-ordenamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Ordenamiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-recursividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Recursividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aplica-actividad-practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aplica: actividad práctica guiada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Aplica: actividad práctica guiada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-recorrer-con-ciclos-anidados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Recorrer con ciclos anidados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-calcular-totales-promedios-maximos-y-minimos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Calcular totales, promedios, máximos y mínimos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-buscar-un-dato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Buscar un dato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-ordenar-un-arreglo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Ordenar un arreglo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-resolver-con-recursividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Resolver con recursividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-comparar-la-iteracion-y-la-recursividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Comparar la iteración y la recursividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-documentar-y-subir-el-avance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Documentar y subir el avance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crea-actividad-autonoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crea: actividad autónoma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crea: actividad autónoma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Actividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-indicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Indicaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Indicaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-estructura-del-informe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 Estructura del informe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-criterios-minimos-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Criterios mínimos de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-preguntas-de-defensa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Preguntas de defensa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliografía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S09_Operaciones_Arreglos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Operaciones con arreglos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S10_Refactorizacion_Persistencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Refactorización, optimización y persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S11_Evaluacion_Unidad_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 - Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Estructuras de datos e integración del producto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    III. Estructuras de datos e integración del producto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S12_Estructuras_Estaticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 - Estructuras de datos estáticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S13_Estructuras_Dinamicas_Lineales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 - Estructuras de datos dinámicas lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S14_Estructuras_No_Lineales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S14 - Estructuras de datos dinámicas no lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S15_Integracion_Solucion_CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 - Integración de una solución CLI y evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S16_Continuacion_Evaluacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S16 - Continuación de la evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-presentacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Presentación de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-proposito-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Propósito de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-producto-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Producto de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Metodología
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-motivacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Motivación de la sesión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Motivación de la sesión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-caso-buscar-una-aguja-entre-cincuenta-mil-productos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 Caso: buscar una aguja entre cincuenta mil productos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ubicacion-en-el-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ubicación en el curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-explica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Explica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Explica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-arquitectura-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Arquitectura de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ciclos-anidados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Ciclos anidados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-procesamiento-acumulativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Procesamiento acumulativo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-busqueda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Búsqueda
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-ordenamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Ordenamiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-recursividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Recursividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aplica-actividad-practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aplica: actividad práctica guiada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Aplica: actividad práctica guiada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-recorrer-con-ciclos-anidados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Recorrer con ciclos anidados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-calcular-totales-promedios-maximos-y-minimos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Calcular totales, promedios, máximos y mínimos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-buscar-un-dato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Buscar un dato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-ordenar-un-arreglo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Ordenar un arreglo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-resolver-con-recursividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Resolver con recursividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-comparar-la-iteracion-y-la-recursividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Comparar la iteración y la recursividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-documentar-y-subir-el-avance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Documentar y subir el avance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crea-actividad-autonoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crea: actividad autónoma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crea: actividad autónoma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Actividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-indicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Indicaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Indicaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-estructura-del-informe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 Estructura del informe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-criterios-minimos-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Criterios mínimos de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-preguntas-de-defensa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Preguntas de defensa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliografía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="s1-ciclos-anidados-recursividad-y-procesamiento-acumulativo">S1 - Ciclos anidados, recursividad y procesamiento acumulativo<a class="headerlink" href="#s1-ciclos-anidados-recursividad-y-procesamiento-acumulativo" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion">1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 20 min.</p>
+<h3 id="11-presentacion-de-la-sesion">1.1 Presentación de la sesión<a class="headerlink" href="#11-presentacion-de-la-sesion" title="Permanent link">&para;</a></h3>
+<p>Cuando una tienda tiene cinco productos, cualquier forma de buscarlos sirve. Con cincuenta mil, la forma de buscar y ordenar decide si la respuesta llega en un instante o en minutos. Hoy aprendes los algoritmos básicos para consultar y procesar datos, y una forma elegante de pensar: la recursividad.</p>
+<h3 id="12-indice">1.2 Índice<a class="headerlink" href="#12-indice" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Ciclos anidados.</li>
+<li>Procesamiento acumulativo: totales, promedios, máximos y mínimos.</li>
+<li>Algoritmos de búsqueda y ordenamiento.</li>
+<li>Recursividad.</li>
+</ol>
+<h3 id="13-proposito-de-aprendizaje">1.3 Propósito de aprendizaje<a class="headerlink" href="#13-proposito-de-aprendizaje" title="Permanent link">&para;</a></h3>
+<p>Al concluir la clase, estarás en condiciones de:</p>
+<ul>
+<li><strong>Implementar</strong> funciones probadas de búsqueda, ordenamiento y procesamiento acumulativo, y <strong>resolver</strong> un algoritmo recursivo guiado, comparándolo con su versión iterativa.</li>
+</ul>
+<h3 id="14-producto-de-sesion">1.4 Producto de sesión<a class="headerlink" href="#14-producto-de-sesion" title="Permanent link">&para;</a></h3>
+<p>Funciones <code>Estadisticas</code>, <code>Busqueda</code>, <code>Ordenamiento</code> y <code>Recursividad</code>, cada una con sus pruebas ejecutadas, y la comparación de tiempos entre iteración y recursividad.</p>
+<h3 id="15-metodologia">1.5 Metodología<a class="headerlink" href="#15-metodologia" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 1. Metodología de la sesión</strong></p>
+<table>
+<thead>
+<tr>
+<th>Actividades a Realizar en el Periodo</th>
+<th>Orientaciones generales (Orientaciones Metodológicas)</th>
+<th>Material de estudio recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisión previa individual</td>
+<td>Revisar el portafolio de S7 y repasar el uso de arreglos y funciones.</td>
+<td>Guías de las sesiones 4 y 6 y esta guía.</td>
+</tr>
+<tr>
+<td>Clase presencial</td>
+<td>El docente escribe en vivo las pruebas y los algoritmos; cada estudiante los replica y los adapta a los datos de su proyecto.</td>
+<td>Pasos 3.1 a 3.7 de esta guía.</td>
+</tr>
+<tr>
+<td>Evaluación formativa</td>
+<td>Revisión de las pruebas en verde. La evidencia se completa fuera del aula.</td>
+<td>Indicaciones de entrega (4.3), rúbrica de evaluación (4.6).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
+<h4 id="161-caso-buscar-una-aguja-entre-cincuenta-mil-productos">1.6.1 Caso: buscar una aguja entre cincuenta mil productos<a class="headerlink" href="#161-caso-buscar-una-aguja-entre-cincuenta-mil-productos" title="Permanent link">&para;</a></h4>
+<p>Un mayorista tenía un catálogo de cincuenta mil productos y buscaba cada código revisándolos uno por uno. Cada consulta tardaba varios segundos y la cola del mostrador crecía. Al ordenar el catálogo y usar búsqueda binaria, la misma consulta pasó a requerir unas dieciséis comparaciones.</p>
+<p><strong>Preguntas de análisis</strong></p>
+<p><strong>Activación de conocimientos previos</strong></p>
+<ol>
+<li>¿Cómo buscas una palabra en un diccionario impreso: de la primera página a la última o abriendo por el medio?</li>
+<li>¿Qué crees que cambia si el catálogo tiene diez veces más productos?</li>
+</ol>
+<p><strong>Comprensión</strong></p>
+<ol>
+<li>¿Por qué la búsqueda binaria exige datos ordenados?</li>
+<li>¿Qué dos partes tiene toda función recursiva y qué ocurre si falta una?</li>
+</ol>
+<h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Unidad: U2 - Estructuras repetitivas y operaciones algorítmicas.</li>
+<li>Producto del curso: Proyecto Integrador Final: solución CLI funcional para un problema real y acotado.</li>
+<li>Producto de unidad: Portafolio de Soluciones Modulares y Procesamiento Iterativo de Datos.</li>
+<li>Avance del producto en esta sesión: funciones probadas de búsqueda, ordenamiento y procesamiento acumulativo.</li>
+</ul>
+<p><strong>Figura 1. Roadmap del producto de la unidad</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    N6["S6: Repetitivas y arreglos"]
+    N7["S7: Centinelas y menús"]
+    N8["S8: Anidados y recursividad"]
+    N9["S9: Operaciones con arreglos"]
+    N10["S10: Refactorización y archivos"]
+    N11["S11: Evaluación U2"]
+    N6 --&gt; N7 --&gt; N8 --&gt; N9 --&gt; N10 --&gt; N11
+    classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
+    class N8 today;</code></pre>
+<h2 id="2-explica">2. Explica<a class="headerlink" href="#2-explica" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 25 min.</p>
+<h3 id="21-arquitectura-de-la-sesion">2.1 Arquitectura de la sesión<a class="headerlink" href="#21-arquitectura-de-la-sesion" title="Permanent link">&para;</a></h3>
+<p><strong>Figura 2. Ciclo externo y ciclo interno</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    A["Ciclo externo: fila 1"] --&gt; B["Ciclo interno completo: columnas 1..1"]
+    B --&gt; C["Ciclo externo: fila 2"] --&gt; D["Ciclo interno completo: columnas 1..2"]
+    D --&gt; E["Ciclo externo: fila 3"] --&gt; F["..."]</code></pre>
+<p>Lectura del diagrama: por <strong>cada</strong> vuelta del ciclo externo, el ciclo interno se ejecuta <strong>completo</strong>. Si el externo da 4 vueltas y el interno 5, el cuerpo se ejecuta 20 veces. Esta idea sirve también para entender el costo de los algoritmos de ordenamiento.</p>
+<h3 id="22-ciclos-anidados">2.2 Ciclos anidados<a class="headerlink" href="#22-ciclos-anidados" title="Permanent link">&para;</a></h3>
+<p>Un <strong>ciclo anidado</strong> es un ciclo dentro de otro. El externo controla las filas y el interno las columnas de cada fila; por eso se usan para tablas, patrones y para comparar cada elemento con los demás.</p>
+<p><strong><code>Anidados.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Anidados</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Triángulo:"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fila</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">fila</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">fila</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">          </span><span class="c1">// ciclo externo: filas</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">fila</span><span class="p">;</span><span class="w"> </span><span class="n">col</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// ciclo interno: columnas de esa fila</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"* "</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Tablas del 1 al 3:"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">tabla</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">tabla</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">tabla</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">((</span><span class="n">tabla</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\t"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>Triángulo:
+* 
+* * 
+* * * 
+* * * * 
+Tablas del 1 al 3:
+1    2    3    4    5    
+2    4    6    8    10    
+3    6    9    12    15    
+</code></pre></div>
+<h3 id="23-procesamiento-acumulativo">2.3 Procesamiento acumulativo<a class="headerlink" href="#23-procesamiento-acumulativo" title="Permanent link">&para;</a></h3>
+<p>El <strong>procesamiento acumulativo</strong> recorre un conjunto de datos y va acumulando un resultado: el total, el promedio, el mayor o el menor. Se programa como funciones que reciben el arreglo y devuelven el valor, para poder probarlas.</p>
+<p><strong>Tabla 2. Funciones de procesamiento acumulativo</strong></p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Idea</th>
+<th>Valor inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>suma</code></td>
+<td>Acumular cada dato</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>promedio</code></td>
+<td>Suma dividida entre la cantidad</td>
+<td>Cuidado con el arreglo vacío</td>
+</tr>
+<tr>
+<td><code>maximo</code></td>
+<td>Guardar el mayor visto hasta ahora</td>
+<td>El primer elemento, no <code>0</code></td>
+</tr>
+<tr>
+<td><code>minimo</code></td>
+<td>Guardar el menor visto hasta ahora</td>
+<td>El primer elemento, no <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>Estadisticas.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Estadisticas</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">suma</span><span class="p">(</span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">datos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">datos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">promedio</span><span class="p">(</span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">datos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">suma</span><span class="p">(</span><span class="n">datos</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">maximo</span><span class="p">(</span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">datos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">mayor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">mayor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">mayor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">mayor</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">minimo</span><span class="p">(</span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">datos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">menor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">menor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">menor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">menor</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Error frecuente:</strong> iniciar el máximo en <code>0</code>. Si todos los precios fueran negativos, el resultado sería incorrecto; inicia en el primer elemento.</p>
+<h3 id="24-busqueda">2.4 Búsqueda<a class="headerlink" href="#24-busqueda" title="Permanent link">&para;</a></h3>
+<p><strong>Buscar</strong> es hallar la posición de un dato dentro de un arreglo, o saber que no está. Dos algoritmos básicos:</p>
+<p><strong>Tabla 3. Búsqueda lineal frente a búsqueda binaria</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lineal</th>
+<th>Binaria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idea</td>
+<td>Revisar uno por uno</td>
+<td>Mirar el medio y descartar la mitad que no sirve</td>
+</tr>
+<tr>
+<td>Requisito</td>
+<td>Ninguno</td>
+<td>El arreglo debe estar <strong>ordenado</strong></td>
+</tr>
+<tr>
+<td>Pasos en el peor caso con 1000 datos</td>
+<td>1000</td>
+<td>Unos 10</td>
+</tr>
+<tr>
+<td>Cuándo usarla</td>
+<td>Pocos datos o datos sin orden</td>
+<td>Muchos datos ya ordenados</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>Busqueda.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Busqueda</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// Búsqueda lineal: revisa uno por uno. Sirve con datos en cualquier orden.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">buscarLineal</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">datos</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">objetivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">objetivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Búsqueda binaria: exige el arreglo ORDENADO. Descarta la mitad en cada paso.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">buscarBinaria</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">datos</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">objetivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">bajo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">alto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">bajo</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">alto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">medio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">bajo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">alto</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="o">[</span><span class="n">medio</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">objetivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">medio</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="o">[</span><span class="n">medio</span><span class="o">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">objetivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">bajo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">medio</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">alto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">medio</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="25-ordenamiento">2.5 Ordenamiento<a class="headerlink" href="#25-ordenamiento" title="Permanent link">&para;</a></h3>
+<p><strong>Ordenar</strong> es reordenar los elementos de un arreglo según un criterio. Para entender cómo piensa un algoritmo se programan dos clásicos; en una aplicación real se usa <code>Arrays.sort</code>, que es mucho más rápido.</p>
+<p><strong>Tabla 4. Algoritmos de ordenamiento de la sesión</strong></p>
+<table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Idea</th>
+<th>Pasos aproximados con <code>n</code> datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Burbuja</td>
+<td>Compara pares vecinos y los intercambia; el mayor "sube"</td>
+<td><code>n × n</code></td>
+</tr>
+<tr>
+<td>Selección</td>
+<td>Busca el menor de lo que falta y lo coloca en su lugar</td>
+<td><code>n × n</code></td>
+</tr>
+<tr>
+<td><code>Arrays.sort</code> de Java</td>
+<td>Algoritmo optimizado de la biblioteca</td>
+<td><code>n × log n</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>Ordenamiento.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Ordenamiento</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// Burbuja: compara pares vecinos y los intercambia; el mayor "sube" al final.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">burbuja</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">datos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pasada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">pasada</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">pasada</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">boolean</span><span class="w"> </span><span class="n">huboCambio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pasada</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kt">int</span><span class="w"> </span><span class="n">temporal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">datos</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">datos</span><span class="o">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temporal</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">huboCambio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">huboCambio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span><span class="w">          </span><span class="c1">// ya estaba ordenado</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Selección: en cada pasada busca el menor de lo que falta y lo coloca en su posición.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">seleccion</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">datos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">posMenor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="n">posMenor</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">posMenor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">temporal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">;</span>
+<span class="w">            </span><span class="n">datos</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="n">posMenor</span><span class="o">]</span><span class="p">;</span>
+<span class="w">            </span><span class="n">datos</span><span class="o">[</span><span class="n">posMenor</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temporal</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Para ver cómo trabaja cada algoritmo paso a paso, usa el <a href="../../assets/lab-ordenamiento/">laboratorio de métodos de ordenamiento</a>, con animaciones, comparación de operaciones y los algoritmos en Java.</p>
+<h3 id="26-recursividad">2.6 Recursividad<a class="headerlink" href="#26-recursividad" title="Permanent link">&para;</a></h3>
+<p>La <strong>recursividad</strong> es una técnica en la que una función se llama a sí misma para resolver un problema dividiéndolo en uno más pequeño del mismo tipo.</p>
+<p><strong>Tabla 5. Partes de una función recursiva</strong></p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué es</th>
+<th>Ejemplo en <code>factorial</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caso base</td>
+<td>La condición que detiene la recursión</td>
+<td><code>n &lt;= 1</code> devuelve <code>1</code></td>
+</tr>
+<tr>
+<td>Llamada recursiva</td>
+<td>La función se llama con un problema más pequeño</td>
+<td><code>n * factorial(n - 1)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cada llamada queda en espera en la <strong>pila de llamadas</strong> hasta que la siguiente le devuelve su resultado: <code>factorial(4)</code> espera a <code>factorial(3)</code>, que espera a <code>factorial(2)</code>, y así hasta el caso base.</p>
+<p><strong>Tabla 6. Iteración frente a recursividad</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Iteración</th>
+<th>Recursividad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cómo repite</td>
+<td><code>for</code>, <code>while</code></td>
+<td>La función se llama a sí misma</td>
+</tr>
+<tr>
+<td>Cuándo para</td>
+<td>La condición del ciclo es falsa</td>
+<td>Se llega al caso base</td>
+</tr>
+<tr>
+<td>Memoria</td>
+<td>Constante</td>
+<td>Cada llamada ocupa espacio en la pila</td>
+</tr>
+<tr>
+<td>Conviene si</td>
+<td>Importa la eficiencia</td>
+<td>El problema se define a sí mismo</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>Recursividad.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Recursividad</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">factorial</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// caso base</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">        </span><span class="c1">// llamada recursiva con un problema más pequeño</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">sumaHasta</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sumaHasta</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">potencia</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">exponente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">exponente</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">potencia</span><span class="p">(</span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="n">exponente</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">sumaDigitos</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sumaDigitos</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">mcd</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">mcd</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">fibonacciRec</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">fibonacciRec</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fibonacciRec</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">fibonacciIter</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">anterior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">long</span><span class="w"> </span><span class="n">siguiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anterior</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">actual</span><span class="p">;</span>
+<span class="w">            </span><span class="n">anterior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actual</span><span class="p">;</span>
+<span class="w">            </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">siguiente</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">anterior</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Errores comunes:</strong> olvidar el caso base (Java lanza <code>StackOverflowError</code>), un caso base inalcanzable (<code>n - 2</code> nunca llega a <code>0</code> si <code>n</code> es impar) o no reducir el problema. Regla de oro: cada llamada recursiva debe acercarse al caso base.</p>
+<h2 id="3-aplica-actividad-practica-guiada">3. Aplica: actividad práctica guiada<a class="headerlink" href="#3-aplica-actividad-practica-guiada" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 2h.</p>
+<p><strong>Actividad:</strong> implementación de funciones probadas de búsqueda, ordenamiento y estadística, y de un algoritmo recursivo guiado (Producto de la sesión en 1.4).</p>
+<p><strong>Propósito de la actividad:</strong> construir las herramientas algorítmicas que tu aplicación usará para consultar y procesar sus datos.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Todas las funciones se prueban con la clase <code>Pruebas</code> de S4. Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
+<p><strong>Actividades para realizar:</strong></p>
+<ul>
+<li><strong>3.1</strong> Recorrer con ciclos anidados.</li>
+<li><strong>3.2</strong> Calcular totales, promedios, máximos y mínimos.</li>
+<li><strong>3.3</strong> Buscar un dato.</li>
+<li><strong>3.4</strong> Ordenar un arreglo.</li>
+<li><strong>3.5</strong> Resolver con recursividad.</li>
+<li><strong>3.6</strong> Comparar la iteración y la recursividad.</li>
+<li><strong>3.7</strong> Documentar y subir el avance.</li>
+</ul>
+<h3 id="31-recorrer-con-ciclos-anidados">3.1 Recorrer con ciclos anidados<a class="headerlink" href="#31-recorrer-con-ciclos-anidados" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> dibujar patrones y tablas, y entender el costo de un ciclo dentro de otro. Ejecuta <code>Anidados.java</code> (2.2) y modifica <code>n</code> a <code>6</code>. Después escribe un cuadrado hueco de asteriscos, usando un <code>if</code> dentro del ciclo interno para decidir si se escribe <code>*</code> o un espacio.</p>
+<p><strong>Producto del paso:</strong> el triángulo y el cuadrado hueco de tamaño <code>5</code>.</p>
+<h3 id="32-calcular-totales-promedios-maximos-y-minimos">3.2 Calcular totales, promedios, máximos y mínimos<a class="headerlink" href="#32-calcular-totales-promedios-maximos-y-minimos" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> estadística de los precios del <code>market</code>. Las funciones de <code>Estadisticas.java</code> (2.3) se prueban con una clase de pruebas:</p>
+<p><strong><code>EstadisticasTest.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">EstadisticasTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">precios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">180.50</span><span class="p">,</span><span class="w"> </span><span class="mf">45.00</span><span class="p">,</span><span class="w"> </span><span class="mf">8.90</span><span class="p">,</span><span class="w"> </span><span class="mf">22.50</span><span class="p">,</span><span class="w"> </span><span class="mf">12.00</span><span class="p">};</span>
+
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"suma"</span><span class="p">,</span><span class="w"> </span><span class="mf">268.9</span><span class="p">,</span><span class="w"> </span><span class="n">Estadisticas</span><span class="p">.</span><span class="na">suma</span><span class="p">(</span><span class="n">precios</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"promedio"</span><span class="p">,</span><span class="w"> </span><span class="mf">53.78</span><span class="p">,</span><span class="w"> </span><span class="n">Estadisticas</span><span class="p">.</span><span class="na">promedio</span><span class="p">(</span><span class="n">precios</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"máximo"</span><span class="p">,</span><span class="w"> </span><span class="mf">180.50</span><span class="p">,</span><span class="w"> </span><span class="n">Estadisticas</span><span class="p">.</span><span class="na">maximo</span><span class="p">(</span><span class="n">precios</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"mínimo"</span><span class="p">,</span><span class="w"> </span><span class="mf">8.90</span><span class="p">,</span><span class="w"> </span><span class="n">Estadisticas</span><span class="p">.</span><span class="na">minimo</span><span class="p">(</span><span class="n">precios</span><span class="p">));</span>
+
+<span class="w">        </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">uno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">7</span><span class="p">};</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"un solo elemento: máximo"</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">Estadisticas</span><span class="p">.</span><span class="na">maximo</span><span class="p">(</span><span class="n">uno</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"un solo elemento: mínimo"</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">Estadisticas</span><span class="p">.</span><span class="na">minimo</span><span class="p">(</span><span class="n">uno</span><span class="p">));</span>
+
+<span class="w">        </span><span class="kt">double</span><span class="o">[]</span><span class="w"> </span><span class="n">vacio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"arreglo vacío: promedio"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Estadisticas</span><span class="p">.</span><span class="na">promedio</span><span class="p">(</span><span class="n">vacio</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">resumen</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">javac</span> <span class="n">-d</span> <span class="n">out</span> <span class="n">Pruebas</span><span class="p">.</span><span class="n">java</span> <span class="n">Estadisticas</span><span class="p">.</span><span class="n">java</span> <span class="n">EstadisticasTest</span><span class="p">.</span><span class="n">java</span>
+<span class="n">java</span> <span class="n">-cp</span> <span class="n">out</span> <span class="n">EstadisticasTest</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>OK    suma
+OK    promedio
+OK    máximo
+OK    mínimo
+OK    un solo elemento: máximo
+OK    un solo elemento: mínimo
+OK    arreglo vacío: promedio
+7 de 7 pruebas correctas
+</code></pre></div>
+<p><strong>Producto del paso:</strong> las siete pruebas correctas.</p>
+<p><strong>Error frecuente:</strong> <code>ArrayIndexOutOfBoundsException</code> al pedir el máximo de un arreglo vacío. <code>maximo</code> y <code>minimo</code> suponen que hay al menos un elemento: quien las llama debe comprobarlo.</p>
+<h3 id="33-buscar-un-dato">3.3 Buscar un dato<a class="headerlink" href="#33-buscar-un-dato" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> hallar un producto por su código. Se escriben <strong>primero</strong> las pruebas, con los casos normales, los extremos y el que no existe.</p>
+<p><strong><code>BusquedaTest.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BusquedaTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">codigos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">};</span>
+
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"lineal encuentra el 40"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarLineal</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"lineal encuentra el primero"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarLineal</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"lineal encuentra el último"</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarLineal</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"lineal no encuentra el 35"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarLineal</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"binaria encuentra el 40"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarBinaria</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"binaria encuentra el primero"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarBinaria</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"binaria encuentra el último"</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarBinaria</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"binaria no encuentra el 35"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarBinaria</span><span class="p">(</span><span class="n">codigos</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"binaria en arreglo vacío"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Busqueda</span><span class="p">.</span><span class="na">buscarBinaria</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">resumen</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">javac</span> <span class="n">-d</span> <span class="n">out</span> <span class="n">Pruebas</span><span class="p">.</span><span class="n">java</span> <span class="n">Busqueda</span><span class="p">.</span><span class="n">java</span> <span class="n">BusquedaTest</span><span class="p">.</span><span class="n">java</span>
+<span class="n">java</span> <span class="n">-cp</span> <span class="n">out</span> <span class="n">BusquedaTest</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>OK    lineal encuentra el 40
+OK    lineal encuentra el primero
+OK    lineal encuentra el último
+OK    lineal no encuentra el 35
+OK    binaria encuentra el 40
+OK    binaria encuentra el primero
+OK    binaria encuentra el último
+OK    binaria no encuentra el 35
+OK    binaria en arreglo vacío
+9 de 9 pruebas correctas
+</code></pre></div>
+<p><strong>Producto del paso:</strong> las nueve pruebas correctas.</p>
+<p><strong>Error frecuente:</strong> usar la búsqueda binaria en un arreglo desordenado devuelve <code>-1</code> aunque el dato exista. Si no estás seguro de que está ordenado, usa la lineal.</p>
+<h3 id="34-ordenar-un-arreglo">3.4 Ordenar un arreglo<a class="headerlink" href="#34-ordenar-un-arreglo" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
+<p><strong>Necesidad:</strong> mostrar los productos de menor a mayor precio. Para comprobar tus algoritmos se usa <code>Arrays.sort</code> como referencia: si tu resultado coincide en seis casos distintos (desordenado, ya ordenado, invertido, con repetidos, de un elemento y vacío), tu algoritmo es correcto.</p>
+<p><strong><code>OrdenamientoTest.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Arrays</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">OrdenamientoTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="o">[][]</span><span class="w"> </span><span class="n">casos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="p">{</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="mi">42</span><span class="p">},</span>
+<span class="w">            </span><span class="p">{}</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">caso</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">casos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">esperado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">clone</span><span class="p">();</span>
+<span class="w">            </span><span class="n">Arrays</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">esperado</span><span class="p">);</span><span class="w">                 </span><span class="c1">// referencia: el ordenamiento de Java</span>
+
+<span class="w">            </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">clone</span><span class="p">();</span>
+<span class="w">            </span><span class="n">Ordenamiento</span><span class="p">.</span><span class="na">burbuja</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"burbuja "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">toString</span><span class="p">(</span><span class="n">caso</span><span class="p">),</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">toString</span><span class="p">(</span><span class="n">esperado</span><span class="p">),</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">toString</span><span class="p">(</span><span class="n">a</span><span class="p">));</span>
+
+<span class="w">            </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">clone</span><span class="p">();</span>
+<span class="w">            </span><span class="n">Ordenamiento</span><span class="p">.</span><span class="na">seleccion</span><span class="p">(</span><span class="n">b</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"selección "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">toString</span><span class="p">(</span><span class="n">caso</span><span class="p">),</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">toString</span><span class="p">(</span><span class="n">esperado</span><span class="p">),</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">toString</span><span class="p">(</span><span class="n">b</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">resumen</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">javac</span> <span class="n">-d</span> <span class="n">out</span> <span class="n">Pruebas</span><span class="p">.</span><span class="n">java</span> <span class="n">Ordenamiento</span><span class="p">.</span><span class="n">java</span> <span class="n">OrdenamientoTest</span><span class="p">.</span><span class="n">java</span>
+<span class="n">java</span> <span class="n">-cp</span> <span class="n">out</span> <span class="n">OrdenamientoTest</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>OK    burbuja [5, 2, 9, 1, 7]
+OK    selección [5, 2, 9, 1, 7]
+   ...
+12 de 12 pruebas correctas
+</code></pre></div>
+<p><strong>Producto del paso:</strong> las 12 pruebas correctas.</p>
+<h3 id="35-resolver-con-recursividad">3.5 Resolver con recursividad<a class="headerlink" href="#35-resolver-con-recursividad" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> escribir funciones cuyo enunciado se define a sí mismo. Se sigue siempre el mismo método: 1) encuentra el caso más simple, 2) reduce el problema, 3) escribe la llamada, 4) pruébala a mano. Ejemplo con <code>potencia(2, 3)</code>:</p>
+<div class="highlight"><pre><span></span><code>potencia(2, 3) = 2 × potencia(2, 2)
+               = 2 × 2 × potencia(2, 1)
+               = 2 × 2 × 2 × potencia(2, 0)
+               = 2 × 2 × 2 × 1 = 8
+</code></pre></div>
+<p><strong><code>RecursividadTest.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">RecursividadTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"factorial(5)"</span><span class="p">,</span><span class="w"> </span><span class="mi">120L</span><span class="p">,</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"factorial(0)"</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">,</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">factorial</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"sumaHasta(4)"</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">sumaHasta</span><span class="p">(</span><span class="mi">4</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"potencia(2, 3)"</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">potencia</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"potencia(5, 0)"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">potencia</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"sumaDigitos(1234)"</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">sumaDigitos</span><span class="p">(</span><span class="mi">1234</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"mcd(48, 18)"</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">mcd</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"fibonacciRec(10)"</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">,</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">fibonacciRec</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"iterativo y recursivo coinciden"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="p">)</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">fibonacciRec</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">fibonacciIter</span><span class="p">(</span><span class="mi">20</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">resumen</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>OK    factorial(5)
+OK    factorial(0)
+OK    sumaHasta(4)
+OK    potencia(2, 3)
+OK    potencia(5, 0)
+OK    sumaDigitos(1234)
+OK    mcd(48, 18)
+OK    fibonacciRec(10)
+OK    iterativo y recursivo coinciden
+9 de 9 pruebas correctas
+</code></pre></div>
+<p><strong>Producto del paso:</strong> las nueve pruebas correctas y la traza a mano de <code>sumaDigitos(1234)</code>.</p>
+<h3 id="36-comparar-la-iteracion-y-la-recursividad">3.6 Comparar la iteración y la recursividad<a class="headerlink" href="#36-comparar-la-iteracion-y-la-recursividad" title="Permanent link">&para;</a></h3>
+<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
+<p><strong>Necesidad:</strong> comprobar que una solución recursiva elegante puede ser lenta. La recursión doble de Fibonacci recalcula los mismos valores muchas veces: con <code>n = 35</code> hace casi treinta millones de llamadas.</p>
+<p><strong><code>CompararFibonacci.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CompararFibonacci</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">35</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">recursivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">fibonacciRec</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">msRecursivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">inicio</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1_000_000</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">iterativo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recursividad</span><span class="p">.</span><span class="na">fibonacciIter</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">msIterativo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">inicio</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1_000_000</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"fib("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">") recursivo = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">recursivo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" en "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">msRecursivo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" ms"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"fib("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">") iterativo = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">iterativo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" en "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">msIterativo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" ms"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Ejecútalo en tu equipo. Los tiempos dependen de tu computadora, pero el recursivo es muchísimo más lento que el iterativo.</p>
+<p><strong>Producto del paso:</strong> tus dos tiempos y una explicación, en tus palabras, de por qué difieren.</p>
+<p><strong>Reto para quien termina antes</strong> (elige uno; no está resuelto en la guía):</p>
+<ol>
+<li>Escribe <code>invertir(String)</code> de forma recursiva con <code>charAt(0)</code> y <code>substring(1)</code>.</li>
+<li>Ordena una matriz de productos por precio, moviendo también sus nombres.</li>
+<li>Cuenta cuántas comparaciones hace la burbuja con 10, 100 y 1000 datos aleatorios.</li>
+</ol>
+<h3 id="37-documentar-y-subir-el-avance">3.7 Documentar y subir el avance<a class="headerlink" href="#37-documentar-y-subir-el-avance" title="Permanent link">&para;</a></h3>
+<p>Guarda los archivos en <code>portafolio/u2/nivel2-intermedio/</code>, con un <code>README.md</code> que explique cómo compilar y ejecutar las pruebas.</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">add</span> <span class="p">.</span>
+<span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">"S8: anidados, estadistica, busqueda, ordenamiento y recursividad"</span>
+<span class="n">git</span> <span class="n">tag</span> <span class="n">s08</span>
+<span class="n">git</span> <span class="n">push</span> <span class="n">origin</span> <span class="n">main</span> <span class="p">-</span><span class="n">-tags</span>
+</code></pre></div>
+<p><strong>Producto del paso:</strong> portafolio actualizado con la etiqueta <code>s08</code>.</p>
+<p><strong>Evidencia de aprendizaje:</strong> funciones de estadística, búsqueda y ordenamiento con sus pruebas en verde, una función recursiva probada y la comparación de tiempos entre iteración y recursividad.</p>
+<h2 id="4-crea-actividad-autonoma">4. Crea: actividad autónoma<a class="headerlink" href="#4-crea-actividad-autonoma" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 3h fuera del aula.</p>
+<h3 id="41-actividad">4.1 Actividad<a class="headerlink" href="#41-actividad" title="Permanent link">&para;</a></h3>
+<p>Agrega a tu portafolio un módulo <code>Algoritmos</code> con <strong>funciones probadas</strong> para <strong>tu proyecto</strong>: al menos una de estadística (por ejemplo, total de ventas o precio promedio), una de búsqueda (por código) y un ordenamiento (por precio o por nombre). Entrega el código, las pruebas con casos normales, de borde e inválidos, y la salida de su ejecución.</p>
+<p>Además, resuelve <strong>tres ejercicios</strong> del banco siguiente. Uno de ellos debe ser recursivo y probado, y otro, iterativo y recursivo con una comparación.</p>
+<p><strong>Tabla 7. Banco de ejercicios de la sesión</strong></p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Ejercicio</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cuenta regresiva <code>imprimirRegresivo(n)</code> sin ciclos</td>
+<td>Recursivo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Suma de los dígitos de un número</td>
+<td>Recursivo</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Contar los dígitos de un número</td>
+<td>Recursivo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Invertir una cadena con <code>charAt</code> y <code>substring</code></td>
+<td>Recursivo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Máximo común divisor por Euclides</td>
+<td>Recursivo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Potencia manual con un ciclo y con recursión</td>
+<td>Comparación</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Rombo de asteriscos</td>
+<td>Ciclos anidados</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Todas las tablas de multiplicar del 1 al 10</td>
+<td>Ciclos anidados</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Desglose de billetes de un monto en denominaciones</td>
+<td>Arreglo y ciclo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-proposito">4.2 Propósito<a class="headerlink" href="#42-proposito" title="Permanent link">&para;</a></h3>
+<p>Demostrar que puedes construir y probar funciones algorítmicas sobre los datos de tu propio proyecto.</p>
+<p>Esta actividad autónoma se desarrolla sobre el proyecto de fin de ciclo del equipo. El producto de la unidad se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del proyecto.</p>
+<h3 id="43-indicaciones">4.3 Indicaciones<a class="headerlink" href="#43-indicaciones" title="Permanent link">&para;</a></h3>
+<p>Entrega un PDF con el siguiente nombre:</p>
+<div class="highlight"><pre><span></span><code>S08_ApellidoNombre.pdf
+</code></pre></div>
+<p>Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.</p>
+<h4 id="431-estructura-del-informe">4.3.1 Estructura del informe<a class="headerlink" href="#431-estructura-del-informe" title="Permanent link">&para;</a></h4>
+<p><strong>Datos del estudiante:</strong> nombre, equipo, sesión, rol o aporte realizado, link de GitHub.</p>
+<p><strong>Evidencia técnica:</strong> capturas o salidas de consola con una breve explicación, organizadas en los mismos bloques de la rúbrica (4.6).</p>
+<p><strong>Error o hallazgo:</strong> un error real diagnosticado.</p>
+<p><strong>Reflexión técnica breve</strong> (5 a 8 líneas):</p>
+<div class="highlight"><pre><span></span><code>¿En qué situación elegirías una búsqueda lineal aunque exista la binaria? ¿Y una solución iterativa aunque exista la recursiva?
+</code></pre></div>
+<p><strong>Anexo: Feedback de la sesión</strong> (última hoja del PDF)</p>
+<ol>
+<li>¿Cuál es el aprendizaje más importante que te llevas de la clase de hoy?</li>
+<li>¿Qué punto de la clase te resultó más confuso o te dejó con dudas?</li>
+<li>¿Tienes alguna pregunta que te gustaría que sea respondida la siguiente clase?</li>
+<li>Sobre tu nivel de comprensión: ¡Entendido! / Más o menos / Necesito ayuda.</li>
+<li>¿Cómo puedo ayudarte a comprender mejor el tema?</li>
+<li>¿Cómo te autoevaluarías? Muy comprometido/a / Comprometido/a / Poco comprometido/a.</li>
+<li>Mi satisfacción con la clase fue... (del 1 al 10).</li>
+</ol>
+<h3 id="44-criterios-minimos-de-aceptacion">4.4 Criterios mínimos de aceptación<a class="headerlink" href="#44-criterios-minimos-de-aceptacion" title="Permanent link">&para;</a></h3>
+<ul>
+<li>El archivo respeta el nombre solicitado.</li>
+<li>El módulo tiene funciones de estadística, búsqueda y ordenamiento con pruebas en verde.</li>
+<li>Cada función se prueba con casos normales, de borde e inválidos.</li>
+<li>Una función recursiva está probada y con su traza a mano.</li>
+<li>Se compara una solución iterativa y una recursiva.</li>
+<li>Las funciones trabajan con los datos del proyecto del estudiante.</li>
+<li>Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.</li>
+<li>Incluye un error o hallazgo, la reflexión y el Anexo de feedback.</li>
+</ul>
+<h3 id="45-preguntas-de-defensa">4.5 Preguntas de defensa<a class="headerlink" href="#45-preguntas-de-defensa" title="Permanent link">&para;</a></h3>
+<ol>
+<li>¿Por qué elegiste esa búsqueda para tus datos?</li>
+<li>¿Qué pasa si aplicas búsqueda binaria a datos sin ordenar?</li>
+<li>¿Cuál es el caso base de tu función recursiva y cómo sabes que se alcanza?</li>
+<li>¿Qué algoritmo de ordenamiento usaste y qué costo tiene?</li>
+<li>Cambia en vivo un dato de prueba y predice qué prueba fallaría.</li>
+</ol>
+<h3 id="46-rubrica-de-evaluacion">4.6 Rúbrica de evaluación<a class="headerlink" href="#46-rubrica-de-evaluacion" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 8. Rúbrica de evaluación</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Peso (%)</th>
+<th>A (20 pts)</th>
+<th>B (15 pts)</th>
+<th>C (10 pts)</th>
+<th>D (5 pts)</th>
+<th style="text-align: right;">Nivel obtenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Procesamiento acumulativo*</td>
+<td style="text-align: right;">25</td>
+<td>Totales, promedios, máximos y mínimos correctos, con valores iniciales seguros y casos límite.</td>
+<td>Resultados correctos con un caso límite sin probar.</td>
+<td>Resultados correctos solo con datos normales.</td>
+<td>Los resultados son incorrectos.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>2. Búsqueda y ordenamiento*</td>
+<td style="text-align: right;">25</td>
+<td>Algoritmos correctos y probados, con la elección de búsqueda justificada.</td>
+<td>Algoritmos correctos con una justificación parcial.</td>
+<td>Algoritmos que fallan en algún caso.</td>
+<td>No implementa los algoritmos.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>3. Recursividad*</td>
+<td style="text-align: right;">25</td>
+<td>Función recursiva con caso base alcanzable, traza a mano y comparación con la iterativa.</td>
+<td>Función correcta con traza o comparación parcial.</td>
+<td>Función recursiva con caso base inadecuado.</td>
+<td>No resuelve el algoritmo recursivo.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>4. Pruebas y proyecto propio*</td>
+<td style="text-align: right;">25</td>
+<td>Pruebas completas ejecutadas sobre funciones del proyecto.</td>
+<td>Pruebas correctas con casos parciales.</td>
+<td>Pruebas que solo cubren casos normales.</td>
+<td>No hay pruebas.</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>* Agregado manual (el criterio no es cita literal del sílabo).</p>
+<p>Nota final = suma de (<code>Peso</code> / 100 × <code>Puntos del nivel obtenido</code>) = ____ / 20.</p>
+<p>Para usar la rúbrica con IA, solicita:</p>
+<div class="highlight"><pre><span></span><code>Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
+Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
+</code></pre></div>
+<h2 id="5-cierre">5. Cierre<a class="headerlink" href="#5-cierre" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 5 min.</p>
+<p><strong>Resumen breve:</strong> construiste funciones probadas para totales, búsqueda y ordenamiento, resolviste algoritmos de forma recursiva y comparaste su costo con la solución iterativa.</p>
+<p><strong>Dinámica participativa:</strong> en una ronda, cada estudiante dice qué algoritmo le costó más y por qué.</p>
+<p><strong>Metacognición:</strong> ¿cómo decides entre una solución simple y una más rápida?</p>
+<p><strong>Proyección:</strong> en S9 usarás estas herramientas para consultar, actualizar y eliminar los productos de tu inventario.</p>
+<h2 id="bibliografia">Bibliografía<a class="headerlink" href="#bibliografia" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Joyanes Aguilar, L. (2020). <em>Fundamentos de programación: algoritmos, estructura de datos y objetos</em> (5.ª ed.). McGraw-Hill.</li>
+<li>Oracle. (s. f.). <em>Java Platform, Standard Edition 21 documentation</em>. <a href="https://docs.oracle.com/en/java/javase/21/">https://docs.oracle.com/en/java/javase/21/</a></li>
+<li>Condori Coaquira, A. R. (2026). <em>Java Programming: recursividad</em> [Diapositivas del curso]. Universidad Peruana Unión.</li>
+<li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <em>Introduction to algorithms</em> (4.ª ed.). The MIT Press.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

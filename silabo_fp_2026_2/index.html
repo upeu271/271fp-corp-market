@@ -1,0 +1,2207 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271fp-corp-market/silabo_fp_2026_2/">
+      
+      
+        <link rel="prev" href="../proyecto-sello/matriz-competencias/">
+      
+      
+        <link rel="next" href="../sesiones/S01_Introduccion_Programacion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Fundamentos de Programación - Silabo 2026-2</title>
+  
+
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#silabo-fundamentos-de-programacion" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Fundamentos de Programación" class="md-header__button md-logo" aria-label="Fundamentos de Programación" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Fundamentos de Programación
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Silabo 2026-2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271fp-corp-market" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271fp-corp-market
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Fundamentos de Programación" class="md-nav__button md-logo" aria-label="Fundamentos de Programación" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Fundamentos de Programación
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271fp-corp-market" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271fp-corp-market
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Proyecto Sello
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guía de Proyecto Sello
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyecto-sello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyecto-sello/brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brief técnico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyecto-sello/u1-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyecto-sello/u2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyecto-sello/u3-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U3 / Producto Final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyecto-sello/matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-informacion-general-de-asignatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Información General de Asignatura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-sumilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Sumilla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-competencia-del-perfil-de-egreso-en-relacion-a-la-asignatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Competencia del perfil de egreso en relación a la asignatura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-resultado-de-aprendizaje-de-la-asignatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Resultado de aprendizaje de la asignatura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-unidades-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Unidades de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unidad-1-estructuras-secuenciales-y-condicionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unidad 1: Estructuras secuenciales y condicionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unidad-2-estructuras-repetitivas-y-operaciones-algoritmicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unidad 2: Estructuras repetitivas y operaciones algorítmicas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unidad-3-estructuras-de-datos-e-integracion-del-producto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unidad 3: Estructuras de datos e integración del producto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-estrategias-metodologicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VI. Estrategias metodológicas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-recursos-medios-y-materiales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VII. Recursos, medios y materiales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viii-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VIII. Evaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ix-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IX. Referencias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IX. Referencias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basica-fuentes-primarias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Básica (fuentes primarias)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complementaria-fuentes-secundarias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complementaria (fuentes secundarias)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enlaces-de-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enlaces de internet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Estructuras secuenciales y condicionales
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Estructuras secuenciales y condicionales
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S01_Introduccion_Programacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Introducción a la programación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S02_Programacion_Secuencial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Programación secuencial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S03_Programacion_Condicional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Programación condicional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S04_Funciones_Desarrollo_Pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Funciones y desarrollo guiado por pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S05_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Estructuras repetitivas y operaciones algorítmicas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Estructuras repetitivas y operaciones algorítmicas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S06_Repetitivas_Definidas_Arreglos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Estructuras repetitivas definidas y arreglos unidimensionales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S07_Repetitivas_Condicionales_Menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Estructuras repetitivas condicionales y menús
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S08_Anidados_Recursividad_Acumulativo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Ciclos anidados, recursividad y procesamiento acumulativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S09_Operaciones_Arreglos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Operaciones con arreglos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S10_Refactorizacion_Persistencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Refactorización, optimización y persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S11_Evaluacion_Unidad_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 - Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Estructuras de datos e integración del producto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    III. Estructuras de datos e integración del producto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S12_Estructuras_Estaticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 - Estructuras de datos estáticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S13_Estructuras_Dinamicas_Lineales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 - Estructuras de datos dinámicas lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S14_Estructuras_No_Lineales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S14 - Estructuras de datos dinámicas no lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S15_Integracion_Solucion_CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 - Integración de una solución CLI y evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesiones/S16_Continuacion_Evaluacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S16 - Continuación de la evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-informacion-general-de-asignatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Información General de Asignatura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-sumilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Sumilla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-competencia-del-perfil-de-egreso-en-relacion-a-la-asignatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Competencia del perfil de egreso en relación a la asignatura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-resultado-de-aprendizaje-de-la-asignatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Resultado de aprendizaje de la asignatura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-unidades-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Unidades de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unidad-1-estructuras-secuenciales-y-condicionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unidad 1: Estructuras secuenciales y condicionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unidad-2-estructuras-repetitivas-y-operaciones-algoritmicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unidad 2: Estructuras repetitivas y operaciones algorítmicas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unidad-3-estructuras-de-datos-e-integracion-del-producto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unidad 3: Estructuras de datos e integración del producto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-estrategias-metodologicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VI. Estrategias metodológicas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-recursos-medios-y-materiales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VII. Recursos, medios y materiales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viii-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VIII. Evaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ix-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IX. Referencias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IX. Referencias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basica-fuentes-primarias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Básica (fuentes primarias)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complementaria-fuentes-secundarias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complementaria (fuentes secundarias)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enlaces-de-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enlaces de internet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<p>Universidad Peruana Unión</p>
+<h1 id="silabo-fundamentos-de-programacion">Sílabo: Fundamentos de Programación<a class="headerlink" href="#silabo-fundamentos-de-programacion" title="Permanent link">&para;</a></h1>
+<h2 id="i-informacion-general-de-asignatura">I. Información General de Asignatura<a class="headerlink" href="#i-informacion-general-de-asignatura" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>N.</th>
+<th>Campo</th>
+<th>Información</th>
+<th>N.</th>
+<th>Campo</th>
+<th>Información</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Facultad/EGP</td>
+<td>Facultad de Ingeniería y Arquitectura</td>
+<td>09</td>
+<td>Año de plan de estudio</td>
+<td>2026-1</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Programa de estudio</td>
+<td>EP Ingeniería de Sistemas</td>
+<td>10</td>
+<td>Ciclo de estudio</td>
+<td>1</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Tipo de estudio</td>
+<td>Especialidad</td>
+<td>11</td>
+<td>Código de asignatura</td>
+<td></td>
+</tr>
+<tr>
+<td>04</td>
+<td>Nombre de asignatura</td>
+<td>Fundamentos de Programación</td>
+<td>12</td>
+<td>Número de créditos</td>
+<td>5</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Duración</td>
+<td>09/08/2026 al 28/11/2026</td>
+<td>13</td>
+<td>Nota mínima probatoria</td>
+<td>13</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Horas de la asignatura</td>
+<td>Teóricas 48 (HTP) · Prácticas 64 (HPP)</td>
+<td>14</td>
+<td>Año y semestre académico</td>
+<td>2026-2</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Docente</td>
+<td>Condori Coaquira Angel Rosendo</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>08</td>
+<td>Pre-requisito</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Horas lectivas: 112. Horas no lectivas: 40.</p>
+<h2 id="ii-sumilla">II. Sumilla<a class="headerlink" href="#ii-sumilla" title="Permanent link">&para;</a></h2>
+<p>La asignatura de Fundamentos de programación es de carácter teórico-práctico, y pertenece al área de estudio de especialidad de tipo obligatorio. Aporta al perfil de egreso en las competencias generales de desarrollo espiritual en la subcompetencia de aprendizaje del servicio enfocado en la misión, la competencia general pensamiento de orden superior y la competencia específica de gestión y desarrollo de software en el nivel 1. Tiene como propósito que el estudiante construya algoritmos eficientes para la solución de problemas de actividad humana, a través del uso de buenas prácticas de producción de software. Los contenidos de la asignatura son: estructuras secuenciales y condicionales; estructuras repetitivas y operaciones algorítmicas; estructuras de datos estáticas y dinámicas; e integración del producto.</p>
+<h2 id="iii-competencia-del-perfil-de-egreso-en-relacion-a-la-asignatura">III. Competencia del perfil de egreso en relación a la asignatura<a class="headerlink" href="#iii-competencia-del-perfil-de-egreso-en-relacion-a-la-asignatura" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Competencia</th>
+<th>Nivel / dimensiones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Específica</td>
+<td>INGENIERÍA DE SOFTWARE: Gestiona y desarrolla software de manera eficiente y efectiva, basándose en estándares internacionales de calidad a fin de lograr el control y aseguramiento de la calidad según el contexto de la organización. PROGRAMACIÓN: Desarrolla aplicaciones de escritorio, web y móvil.</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>General</td>
+<td>SERVICIO Y MISIÓN: Desarrolla su identidad como hijo de Dios y testifica los principios y valores bíblico-cristianos en todas las esferas de la vida, mostrando coherencia entre conocimiento, actitud y conducta, e inspirando a otros a través del liderazgo servicial.</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>General</td>
+<td>LIDERAZGO: Lidera usando sus capacidades y/o habilidades de acuerdo con los principios y valores bíblico-cristianos para mejorar la calidad de vida y el entorno.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="iv-resultado-de-aprendizaje-de-la-asignatura">IV. Resultado de aprendizaje de la asignatura<a class="headerlink" href="#iv-resultado-de-aprendizaje-de-la-asignatura" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Resultado de aprendizaje</th>
+<th>Producto Académico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al finalizar el curso el alumno desarrolla una aplicación de consola aplicando lógica computacional, estructuras de control, subprogramas y estructuras básicas de datos, para resolver un problema de negocio simple mediante programación estructurada.</td>
+<td><strong>Solución CLI funcional para un problema real y acotado.</strong> Producto construido a partir de dos portafolios progresivos y consolidado en una aplicación CLI con menú repetitivo, validaciones, operaciones de gestión en memoria, búsqueda, ordenamiento, procesamiento de datos, carga inicial y reemplazo completo de datos mediante archivo. La selección de estructuras estáticas y dinámicas debe responder al problema y no a su incorporación forzada.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="v-unidades-de-aprendizaje">V. Unidades de aprendizaje<a class="headerlink" href="#v-unidades-de-aprendizaje" title="Permanent link">&para;</a></h2>
+<h2 id="unidad-1-estructuras-secuenciales-y-condicionales">Unidad 1: Estructuras secuenciales y condicionales<a class="headerlink" href="#unidad-1-estructuras-secuenciales-y-condicionales" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Resultado de aprendizaje</th>
+<th>Producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diseña y construye algoritmos interactivos en consola que resuelven problemas de baja complejidad mediante el modelo Entrada-Proceso-Salida, variables, operaciones, estructuras condicionales y funciones, manteniendo un flujo lógico coherente.</td>
+<td>Portafolio de Soluciones Algorítmicas: de la secuencia a la toma de decisiones.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Criterios de evaluación del producto</th>
+<th>Descripción del producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1) Representación correcta del algoritmo mediante pseudocódigo y el modelo Entrada-Proceso-Salida.<br>2) Uso adecuado de variables, tipos de datos, operadores y conversiones.<br>3) Aplicación correcta de condicionales simples, compuestas, múltiples y anidadas.<br>4) Validación de datos y coherencia entre el problema, el algoritmo y los resultados.<br>5) Organización de las soluciones mediante funciones, con legibilidad y progresión verificable entre los niveles del portafolio.</td>
+<td>Portafolio digital presentado como repositorio de código y acompañado de documentación breve, con problemas organizados en tres niveles: inicial, con soluciones secuenciales; intermedio, con condicionales simples y compuestas; y avanzado, con condicionales múltiples y anidadas organizadas mediante funciones. Las soluciones corresponden a operaciones únicas, sin utilizar todavía ciclos.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Fecha</th>
+<th>Contenido</th>
+<th>Actividad práctica</th>
+<th>Actividad autónoma</th>
+<th style="text-align: right;">HAA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>09/08/2026 - 15/08/2026</td>
+<td>Introducción a la programación: algoritmos, pseudocódigo, modelo Entrada-Proceso-Salida, variables y tipos de datos.</td>
+<td>Representar y desarrollar algoritmos básicos que capturen, procesen y muestren datos.</td>
+<td>Resolver problemas mediante pseudocódigo y el modelo Entrada-Proceso-Salida.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>16/08/2026 - 22/08/2026</td>
+<td>Programación secuencial: operadores aritméticos y de asignación, expresiones aritméticas y precedencia, conversión de tipos, entrada y salida.</td>
+<td>Implementar programas secuenciales con cálculos y conversión de datos.</td>
+<td>Resolver ejercicios de programación secuencial y comprobar sus resultados.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>23/08/2026 - 29/08/2026</td>
+<td>Programación condicional: operadores relacionales y lógicos, expresiones booleanas; condicionales simples, compuestas, múltiples y anidadas.</td>
+<td>Implementar decisiones y validaciones para distintos escenarios de un problema.</td>
+<td>Reforzar el uso de expresiones booleanas y estructuras condicionales.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>30/08/2026 - 05/09/2026</td>
+<td>Funciones y Desarrollo Guiado por Pruebas: funciones, procedimientos, parámetros, retornos y ámbito, aplicados a problemas secuenciales y condicionales.</td>
+<td>Organizar las soluciones en subprogramas y aplicar el ciclo prueba-implementación-refactorización sobre su lógica.</td>
+<td>Refactorizar las soluciones condicionales en funciones y comprobar automáticamente sus casos.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>06/09/2026 - 12/09/2026</td>
+<td>Introducción a la programación, tipos de datos, operadores, estructuras secuenciales y condicionales, y funciones. Evaluación de la Unidad I: 1. Resolver el examen teórico-práctico de los temas de la Unidad I. 2. Presentar y sustentar el Portafolio de Soluciones Algorítmicas.</td>
+<td>Reflexionar sobre los logros y dificultades identificados en la evaluación y sustentación.</td>
+<td></td>
+<td style="text-align: right;">2.5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unidad-2-estructuras-repetitivas-y-operaciones-algoritmicas">Unidad 2: Estructuras repetitivas y operaciones algorítmicas<a class="headerlink" href="#unidad-2-estructuras-repetitivas-y-operaciones-algoritmicas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Resultado de aprendizaje</th>
+<th>Producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descompone problemas en módulos funcionales y reutilizables, aplicando estructuras repetitivas, arreglos unidimensionales y transferencia de datos mediante parámetros y retornos para gestionar y procesar información en memoria y conservar su estado mediante persistencia básica.</td>
+<td>Portafolio de Soluciones Modulares y Procesamiento Iterativo de Datos.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Criterios de evaluación del producto</th>
+<th>Descripción del producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1) Control correcto de estructuras repetitivas definidas y condicionales, centinelas, validaciones y condiciones de parada, sin repeticiones infinitas.<br>2) Procesamiento con contadores, acumuladores, series, repeticiones anidadas, totales, promedios, máximos y mínimos.<br>3) Operaciones de registro, consulta, actualización y eliminación sobre arreglos, con búsqueda, control de duplicados y un algoritmo básico de ordenamiento.<br>4) Organización mediante funciones y procedimientos cohesivos, parámetros y retornos, evitando estado global innecesario.<br>5) Evidencias introductorias de recursividad, análisis de complejidad y mejora justificada de algoritmos, con código organizado y legible.<br>6) Carga inicial y reemplazo completo de los datos mediante archivo, sin realizar CRUD directamente sobre este.</td>
+<td>Portafolio digital organizado en tres niveles: inicial, con estructuras repetitivas, series, centinelas y validaciones; intermedio, con operaciones y algoritmos sobre arreglos; y avanzado, con una solución CLI organizada mediante funciones, parámetros y retornos, que carga los datos al iniciar y permite guardar el estado completo de los arreglos. El nivel avanzado puede constituir la base del Proyecto Integrador Final.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Fecha</th>
+<th>Contenido</th>
+<th>Actividad práctica</th>
+<th>Actividad autónoma</th>
+<th style="text-align: right;">HAA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>13/09/2026 - 19/09/2026</td>
+<td>Estructuras repetitivas definidas: contadores, acumuladores, series y arreglos unidimensionales.</td>
+<td>Registrar y listar datos en un arreglo unidimensional mediante recorridos controlados.</td>
+<td>Practicar repeticiones definidas, series, contadores y acumuladores con arreglos.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>7</td>
+<td>20/09/2026 - 26/09/2026</td>
+<td>Estructuras repetitivas condicionales: centinelas, validación y menús repetitivos.</td>
+<td>Construir el menú repetitivo de la aplicación y validar opciones y datos de entrada.</td>
+<td>Mejorar la navegación, las condiciones de salida y la validación del menú.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>27/09/2026 - 03/10/2026</td>
+<td>Ciclos anidados, recursividad y procesamiento acumulativo: algoritmos de búsqueda y ordenamiento; totales, promedios, máximos y mínimos.</td>
+<td>Implementar funciones probadas para realizar búsquedas y un ordenamiento básico, calcular totales, promedios, máximos y mínimos, y resolver un algoritmo recursivo guiado.</td>
+<td>Comparar el comportamiento de soluciones iterativas y recursivas y comprobar sus resultados mediante pruebas.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>04/10/2026 - 10/10/2026</td>
+<td>Operaciones con arreglos: consulta, actualización, eliminación y control de duplicados.</td>
+<td>Integrar las operaciones de gestión sobre los arreglos utilizando los algoritmos desarrollados.</td>
+<td>Validar las operaciones con diferentes conjuntos de datos y casos límite.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>11/10/2026 - 17/10/2026</td>
+<td>Refactorización, optimización algorítmica y persistencia básica: cohesión y acoplamiento; análisis de complejidad y mejora de algoritmos; carga inicial y reemplazo de datos mediante archivos.</td>
+<td>Analizar el código y los algoritmos, refactorizar su estructura, aplicar una mejora algorítmica justificada e implementar la carga inicial y el reemplazo completo de los datos del archivo.</td>
+<td>Probar las funciones de carga y guardado, comparar la eficiencia antes y después de la mejora y verificar que la refactorización conserve el comportamiento.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>11</td>
+<td>18/10/2026 - 24/10/2026</td>
+<td>Estructuras repetitivas, arreglos, búsqueda, ordenamiento, procesamiento acumulativo, recursividad, refactorización y persistencia básica. Evaluación de la Unidad II: 1. Resolver el examen teórico-práctico de los temas de la Unidad II. 2. Presentar y sustentar el Portafolio de Soluciones Modulares y Procesamiento Iterativo de Datos.</td>
+<td>Reflexionar sobre los logros y dificultades identificados en la evaluación y sustentación.</td>
+<td></td>
+<td style="text-align: right;">2.5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unidad-3-estructuras-de-datos-e-integracion-del-producto">Unidad 3: Estructuras de datos e integración del producto<a class="headerlink" href="#unidad-3-estructuras-de-datos-e-integracion-del-producto" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Resultado de aprendizaje</th>
+<th>Producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selecciona e integra estructuras de datos estáticas y dinámicas pertinentes para desarrollar, demostrar y sustentar una solución CLI funcional orientada a un problema real y acotado.</td>
+<td>Proyecto Integrador Final: solución CLI funcional para un problema real y acotado.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Criterios de evaluación del producto</th>
+<th>Descripción del producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1) Delimitación de un problema real, identificación de beneficiarios y coherencia de la solución propuesta.<br>2) Funcionamiento del flujo principal: menú, validaciones, operaciones de gestión en memoria, búsqueda, ordenamiento, procesamiento de datos, carga inicial y guardado completo del estado.<br>3) Uso justificado de arreglos multidimensionales o paralelos y de al menos una estructura dinámica lineal.<br>4) Evidencia de comprensión de árboles y grafos mediante una práctica guiada; su integración al producto solo se exige cuando aporte valor al caso.<br>5) Demostración técnica sometida a entradas inválidas y casos límite, además de una sustentación breve del impacto de la solución.</td>
+<td>Aplicación CLI para atender una necesidad acotada de una microempresa, actividad productiva, entorno universitario o comunidad. Consolida los aprendizajes de las unidades anteriores, presenta resultados por consola e incorpora persistencia básica por reemplazo completo del archivo, sin exigir bases de datos, exportaciones ni la incorporación artificial de todas las estructuras estudiadas.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Fecha</th>
+<th>Contenido</th>
+<th>Actividad práctica</th>
+<th>Actividad autónoma</th>
+<th style="text-align: right;">HAA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>25/10/2026 - 31/10/2026</td>
+<td>Estructuras de datos estáticas: arreglos bidimensionales, tridimensionales y multidimensionales; arreglos paralelos: índices, recorridos, capacidad, registro y listado de datos.</td>
+<td>Aplicar arreglos bidimensionales o paralelos al producto y explorar arreglos de mayor dimensión mediante ejercicios guiados. Participar en el concurso de programación (viaje de estudios, de ser requerido).</td>
+<td>Resolver ejercicios de índices, recorridos, capacidad, registro y listado de datos.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>13</td>
+<td>01/11/2026 - 07/11/2026</td>
+<td>Estructuras de datos dinámicas lineales: listas, colas y pilas.</td>
+<td>Implementar operaciones básicas con listas, colas y pilas en casos del proyecto. Comparar las operaciones y usos de las estructuras dinámicas lineales.</td>
+<td>Elaborar el informe de participación en el concurso de programación.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>14</td>
+<td>08/11/2026 - 14/11/2026</td>
+<td>Estructuras de datos dinámicas no lineales: árboles y grafos.</td>
+<td>Implementar un recorrido básico de árbol y representar un grafo mediante una práctica guiada, integrándolos al producto solo cuando sean pertinentes.</td>
+<td>Resolver ejercicios introductorios de representación y recorrido de estructuras no lineales. Preparar el guion de demostración, verificar el flujo principal, organizar las evidencias y preparar la explicación técnica del producto.</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>15</td>
+<td>15/11/2026 - 21/11/2026</td>
+<td>Integración de una solución CLI: estructuras de datos, flujo principal, validaciones, persistencia básica, pruebas y documentación. Evaluación de la Unidad III: 1. Resolver la evaluación teórico-práctica de los temas de la Unidad III. 2. Presentar y sustentar el Proyecto Integrador Final.</td>
+<td>Registrar las observaciones del docente y actualizar las evidencias y la entrega final del producto.</td>
+<td></td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>16</td>
+<td>22/11/2026 - 28/11/2026</td>
+<td>Integración de fundamentos de programación: algoritmos, estructuras de control, funciones, arreglos, estructuras de datos y persistencia básica. Continuación de la evaluación de la Unidad III: realizar, según corresponda, la evaluación final individual o las presentaciones y sustentaciones pendientes mediante demostración, preguntas técnicas y revisión de evidencias.</td>
+<td>Actualizar la entrega final y reflexionar sobre los logros y oportunidades de mejora del proceso formativo.</td>
+<td></td>
+<td style="text-align: right;">2.5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vi-estrategias-metodologicas">VI. Estrategias metodológicas<a class="headerlink" href="#vi-estrategias-metodologicas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Estrategia</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Aprendizaje Basado en Problemas</td>
+<td>Centra el aprendizaje en la resolución de problemas reales, una habilidad esencial en casi todas las profesiones. Estimula el pensamiento crítico y la colaboración, elementos clave en el desarrollo de competencias.</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Estudios de caso</td>
+<td>Desarrolla el pensamiento crítico y la toma de decisiones al analizar situaciones complejas, preparando a los estudiantes para enfrentar problemas similares en sus futuras carreras profesionales.</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Proyectos</td>
+<td>Fomentan habilidades de investigación, gestión del tiempo y trabajo en equipo, todas cruciales en el mundo profesional.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vii-recursos-medios-y-materiales">VII. Recursos, medios y materiales<a class="headerlink" href="#vii-recursos-medios-y-materiales" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Guías y/o tutoriales</li>
+<li>Laboratorios</li>
+<li>Internet - Wifi</li>
+<li>Proyector y/o TV Smart</li>
+</ol>
+<h2 id="viii-evaluacion">VIII. Evaluación<a class="headerlink" href="#viii-evaluacion" title="Permanent link">&para;</a></h2>
+<p>La evaluación de los estudiantes se rige por el Reglamento de Estudios, disponible en: <a href="https://upeu.edu.pe/reglamentos/evaluacion">https://upeu.edu.pe/reglamentos/evaluacion</a>. La estructura evaluativa comprende componentes formativos y/o de procesos, de producto y genéricos, reflejando un enfoque integral.</p>
+<ul>
+<li><strong>Evaluación de Sesiones (ES):</strong> promedio de las evaluaciones aplicadas para verificar el proceso de aprendizaje durante las sesiones de las unidades. Su contribución a la nota final es de hasta el 20%.</li>
+<li><strong>Evaluación de Productos (EP):</strong> promedio ponderado de las evaluaciones de los productos entregados en cada unidad. Representa un mínimo del 70% de la nota final.</li>
+<li><strong>Evaluación de Competencias Generales (ECG):</strong> aporta hasta un 10% al cálculo de la nota final.</li>
+</ul>
+<p>Escenarios de evaluación: si el promedio ponderado de la evaluación de los productos es superior a 12.5, la nota final se calcula con la fórmula general de promedio ponderado; si es inferior a 12.5, la nota final corresponde directamente al promedio ponderado de las evaluaciones de productos.</p>
+<table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Unidad</th>
+<th>Producto</th>
+<th>Evaluación</th>
+<th style="text-align: right;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11/09/2026</td>
+<td>Unidad 1: Estructuras secuenciales y condicionales</td>
+<td>Portafolio de Soluciones Algorítmicas: de la secuencia a la toma de decisiones.</td>
+<td>Evaluación de sesiones</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>Evaluación del producto</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>23/10/2026</td>
+<td>Unidad 2: Estructuras repetitivas y operaciones algorítmicas</td>
+<td>Portafolio de Soluciones Modulares y Procesamiento Iterativo de Datos.</td>
+<td>Evaluación de sesiones</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>Evaluación del producto</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td>27/11/2026</td>
+<td>Unidad 3: Estructuras de datos e integración del producto</td>
+<td>Proyecto Integrador Final: solución CLI funcional para un problema real y acotado.</td>
+<td>Evaluación de sesiones</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>Evaluación del producto</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td>27/11/2026</td>
+<td>Competencia General: Servicio y Misión</td>
+<td></td>
+<td>Evaluación de competencia genérica</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th style="text-align: right;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evaluación de sesiones</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>Evaluación del producto</td>
+<td style="text-align: right;">70%</td>
+</tr>
+<tr>
+<td>Evaluación de competencia genérica</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ix-referencias">IX. Referencias<a class="headerlink" href="#ix-referencias" title="Permanent link">&para;</a></h2>
+<h3 id="basica-fuentes-primarias">Básica (fuentes primarias)<a class="headerlink" href="#basica-fuentes-primarias" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Joyanes Aguilar, L. (2020). <em>Fundamentos de programación: algoritmos, estructura de datos y objetos</em> (5.ª ed.). McGraw-Hill. ISBN 978-607-15-1468-4.</li>
+<li>Reina Valera (1960). <em>La Santa Biblia</em>. Sociedades Bíblicas Unidas.</li>
+<li>Lee, K. D., &amp; Hubbard, S. (2024). <em>Data Structures and Algorithms with Python: With an Introduction to Multiprocessing</em> (2.ª ed.). Springer. ISBN 978-3-031-42208-9.</li>
+<li>De la Cueva Hernández, V. M., González Guerra, L. H., &amp; Salinas Gurrión, E. G. (2024). <em>Estructuras de datos y algoritmos fundamentales</em>. Editorial Digital del Tecnológico de Monterrey. ISBN 978-607-501-622-1.</li>
+<li>Álvarez Caules, C. (2024). <em>Arquitectura Java sólida y patrones</em>. Arquitectura Java.</li>
+<li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <em>Introduction to Algorithms</em> (4.ª ed.). The MIT Press. ISBN 978-0-262-04630-5.</li>
+</ol>
+<h3 id="complementaria-fuentes-secundarias">Complementaria (fuentes secundarias)<a class="headerlink" href="#complementaria-fuentes-secundarias" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Villalobos, R. W. M. (s. f.). <em>Fundamentos de Programación Java - Más 100 Algoritmos codificados</em>. Empresa Editora Macro. ISBN 978-6123042387.</li>
+<li>Jiménez, J., Alvarado, L., &amp; Jiménez, E. (2014). <em>Fundamentos de Programación</em> (1.ª ed.). Alfaomega. ISBN 9786076222577.</li>
+<li>Sznajdleder, P. A. (2018). <em>Algoritmos a fondo con implementaciones en C y Java</em> (1.ª ed.). Alfaomega. ISBN 9786077079576.</li>
+<li>Hernández Yáñez, L. <em>Fundamentos de la programación</em>. Libro en PDF gratuito con fundamentos y ejercicios.</li>
+<li>Lévano Rodríguez, D., &amp; Cerdán León, F. E. (2025). <em>Fundamentos de programación con Java</em>. Universidad Peruana Unión. ISBN 978-612-304-792-4.</li>
+<li>García Pérez Schofield, B. <em>Fundamentos de Programación</em>. Temas de pseudocódigo, estructuras de control y funciones.</li>
+<li>Martín Sierra, A. (2018). <em>Java curso práctico de formación</em> (1.ª ed.). RC Alfaomega. ISBN 9789587784282.</li>
+<li>Chacón Terrones de Vargas, J., &amp; Chacón Terrones, L. (2017). <em>Implementación de los módulos de digitalización, digitación y registro de omisos para la Oficina Nacional de Procesos Electorales</em> [Tesis de pregrado]. Universidad Peruana Unión, Lima, Perú.</li>
+<li>Joyanes Aguilar, L. (2012). <em>Fundamentos de programación: algoritmos, estructura de datos y objetos</em>. McGraw-Hill.</li>
+</ol>
+<h3 id="enlaces-de-internet">Enlaces de internet<a class="headerlink" href="#enlaces-de-internet" title="Permanent link">&para;</a></h3>
+<ol>
+<li>PSeInt: <a href="https://pseint.sourceforge.net/">https://pseint.sourceforge.net/</a></li>
+<li>Recursos FP 2026: <a href="https://recursosdecursos.github.io/fp2026/">https://recursosdecursos.github.io/fp2026/</a></li>
+<li>Repositorio del proyecto del curso (en desarrollo): <a href="https://github.com/262fp/market-cli/">https://github.com/262fp/market-cli/</a></li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SortLab · Métodos de Ordenamiento en Java — Simulador Interactivo</title>
+  <meta name="description" content="Aplicación educativa para visualizar, simular y comparar métodos de ordenamiento (Burbuja, Selección, Inserción, Shell, Merge, Quick y Heap Sort) con código Java sincronizado paso a paso.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <i style="height:40%"></i><i style="height:65%"></i><i style="height:30%"></i><i style="height:90%"></i><i style="height:55%"></i>
+      </div>
+      <div>
+        <h1>Sort<span>Lab</span></h1>
+        <p>Métodos de ordenamiento en <b>Java</b></p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab active" data-view="sim" id="tab-sim" role="tab">🔬 Simulador</button>
+      <button class="tab" data-view="race" id="tab-race" role="tab">🏁 Carrera</button>
+      <button class="tab" data-view="analysis" id="tab-analysis" role="tab">📈 Análisis</button>
+      <button class="tab" data-view="theory" id="tab-theory" role="tab">📚 Teoría</button>
+      <span class="tab-indicator" id="tab-indicator"></span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== SIMULADOR ===================== -->
+    <section id="view-sim" class="view active" aria-label="Simulador paso a paso">
+      <div class="sim-grid">
+        <aside class="panel controls">
+          <div class="ctrl-group">
+            <span class="ctrl-label">Algoritmo</span>
+            <div id="algo-list" class="algo-list"></div>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="size">Tamaño del arreglo <b id="size-val">16</b></label>
+            <input type="range" id="size" min="5" max="100" value="16">
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="speed">Velocidad <b id="speed-val">Normal</b></label>
+            <input type="range" id="speed" min="1" max="10" value="4">
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">Tipo de datos</span>
+            <div class="seg" id="data-type">
+              <button class="active" data-type="random" id="dt-random">Aleatorio</button>
+              <button data-type="nearly" id="dt-nearly">Casi ordenado</button>
+              <button data-type="reversed" id="dt-reversed">Invertido</button>
+              <button data-type="few" id="dt-few">Pocos únicos</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="custom-input">Valores personalizados</label>
+            <div class="custom-row">
+              <input id="custom-input" type="text" placeholder="Ej: 29, 10, 14, 37, 13" autocomplete="off">
+              <button id="custom-apply" class="btn small">Usar</button>
+            </div>
+            <small class="hint" id="custom-hint">Enteros de 1 a 999, separados por comas (máx. 100)</small>
+          </div>
+
+          <div class="ctrl-row">
+            <button id="btn-new" class="btn ghost grow">🎲 Nuevo arreglo</button>
+            <button id="btn-sound" class="btn ghost icon" title="Activar sonido">🔇</button>
+          </div>
+
+          <div class="shortcuts">
+            <span><kbd>Espacio</kbd> Play / Pausa</span>
+            <span><kbd>←</kbd><kbd>→</kbd> Paso</span>
+            <span><kbd>R</kbd> Reiniciar</span>
+          </div>
+        </aside>
+
+        <div class="sim-main">
+          <div class="panel viz-panel" id="viz-panel">
+            <div class="viz-head">
+              <div class="viz-title">
+                <span class="algo-icon" id="algo-icon">🫧</span>
+                <div>
+                  <h2 id="algo-title">Burbuja</h2>
+                  <span id="algo-sub" class="sub">Bubble Sort</span>
+                </div>
+              </div>
+              <div class="badges" id="algo-badges"></div>
+            </div>
+            <div class="bars-wrap">
+              <div class="bars" id="bars"></div>
+              <div class="indices" id="indices"></div>
+            </div>
+            <div class="legend">
+              <span><i class="lg base"></i>Sin procesar</span>
+              <span><i class="lg cmp"></i>Comparando</span>
+              <span><i class="lg swap"></i>Intercambio / movimiento</span>
+              <span><i class="lg write"></i>Escritura</span>
+              <span><i class="lg pivot"></i>Pivote / mínimo / key</span>
+              <span><i class="lg sorted"></i>Posición final</span>
+            </div>
+          </div>
+
+          <div class="panel player">
+            <button id="btn-reset" class="pbtn" title="Reiniciar (R)">
+              <svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+            </button>
+            <button id="btn-back" class="pbtn" title="Paso anterior (←)">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg>
+            </button>
+            <button id="btn-play" class="pbtn play" title="Reproducir / Pausa (Espacio)">
+              <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <button id="btn-fwd" class="pbtn" title="Paso siguiente (→)">
+              <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </button>
+            <div class="player-info">
+              <span id="step-count">Paso 0</span>
+              <span id="status-pill" class="pill">Listo</span>
+            </div>
+          </div>
+
+          <div class="panel explain">
+            <div class="explain-msg" id="explain-msg"></div>
+            <ol id="log" class="log"></ol>
+          </div>
+
+          <div class="stats">
+            <div class="stat" style="--c:var(--cmp)"><span>Comparaciones</span><b id="stat-cmp">0</b></div>
+            <div class="stat" style="--c:var(--swap)"><span>Intercambios</span><b id="stat-swap">0</b></div>
+            <div class="stat" style="--c:var(--write)"><span>Escrituras</span><b id="stat-write">0</b></div>
+            <div class="stat" style="--c:var(--primary)"><span>Pasos totales</span><b id="stat-steps">0</b></div>
+          </div>
+        </div>
+
+        <div class="panel code-panel">
+          <div class="code-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span id="code-file" class="code-file">BubbleSort.java</span>
+            <button id="btn-copy" class="btn small ghost" title="Copiar código">📋 Copiar</button>
+          </div>
+          <div class="code" id="code"></div>
+        </div>
+      </div>
+
+      <div class="panel info-panel" id="info-panel"></div>
+    </section>
+
+    <!-- ===================== CARRERA ===================== -->
+    <section id="view-race" class="view" aria-label="Carrera de algoritmos">
+      <div class="panel race-controls">
+        <div class="section-intro">
+          <h2>🏁 Carrera de algoritmos</h2>
+          <p>Todos los algoritmos ordenan <b>exactamente el mismo arreglo</b>. En cada fotograma cada uno ejecuta la misma cantidad de operaciones (comparaciones, intercambios o escrituras): gana el que necesita <b>menos operaciones</b>.</p>
+        </div>
+        <div class="race-algos" id="race-algos"></div>
+        <div class="race-opts">
+          <label class="opt">Tamaño <b id="race-size-val">50</b>
+            <input type="range" id="race-size" min="10" max="150" value="50">
+          </label>
+          <label class="opt">Datos
+            <select id="race-data">
+              <option value="random">Aleatorio</option>
+              <option value="nearly">Casi ordenado</option>
+              <option value="reversed">Invertido</option>
+              <option value="few">Pocos únicos</option>
+              <option value="sorted">Ya ordenado</option>
+            </select>
+          </label>
+          <label class="opt">Velocidad
+            <select id="race-speed">
+              <option value="1">🐢 Lenta</option>
+              <option value="2">Normal</option>
+              <option value="3" selected>Rápida</option>
+              <option value="4">Muy rápida</option>
+              <option value="5">🚀 Turbo</option>
+            </select>
+          </label>
+          <button id="race-new" class="btn ghost">🎲 Nuevo arreglo</button>
+          <button id="race-start" class="btn primary">▶ Iniciar carrera</button>
+        </div>
+      </div>
+      <div class="race-grid" id="race-grid"></div>
+      <div class="panel race-results hidden" id="race-results"></div>
+    </section>
+
+    <!-- ===================== ANÁLISIS ===================== -->
+    <section id="view-analysis" class="view" aria-label="Análisis empírico">
+      <div class="panel analysis-head">
+        <div class="section-intro">
+          <h2>📈 Análisis empírico de rendimiento</h2>
+          <p>Ejecuta cada algoritmo (sin animación) con arreglos de distintos tamaños y cuenta las operaciones realizadas. Observa cómo las curvas <b>O(n²)</b> se disparan frente a las <b>O(n log n)</b>.</p>
+        </div>
+        <div class="race-opts">
+          <label class="opt">Datos
+            <select id="an-data">
+              <option value="random">Aleatorio</option>
+              <option value="nearly">Casi ordenado</option>
+              <option value="reversed">Invertido</option>
+              <option value="sorted">Ya ordenado</option>
+            </select>
+          </label>
+          <label class="opt">Métrica
+            <select id="an-metric">
+              <option value="ops">Operaciones totales</option>
+              <option value="cmp">Comparaciones</option>
+              <option value="mov">Intercambios + escrituras</option>
+            </select>
+          </label>
+          <label class="opt check"><input type="checkbox" id="an-log"> Escala logarítmica</label>
+          <button id="an-run" class="btn primary">⚙️ Ejecutar análisis</button>
+        </div>
+        <div class="progress hidden" id="an-progress"><div id="an-bar"></div><span id="an-label"></span></div>
+      </div>
+      <div class="panel chart-panel">
+        <div class="chart-legend" id="chart-legend"></div>
+        <div class="chart-box"><canvas id="chart"></canvas><div class="chart-empty" id="chart-empty">Presiona <b>Ejecutar análisis</b> para generar la gráfica</div></div>
+      </div>
+      <div class="panel table-panel">
+        <h3>Resultados (operaciones por tamaño n)</h3>
+        <div class="table-wrap"><table id="an-table" class="data-table"></table></div>
+      </div>
+    </section>
+
+    <!-- ===================== TEORÍA ===================== -->
+    <section id="view-theory" class="view" aria-label="Teoría">
+      <div class="theory-hero panel">
+        <div>
+          <h2>¿Qué es un método de ordenamiento?</h2>
+          <p>Es un algoritmo que reorganiza los elementos de una colección (por ejemplo un <code>int[]</code>) siguiendo un criterio, normalmente de menor a mayor. Elegir bien el método puede hacer que un programa tarde <b>milisegundos en lugar de horas</b>.</p>
+          <div class="concepts">
+            <div class="concept"><h4>⏱️ Complejidad temporal</h4><p>Cuántas operaciones realiza según el tamaño <code>n</code>. Se expresa con notación <b>Big-O</b>.</p></div>
+            <div class="concept"><h4>💾 Complejidad espacial</h4><p>Memoria extra que necesita. <b>In-place</b> = usa O(1) memoria adicional.</p></div>
+            <div class="concept"><h4>⚖️ Estabilidad</h4><p>Un algoritmo es <b>estable</b> si mantiene el orden relativo de elementos iguales. Clave al ordenar objetos.</p></div>
+          </div>
+        </div>
+        <div class="growth">
+          <h4>¿Cuánto crece el trabajo?</h4>
+          <table class="data-table compact">
+            <thead><tr><th>n</th><th>O(n)</th><th>O(n log n)</th><th>O(n²)</th></tr></thead>
+            <tbody>
+              <tr><td>10</td><td>10</td><td>33</td><td>100</td></tr>
+              <tr><td>100</td><td>100</td><td>664</td><td>10 000</td></tr>
+              <tr><td>1 000</td><td>1 000</td><td>9 966</td><td>1 000 000</td></tr>
+              <tr><td>1 000 000</td><td>10⁶</td><td>≈2·10⁷</td><td class="bad-text">10¹²</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Tabla comparativa de complejidad</h3>
+        <div class="table-wrap"><table id="complexity-table" class="data-table"></table></div>
+      </div>
+
+      <div class="algo-cards" id="algo-cards"></div>
+
+      <div class="java-grid">
+        <div class="panel java-tips">
+          <h3>☕ ¿Y en Java real qué se usa?</h3>
+          <ul class="tips">
+            <li><b>Arrays.sort(int[])</b> (primitivos) usa <b>Dual-Pivot Quicksort</b>: muy rápido, no necesita estabilidad.</li>
+            <li><b>Arrays.sort(Object[])</b> y <b>Collections.sort(List)</b> usan <b>TimSort</b>: híbrido de Merge + Insertion, <b>estable</b>.</li>
+            <li>Para arreglos pequeños, ambos cambian internamente a <b>Insertion Sort</b>.</li>
+            <li>Para ordenar objetos propios implementa <code>Comparable</code> o usa un <code>Comparator</code>.</li>
+          </ul>
+          <div class="code static" id="java-api-code"></div>
+        </div>
+        <div class="panel java-tips">
+          <h3>🧪 Plantilla para practicar</h3>
+          <p class="muted">Copia esta clase, pega el método que quieras desde el simulador y ejecútala.</p>
+          <div class="code static" id="java-template-code"></div>
+          <button id="btn-copy-template" class="btn small ghost">📋 Copiar plantilla</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">SortLab · Herramienta didáctica para la clase de Programación en Java</footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/algorithms.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

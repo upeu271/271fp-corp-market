@@ -1,0 +1,2432 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271fp-corp-market/sesiones/S15_Integracion_Solucion_CLI/">
+      
+      
+        <link rel="prev" href="../S14_Estructuras_No_Lineales/">
+      
+      
+        <link rel="next" href="../S16_Continuacion_Evaluacion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Fundamentos de Programación - S15 - Integración de una solución CLI y evaluación de la Unidad III</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s15-integracion-de-una-solucion-cli-y-evaluacion-de-la-unidad-iii" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Fundamentos de Programación" class="md-header__button md-logo" aria-label="Fundamentos de Programación" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Fundamentos de Programación
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S15 - Integración de una solución CLI y evaluación de la Unidad III
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271fp-corp-market" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271fp-corp-market
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Fundamentos de Programación" class="md-nav__button md-logo" aria-label="Fundamentos de Programación" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Fundamentos de Programación
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271fp-corp-market" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271fp-corp-market
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Proyecto Sello
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guía de Proyecto Sello
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brief técnico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u1-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u3-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U3 / Producto Final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_fp_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Estructuras secuenciales y condicionales
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Estructuras secuenciales y condicionales
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S01_Introduccion_Programacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Introducción a la programación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S02_Programacion_Secuencial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Programación secuencial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S03_Programacion_Condicional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Programación condicional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S04_Funciones_Desarrollo_Pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Funciones y desarrollo guiado por pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S05_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Estructuras repetitivas y operaciones algorítmicas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Estructuras repetitivas y operaciones algorítmicas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S06_Repetitivas_Definidas_Arreglos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Estructuras repetitivas definidas y arreglos unidimensionales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S07_Repetitivas_Condicionales_Menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Estructuras repetitivas condicionales y menús
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S08_Anidados_Recursividad_Acumulativo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Ciclos anidados, recursividad y procesamiento acumulativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S09_Operaciones_Arreglos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Operaciones con arreglos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S10_Refactorizacion_Persistencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Refactorización, optimización y persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S11_Evaluacion_Unidad_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 - Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Estructuras de datos e integración del producto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    III. Estructuras de datos e integración del producto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S12_Estructuras_Estaticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 - Estructuras de datos estáticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S13_Estructuras_Dinamicas_Lineales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 - Estructuras de datos dinámicas lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S14_Estructuras_No_Lineales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S14 - Estructuras de datos dinámicas no lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 - Integración de una solución CLI y evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 - Integración de una solución CLI y evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-proposito-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Propósito de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-integracion-de-la-solucion-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Integración de la solución CLI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Integración de la solución CLI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-del-problema-a-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Del problema a la solución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-especificacion-de-la-solucion-de-referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Especificación de la solución de referencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-modulos-de-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Módulos de la solución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-pruebas-de-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Pruebas de la solución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-ejecucion-con-entradas-invalidas-y-casos-limite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Ejecución con entradas inválidas y casos límite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-documentacion-y-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Documentación y repositorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-producto-evaluado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Producto evaluado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Producto evaluado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lo-que-acumulaste-sesion-por-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo que acumulaste sesión por sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-evaluacion-teorico-practica-s12-s14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Evaluación teórico-práctica (S12-S14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sustentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sustentación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-observaciones-y-entrega-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Observaciones y entrega final
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S16_Continuacion_Evaluacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S16 - Continuación de la evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-proposito-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Propósito de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-integracion-de-la-solucion-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Integración de la solución CLI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Integración de la solución CLI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-del-problema-a-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Del problema a la solución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-especificacion-de-la-solucion-de-referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Especificación de la solución de referencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-modulos-de-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Módulos de la solución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-pruebas-de-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Pruebas de la solución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-ejecucion-con-entradas-invalidas-y-casos-limite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Ejecución con entradas inválidas y casos límite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-documentacion-y-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Documentación y repositorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-producto-evaluado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Producto evaluado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Producto evaluado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lo-que-acumulaste-sesion-por-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo que acumulaste sesión por sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-evaluacion-teorico-practica-s12-s14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Evaluación teórico-práctica (S12-S14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sustentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sustentación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-observaciones-y-entrega-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Observaciones y entrega final
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="s15-integracion-de-una-solucion-cli-y-evaluacion-de-la-unidad-iii">S15 - Integración de una solución CLI y Evaluación de la Unidad III<a class="headerlink" href="#s15-integracion-de-una-solucion-cli-y-evaluacion-de-la-unidad-iii" title="Permanent link">&para;</a></h1>
+<h2 id="1-proposito-de-la-sesion">1. Propósito de la sesión<a class="headerlink" href="#1-proposito-de-la-sesion" title="Permanent link">&para;</a></h2>
+<p>Esta sesión integra todo lo aprendido en una <strong>solución CLI</strong> funcional y cierra la Unidad III de <strong>Fundamentos de Programación</strong>. El sílabo (sesión 15) define:</p>
+<ol>
+<li>Integrar estructuras de datos, flujo principal, validaciones, persistencia básica, pruebas y documentación.</li>
+<li>Resolver la evaluación teórico-práctica de los temas de la Unidad III (sesiones S12-S14).</li>
+<li>Presentar y sustentar el <strong>Proyecto Integrador Final</strong>.</li>
+<li>Registrar las observaciones del docente y actualizar las evidencias y la entrega final.</li>
+</ol>
+<h2 id="2-integracion-de-la-solucion-cli">2. Integración de la solución CLI<a class="headerlink" href="#2-integracion-de-la-solucion-cli" title="Permanent link">&para;</a></h2>
+<h3 id="21-del-problema-a-la-solucion">2.1 Del problema a la solución<a class="headerlink" href="#21-del-problema-a-la-solucion" title="Permanent link">&para;</a></h3>
+<p><strong>Figura 1. Del problema a la solución CLI</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    A["Problema real y acotado"] --&gt; B["Especificación: qué debe hacer"]
+    B --&gt; C["Plan: módulos y estructuras"]
+    C --&gt; D["Tareas pequeñas con prueba"]
+    D --&gt; E["Implementación"]
+    E --&gt; F["Validación contra la especificación"]
+    F --&gt;|"No cumple"| D
+    F --&gt;|Cumple| G["Demostración y sustentación"]</code></pre>
+<p>El <strong>desarrollo guiado por especificaciones</strong> (<em>spec-driven development</em>) invierte el orden habitual: primero se escribe <strong>qué</strong> debe hacer el programa y cómo se sabrá que lo hace; después se decide <strong>cómo</strong> construirlo; y al final se valida el resultado contra lo escrito. Esto evita construir funciones que nadie pidió y deja una base clara para la sustentación.</p>
+<p><strong>Tabla 1. Fases del desarrollo guiado por especificaciones</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Pregunta que responde</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Especificar</td>
+<td>¿Qué problema resuelve y cómo sabré que funciona?</td>
+<td>Documento corto con funciones y criterios de aceptación</td>
+</tr>
+<tr>
+<td>Planificar</td>
+<td>¿Qué módulos y estructuras de datos uso?</td>
+<td>Lista de clases y justificación de cada estructura</td>
+</tr>
+<tr>
+<td>Tareas</td>
+<td>¿Cuál es el siguiente paso pequeño que puedo probar?</td>
+<td>Lista de tareas, cada una con su prueba</td>
+</tr>
+<tr>
+<td>Implementar</td>
+<td>¿Cómo escribo ese paso?</td>
+<td>Código que pasa su prueba</td>
+</tr>
+<tr>
+<td>Validar</td>
+<td>¿Cumple cada criterio de la especificación?</td>
+<td>Demostración con casos válidos, inválidos y límite</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-especificacion-de-la-solucion-de-referencia">2.2 Especificación de la solución de referencia<a class="headerlink" href="#22-especificacion-de-la-solucion-de-referencia" title="Permanent link">&para;</a></h3>
+<p>La solución de referencia es el <code>market</code> del curso: un inventario de consola para una tienda de barrio. Su especificación es el documento que guía todo lo demás. Usa este mismo formato para el problema <strong>real y acotado</strong> de tu producto final (una microempresa, una actividad productiva, un entorno universitario o una comunidad):</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># Especificación: MARKET (CLI de inventario)</span>
+
+<span class="gu">## 1. Problema</span>
+La tienda de barrio "Don Lucho" lleva su inventario en un cuaderno. Pierde ventas por no saber qué falta y pierde tiempo al buscar precios.
+
+<span class="gu">## 2. Beneficiarios</span>
+<span class="k">-</span><span class="w"> </span>Don Lucho, dueño de la tienda (usuario principal).
+<span class="k">-</span><span class="w"> </span>Su ayudante, que registra las ventas del día.
+
+<span class="gu">## 3. Alcance</span>
+Entra: registrar productos, listarlos por precio, buscarlos, vender, deshacer el último registro, ver un reporte y conservar los datos entre ejecuciones.
+No entra: base de datos, exportaciones, usuarios y contraseñas, pagos.
+
+<span class="gu">## 4. Funciones y criterios de aceptación</span>
+| Función | Criterio de aceptación |
+|---|---|
+| Registrar | Rechaza códigos repetidos, precios &lt;= 0 y stock negativo, con un mensaje claro |
+| Vender | Rechaza códigos inexistentes, cantidades &lt;= 0 y cantidades mayores al stock |
+| Deshacer | Elimina el último producto registrado; avisa si no hay nada que deshacer |
+| Reporte | Muestra cantidad, valor del inventario, producto más caro y stock bajo |
+| Persistencia | Carga al iniciar; guarda el estado completo al salir; tolera archivo inexistente y líneas dañadas |
+
+<span class="gu">## 5. Datos y estructuras</span>
+| Dato | Estructura | Justificación |
+|---|---|---|
+| Catálogo de productos | Lista dinámica (<span class="sb">`ArrayList`</span>) | La cantidad de productos no se conoce de antemano |
+| Historial de registros | Pila (<span class="sb">`ArrayDeque`</span>) | Deshacer exige sacar primero el último registrado |
+
+<span class="gu">## 6. Casos límite</span>
+Catálogo vacío, archivo inexistente, línea dañada en el archivo, entrada que no es un número, opción fuera del menú.
+</code></pre></div>
+<h3 id="23-modulos-de-la-solucion">2.3 Módulos de la solución<a class="headerlink" href="#23-modulos-de-la-solucion" title="Permanent link">&para;</a></h3>
+<p><strong>Figura 2. Módulos de la solución CLI de referencia</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    CLI["MarketCli: menú y flujo principal"] --&gt; ENT["Entrada: lectura y validación"]
+    CLI --&gt; CAT["Catalogo: reglas del negocio"]
+    CLI --&gt; ARC["ArchivoCsv: carga y guardado completo"]
+    CAT --&gt; PRO["Producto: registro de datos"]
+    ARC --&gt; PRO</code></pre>
+<p>Cada clase tiene una sola responsabilidad: <code>Entrada</code> lee y valida lo que escribe el usuario, <code>Catalogo</code> aplica las reglas del negocio sin imprimir nada, <code>ArchivoCsv</code> carga y guarda, y <code>MarketCli</code> conecta todo con el menú. Gracias a esa separación, el <code>Catalogo</code> se puede <strong>probar sin teclado ni pantalla</strong>.</p>
+<p><strong><code>Producto.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">Producto</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">precio</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">stock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Producto</span><span class="w"> </span><span class="nf">conStock</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">nuevoStock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Producto</span><span class="p">(</span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">precio</span><span class="p">,</span><span class="w"> </span><span class="n">nuevoStock</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong><code>Catalogo.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayDeque</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Comparator</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Deque</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Catalogo</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">productos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span><span class="w">       </span><span class="c1">// estructura dinámica lineal: el catálogo crece</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Deque</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">registrados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayDeque</span><span class="o">&lt;&gt;</span><span class="p">();</span><span class="w">     </span><span class="c1">// pila: códigos en el orden en que se registraron</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">cantidad</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">productos</span><span class="p">.</span><span class="na">size</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">todos</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">productos</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">productos</span><span class="p">.</span><span class="na">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">productos</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">i</span><span class="p">).</span><span class="na">codigo</span><span class="p">().</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="n">codigo</span><span class="p">.</span><span class="na">trim</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Devuelve null si se registró; si no, el motivo del rechazo.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">registrar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">precio</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">stock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">codigo</span><span class="p">.</span><span class="na">isBlank</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="na">isBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"El código y el nombre son obligatorios."</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">precio</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"El precio debe ser mayor que cero."</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stock</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"El stock no puede ser negativo."</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">buscar</span><span class="p">(</span><span class="n">codigo</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"Ya existe un producto con el código "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">codigo</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">toUpperCase</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Producto</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Producto</span><span class="p">(</span><span class="n">codigo</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">toUpperCase</span><span class="p">(),</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">replace</span><span class="p">(</span><span class="s">","</span><span class="p">,</span><span class="w"> </span><span class="s">" "</span><span class="p">),</span><span class="w"> </span><span class="n">precio</span><span class="p">,</span><span class="w"> </span><span class="n">stock</span><span class="p">);</span>
+<span class="w">        </span><span class="n">productos</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">nuevo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">registrados</span><span class="p">.</span><span class="na">push</span><span class="p">(</span><span class="n">nuevo</span><span class="p">.</span><span class="na">codigo</span><span class="p">());</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Devuelve null si se vendió; si no, el motivo del rechazo.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">vender</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">posicion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buscar</span><span class="p">(</span><span class="n">codigo</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">posicion</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"No existe un producto con el código "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">codigo</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">toUpperCase</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cantidad</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"La cantidad debe ser mayor que cero."</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Producto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">productos</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">posicion</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cantidad</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">stock</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"Stock insuficiente: quedan "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">stock</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">productos</span><span class="p">.</span><span class="na">set</span><span class="p">(</span><span class="n">posicion</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">conStock</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">stock</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cantidad</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Deshace el último registro. Devuelve el código eliminado o null si no hay nada que deshacer.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">deshacerUltimoRegistro</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">registrados</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">registrados</span><span class="p">.</span><span class="na">pop</span><span class="p">();</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">posicion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buscar</span><span class="p">(</span><span class="n">codigo</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">posicion</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">productos</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">posicion</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">codigo</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">ordenadosPorPrecio</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">copia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">productos</span><span class="p">);</span>
+<span class="w">        </span><span class="n">copia</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">Comparator</span><span class="p">.</span><span class="na">comparingDouble</span><span class="p">(</span><span class="n">Producto</span><span class="p">::</span><span class="n">precio</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">copia</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">valorInventario</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Producto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">productos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">precio</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">stock</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Producto</span><span class="w"> </span><span class="nf">masCaro</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Producto</span><span class="w"> </span><span class="n">mejor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Producto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">productos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mejor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">precio</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">mejor</span><span class="p">.</span><span class="na">precio</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">mejor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">mejor</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">conStockBajo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">umbral</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bajos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Producto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">productos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">stock</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">umbral</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">bajos</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bajos</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Reemplaza todo el contenido del catálogo (carga inicial). Reinicia el historial de registros.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">reemplazarCon</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nuevos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">productos</span><span class="p">.</span><span class="na">clear</span><span class="p">();</span>
+<span class="w">        </span><span class="n">registrados</span><span class="p">.</span><span class="na">clear</span><span class="p">();</span>
+<span class="w">        </span><span class="n">productos</span><span class="p">.</span><span class="na">addAll</span><span class="p">(</span><span class="n">nuevos</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>Catalogo</code> usa dos estructuras con su justificación: un <code>ArrayList</code> porque la cantidad de productos no se conoce de antemano, y una pila (<code>ArrayDeque</code>) porque deshacer exige sacar primero el último registrado. No usa un árbol ni un grafo porque este problema no tiene jerarquía ni conexiones: <strong>la integración de árboles y grafos solo se exige cuando aporta valor al caso</strong>.</p>
+<p><strong><code>ArchivoCsv.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.charset.StandardCharsets</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Paths</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.StandardCopyOption</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ArchivoCsv</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">ENCABEZADO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"codigo,nombre,precio,stock"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// Reemplaza el archivo completo con el estado actual.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">guardar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">ruta</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">productos</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lineas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">lineas</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">ENCABEZADO</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Producto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">productos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">lineas</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">codigo</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">","</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">nombre</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">","</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">precio</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">","</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">stock</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Path</span><span class="w"> </span><span class="n">destino</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Paths</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">ruta</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">destino</span><span class="p">.</span><span class="na">getParent</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Files</span><span class="p">.</span><span class="na">createDirectories</span><span class="p">(</span><span class="n">destino</span><span class="p">.</span><span class="na">getParent</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Path</span><span class="w"> </span><span class="n">temporal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Paths</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">ruta</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">".tmp"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Files</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">temporal</span><span class="p">,</span><span class="w"> </span><span class="n">lineas</span><span class="p">,</span><span class="w"> </span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Files</span><span class="p">.</span><span class="na">move</span><span class="p">(</span><span class="n">temporal</span><span class="p">,</span><span class="w"> </span><span class="n">destino</span><span class="p">,</span><span class="w"> </span><span class="n">StandardCopyOption</span><span class="p">.</span><span class="na">REPLACE_EXISTING</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Lee el archivo completo. Si no existe, devuelve una lista vacía; las líneas dañadas se ignoran.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">cargar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">ruta</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">productos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Path</span><span class="w"> </span><span class="n">origen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Paths</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">ruta</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Files</span><span class="p">.</span><span class="na">exists</span><span class="p">(</span><span class="n">origen</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">productos</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lineas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">readAllLines</span><span class="p">(</span><span class="n">origen</span><span class="p">,</span><span class="w"> </span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">lineas</span><span class="p">.</span><span class="na">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">partes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lineas</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">i</span><span class="p">).</span><span class="na">split</span><span class="p">(</span><span class="s">","</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">partes</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">productos</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Producto</span><span class="p">(</span><span class="n">partes</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">partes</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">parseDouble</span><span class="p">(</span><span class="n">partes</span><span class="o">[</span><span class="mi">2</span><span class="o">]</span><span class="p">),</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">partes</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">)));</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">NumberFormatException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// línea con datos inválidos: se ignora</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">productos</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong><code>Entrada.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Entrada</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Scanner</span><span class="w"> </span><span class="n">sc</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Entrada</span><span class="p">(</span><span class="n">Scanner</span><span class="w"> </span><span class="n">sc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">sc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sc</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">leerEntero</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">mensaje</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">minimo</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">maximo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="n">mensaje</span><span class="p">);</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">valor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">sc</span><span class="p">.</span><span class="na">nextLine</span><span class="p">().</span><span class="na">trim</span><span class="p">());</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">minimo</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">valor</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maximo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="n">valor</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">NumberFormatException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// se repite la pregunta</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"  Valor inválido: escribe un entero entre "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">minimo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" y "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">maximo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">leerDecimal</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">mensaje</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="n">mensaje</span><span class="p">);</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">parseDouble</span><span class="p">(</span><span class="n">sc</span><span class="p">.</span><span class="na">nextLine</span><span class="p">().</span><span class="na">trim</span><span class="p">());</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">NumberFormatException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"  Valor inválido: escribe un número, por ejemplo 12.50."</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">leerTexto</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">mensaje</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="n">mensaje</span><span class="p">);</span>
+<span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sc</span><span class="p">.</span><span class="na">nextLine</span><span class="p">().</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">texto</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">texto</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"  El texto no puede estar vacío."</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong><code>MarketCli.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Locale</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MarketCli</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">RUTA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"data/productos.csv"</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">UMBRAL_STOCK_BAJO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">mostrar</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lista</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lista</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"  (sin productos)"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Producto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">lista</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"  %-5s %-18s S/ %8.2f  stock %3d%n"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">codigo</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">nombre</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">precio</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">stock</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">registrar</span><span class="p">(</span><span class="n">Catalogo</span><span class="w"> </span><span class="n">catalogo</span><span class="p">,</span><span class="w"> </span><span class="n">Entrada</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">leerTexto</span><span class="p">(</span><span class="s">"  Código: "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">leerTexto</span><span class="p">(</span><span class="s">"  Nombre: "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">leerDecimal</span><span class="p">(</span><span class="s">"  Precio: "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">stock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">leerEntero</span><span class="p">(</span><span class="s">"  Stock : "</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">precio</span><span class="p">,</span><span class="w"> </span><span class="n">stock</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"  Registrado: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">codigo</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">toUpperCase</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"  No se registró. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">error</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">vender</span><span class="p">(</span><span class="n">Catalogo</span><span class="w"> </span><span class="n">catalogo</span><span class="p">,</span><span class="w"> </span><span class="n">Entrada</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">leerTexto</span><span class="p">(</span><span class="s">"  Código: "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">leerEntero</span><span class="p">(</span><span class="s">"  Cantidad: "</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">vender</span><span class="p">(</span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"  Venta registrada."</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"  No se vendió. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">error</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="n">Catalogo</span><span class="w"> </span><span class="n">catalogo</span><span class="p">,</span><span class="w"> </span><span class="n">Entrada</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">posicion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">buscar</span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="na">leerTexto</span><span class="p">(</span><span class="s">"  Código: "</span><span class="p">));</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">posicion</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"  No existe ese código."</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">mostrar</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">catalogo</span><span class="p">.</span><span class="na">todos</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="n">posicion</span><span class="p">)));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">reporte</span><span class="p">(</span><span class="n">Catalogo</span><span class="w"> </span><span class="n">catalogo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"  Productos: %d%n"</span><span class="p">,</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">cantidad</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"  Valor del inventario: S/ %.2f%n"</span><span class="p">,</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">valorInventario</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Producto</span><span class="w"> </span><span class="n">caro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">masCaro</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"  Más caro: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">caro</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"-"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">caro</span><span class="p">.</span><span class="na">nombre</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" (S/ "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">caro</span><span class="p">.</span><span class="na">precio</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"  Con stock bajo (&lt;= "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UMBRAL_STOCK_BAJO</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"):"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">mostrar</span><span class="p">(</span><span class="n">catalogo</span><span class="p">.</span><span class="na">conStockBajo</span><span class="p">(</span><span class="n">UMBRAL_STOCK_BAJO</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Locale</span><span class="p">.</span><span class="na">setDefault</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">US</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Entrada</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Entrada</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Catalogo</span><span class="w"> </span><span class="n">catalogo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Catalogo</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">catalogo</span><span class="p">.</span><span class="na">reemplazarCon</span><span class="p">(</span><span class="n">ArchivoCsv</span><span class="p">.</span><span class="na">cargar</span><span class="p">(</span><span class="n">RUTA</span><span class="p">));</span><span class="w">                     </span><span class="c1">// carga inicial</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"MARKET - Productos cargados: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">cantidad</span><span class="p">());</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">opcion</span><span class="p">;</span>
+<span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">opcion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">leerEntero</span><span class="p">(</span><span class="s">"Opción: "</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">);</span>
+<span class="w">            </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">opcion</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">registrar</span><span class="p">(</span><span class="n">catalogo</span><span class="p">,</span><span class="w"> </span><span class="n">in</span><span class="p">);</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">mostrar</span><span class="p">(</span><span class="n">catalogo</span><span class="p">.</span><span class="na">ordenadosPorPrecio</span><span class="p">());</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">buscar</span><span class="p">(</span><span class="n">catalogo</span><span class="p">,</span><span class="w"> </span><span class="n">in</span><span class="p">);</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">vender</span><span class="p">(</span><span class="n">catalogo</span><span class="p">,</span><span class="w"> </span><span class="n">in</span><span class="p">);</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">String</span><span class="w"> </span><span class="n">codigo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">deshacerUltimoRegistro</span><span class="p">();</span>
+<span class="w">                    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">codigo</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"  No hay registros que deshacer."</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"  Se deshizo el registro de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">codigo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">reporte</span><span class="p">(</span><span class="n">catalogo</span><span class="p">);</span>
+<span class="w">                </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">opcion</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">7</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">ArchivoCsv</span><span class="p">.</span><span class="na">guardar</span><span class="p">(</span><span class="n">RUTA</span><span class="p">,</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">todos</span><span class="p">());</span><span class="w">                            </span><span class="c1">// guardado completo del estado</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Estado guardado: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">cantidad</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" productos. Hasta pronto."</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="24-pruebas-de-la-solucion">2.4 Pruebas de la solución<a class="headerlink" href="#24-pruebas-de-la-solucion" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 2. Qué cubren las 28 pruebas de la solución de referencia</strong></p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Casos que cubre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registrar</td>
+<td>Válido, código repetido con otra capitalización, precio cero, stock negativo, nombre vacío, coma en el nombre</td>
+</tr>
+<tr>
+<td>Vender</td>
+<td>Válido, mayor que el stock, código inexistente, cantidad cero, el stock no cambia con los rechazos</td>
+</tr>
+<tr>
+<td>Consultas</td>
+<td>Valor del inventario, producto más caro, orden por precio, stock bajo</td>
+</tr>
+<tr>
+<td>Deshacer</td>
+<td>Último registrado, de nuevo, nada que deshacer</td>
+</tr>
+<tr>
+<td>Catálogo vacío</td>
+<td>Más caro y valor del inventario sin productos</td>
+</tr>
+<tr>
+<td>Persistencia</td>
+<td>Guardar y cargar, archivo inexistente, carga inicial que reemplaza el catálogo</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>MarketTest.java</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MarketTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Catalogo</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Catalogo</span><span class="p">();</span>
+
+<span class="w">        </span><span class="c1">// registrar</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"registrar válido"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="s">"p01"</span><span class="p">,</span><span class="w"> </span><span class="s">"Teclado"</span><span class="p">,</span><span class="w"> </span><span class="mf">180.50</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"el código se guarda en mayúsculas"</span><span class="p">,</span><span class="w"> </span><span class="s">"P01"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">todos</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="na">codigo</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"código repetido (otra capitalización)"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ya existe un producto con el código P01."</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="s">"P01"</span><span class="p">,</span><span class="w"> </span><span class="s">"Otro"</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"precio cero"</span><span class="p">,</span><span class="w"> </span><span class="s">"El precio debe ser mayor que cero."</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mouse"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"stock negativo"</span><span class="p">,</span><span class="w"> </span><span class="s">"El stock no puede ser negativo."</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mouse"</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"nombre vacío"</span><span class="p">,</span><span class="w"> </span><span class="s">"El código y el nombre son obligatorios."</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="s">"  "</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"registrar el segundo"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mouse, óptico"</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"la coma del nombre se reemplaza"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mouse  óptico"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">todos</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="na">nombre</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"cantidad tras los rechazos"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">cantidad</span><span class="p">());</span>
+
+<span class="w">        </span><span class="c1">// vender</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"vender válido"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">vender</span><span class="p">(</span><span class="s">"p02"</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"el stock baja"</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">todos</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="na">stock</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"vender más que el stock"</span><span class="p">,</span><span class="w"> </span><span class="s">"Stock insuficiente: quedan 50."</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">vender</span><span class="p">(</span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="mi">51</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"vender un código inexistente"</span><span class="p">,</span><span class="w"> </span><span class="s">"No existe un producto con el código P99."</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">vender</span><span class="p">(</span><span class="s">"P99"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"vender cantidad cero"</span><span class="p">,</span><span class="w"> </span><span class="s">"La cantidad debe ser mayor que cero."</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">vender</span><span class="p">(</span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"el stock no cambió con los rechazos"</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">todos</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="na">stock</span><span class="p">());</span>
+
+<span class="w">        </span><span class="c1">// consultas</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"valor del inventario"</span><span class="p">,</span><span class="w"> </span><span class="mf">180.50</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">25</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">45</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">valorInventario</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"el más caro"</span><span class="p">,</span><span class="w"> </span><span class="s">"P01"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">masCaro</span><span class="p">().</span><span class="na">codigo</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"orden por precio: primero el más barato"</span><span class="p">,</span><span class="w"> </span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">ordenadosPorPrecio</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="na">codigo</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"stock bajo con umbral 30"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">conStockBajo</span><span class="p">(</span><span class="mi">30</span><span class="p">).</span><span class="na">size</span><span class="p">());</span>
+
+<span class="w">        </span><span class="c1">// deshacer (pila)</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"deshacer devuelve el último registrado"</span><span class="p">,</span><span class="w"> </span><span class="s">"P02"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">deshacerUltimoRegistro</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"deshacer de nuevo"</span><span class="p">,</span><span class="w"> </span><span class="s">"P01"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">deshacerUltimoRegistro</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"sin nada que deshacer"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">deshacerUltimoRegistro</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"catálogo vacío: más caro"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">masCaro</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificarDecimal</span><span class="p">(</span><span class="s">"catálogo vacío: valor"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">valorInventario</span><span class="p">());</span>
+
+<span class="w">        </span><span class="c1">// persistencia</span>
+<span class="w">        </span><span class="n">Path</span><span class="w"> </span><span class="n">carpeta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">createTempDirectory</span><span class="p">(</span><span class="s">"market-final"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">ruta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">carpeta</span><span class="p">.</span><span class="na">resolve</span><span class="p">(</span><span class="s">"datos"</span><span class="p">).</span><span class="na">resolve</span><span class="p">(</span><span class="s">"productos.csv"</span><span class="p">).</span><span class="na">toString</span><span class="p">();</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="s">"P10"</span><span class="p">,</span><span class="w"> </span><span class="s">"Audífonos"</span><span class="p">,</span><span class="w"> </span><span class="mf">99.90</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">);</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">registrar</span><span class="p">(</span><span class="s">"P11"</span><span class="p">,</span><span class="w"> </span><span class="s">"Cable"</span><span class="p">,</span><span class="w"> </span><span class="mf">9.50</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ArchivoCsv</span><span class="p">.</span><span class="na">guardar</span><span class="p">(</span><span class="n">ruta</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">todos</span><span class="p">());</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">leidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArchivoCsv</span><span class="p">.</span><span class="na">cargar</span><span class="p">(</span><span class="n">ruta</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"se guardaron y cargaron 2"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">leidos</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"el contenido coincide"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">todos</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">leidos</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"sin archivo, lista vacía"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ArchivoCsv</span><span class="p">.</span><span class="na">cargar</span><span class="p">(</span><span class="n">carpeta</span><span class="p">.</span><span class="na">resolve</span><span class="p">(</span><span class="s">"nada.csv"</span><span class="p">).</span><span class="na">toString</span><span class="p">()).</span><span class="na">size</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">Catalogo</span><span class="w"> </span><span class="n">otro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Catalogo</span><span class="p">();</span>
+<span class="w">        </span><span class="n">otro</span><span class="p">.</span><span class="na">reemplazarCon</span><span class="p">(</span><span class="n">leidos</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">verificar</span><span class="p">(</span><span class="s">"carga inicial reemplaza el catálogo"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">otro</span><span class="p">.</span><span class="na">cantidad</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">Pruebas</span><span class="p">.</span><span class="na">resumen</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">javac</span> <span class="n">-d</span> <span class="n">out</span> <span class="n">Pruebas</span><span class="p">.</span><span class="n">java</span> <span class="n">Producto</span><span class="p">.</span><span class="n">java</span> <span class="n">Catalogo</span><span class="p">.</span><span class="n">java</span> <span class="n">ArchivoCsv</span><span class="p">.</span><span class="n">java</span> <span class="n">MarketTest</span><span class="p">.</span><span class="n">java</span>
+<span class="n">java</span> <span class="n">-cp</span> <span class="n">out</span> <span class="n">MarketTest</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>OK    registrar válido
+OK    el código se guarda en mayúsculas
+OK    código repetido (otra capitalización)
+   ...
+28 de 28 pruebas correctas
+</code></pre></div>
+<h3 id="25-ejecucion-con-entradas-invalidas-y-casos-limite">2.5 Ejecución con entradas inválidas y casos límite<a class="headerlink" href="#25-ejecucion-con-entradas-invalidas-y-casos-limite" title="Permanent link">&para;</a></h3>
+<p>El programa se ejecuta <strong>dos veces</strong> para comprobar la persistencia. La primera corrida mezcla casos de éxito con errores: un código repetido, un precio con letras, una venta mayor al stock y una opción fuera del menú. La segunda corrida abre el programa de nuevo, busca un producto y un código que no existe.</p>
+<div class="highlight"><pre><span></span><code><span class="n">javac</span> <span class="n">-d</span> <span class="n">out</span> <span class="n">Producto</span><span class="p">.</span><span class="n">java</span> <span class="n">Catalogo</span><span class="p">.</span><span class="n">java</span> <span class="n">ArchivoCsv</span><span class="p">.</span><span class="n">java</span> <span class="n">Entrada</span><span class="p">.</span><span class="n">java</span> <span class="n">MarketCli</span><span class="p">.</span><span class="n">java</span>
+<span class="n">java</span> <span class="n">-cp</span> <span class="n">out</span> <span class="n">MarketCli</span>
+<span class="n">java</span> <span class="n">-cp</span> <span class="n">out</span> <span class="n">MarketCli</span>
+</code></pre></div>
+<p>Salida esperada:</p>
+<div class="highlight"><pre><span></span><code>--- corrida 1 ---
+MARKET - Productos cargados: 0
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Código:   Nombre:   Precio:   Stock :   Registrado: P01
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Código:   Nombre:   Precio:   Stock :   Registrado: P02
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Código:   Nombre:   Precio:   Stock :   No se registró. Ya existe un producto con el código P01.
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Código:   Nombre:   Precio:   Valor inválido: escribe un número, por ejemplo 12.50.
+  Precio:   Stock :   Registrado: P03
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Se deshizo el registro de P03.
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Código:   Cantidad:   Venta registrada.
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Código:   Cantidad:   No se vendió. Stock insuficiente: quedan 50.
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Valor inválido: escribe un entero entre 1 y 7.
+Opción:   P02   Mouse óptico       S/    45.00  stock  50
+  P01   Teclado mecánico   S/   180.50  stock  25
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Productos: 2
+  Valor del inventario: S/ 6762.50
+  Más caro: Teclado mecánico (S/ 180.5)
+  Con stock bajo (&lt;= 15):
+  (sin productos)
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción: Estado guardado: 2 productos. Hasta pronto.
+--- corrida 2 ---
+MARKET - Productos cargados: 2
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Código:   P02   Mouse óptico       S/    45.00  stock  50
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción:   Código:   No existe ese código.
+1. Registrar  2. Listar por precio  3. Buscar  4. Vender  5. Deshacer registro  6. Reporte  7. Guardar y salir
+Opción: Estado guardado: 2 productos. Hasta pronto.
+</code></pre></div>
+<p>Observa que ninguna entrada inválida rompe el programa: cada una recibe un mensaje claro y el menú continúa. En la segunda corrida los productos de la primera siguen ahí gracias al archivo <code>data/productos.csv</code>.</p>
+<h3 id="26-documentacion-y-repositorio">2.6 Documentación y repositorio<a class="headerlink" href="#26-documentacion-y-repositorio" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 3. Estructura del repositorio del producto final</strong></p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>Problema, beneficiarios, cómo compilar y ejecutar, ejemplo de uso</td>
+</tr>
+<tr>
+<td><code>ESPECIFICACION.md</code></td>
+<td>El documento de 2.2 adaptado a tu problema</td>
+</tr>
+<tr>
+<td><code>src/</code></td>
+<td>Las clases del producto</td>
+</tr>
+<tr>
+<td><code>test/</code></td>
+<td>Las pruebas y la clase <code>Pruebas</code></td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>Archivo de ejemplo (el archivo con datos reales no se versiona)</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Excluye <code>out/</code> y los archivos de datos reales</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabla 4. Lista de verificación de la integración</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterio de la rúbrica</th>
+<th>Cómo verificarlo antes de sustentar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problema, beneficiarios y coherencia</td>
+<td>La especificación nombra a quién ayuda y qué no incluye</td>
+</tr>
+<tr>
+<td>Flujo principal</td>
+<td>Recorres cada opción del menú sin errores</td>
+</tr>
+<tr>
+<td>Estructuras justificadas</td>
+<td>Cada estructura tiene una frase de justificación</td>
+</tr>
+<tr>
+<td>Árboles y grafos</td>
+<td>Tienes la práctica guiada de S14 y la decisión de integrar o no</td>
+</tr>
+<tr>
+<td>Entradas inválidas y límite</td>
+<td>Pruebas una letra donde va un número, un archivo inexistente y el catálogo vacío</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-producto-evaluado">3. Producto evaluado<a class="headerlink" href="#3-producto-evaluado" title="Permanent link">&para;</a></h2>
+<p>Del sílabo, el producto de la Unidad III es:</p>
+<blockquote>
+<p>Aplicación CLI para atender una necesidad acotada de una microempresa, actividad productiva, entorno universitario o comunidad. Consolida los aprendizajes de las unidades anteriores, presenta resultados por consola e incorpora persistencia básica por reemplazo completo del archivo, sin exigir bases de datos, exportaciones ni la incorporación artificial de todas las estructuras estudiadas.</p>
+</blockquote>
+<p>El producto completo vive en <a href="../../proyecto-sello/u3-producto/"><code>u3-producto.md</code></a>.</p>
+<h3 id="lo-que-acumulaste-sesion-por-sesion">Lo que acumulaste sesión por sesión<a class="headerlink" href="#lo-que-acumulaste-sesion-por-sesion" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 5. De la sesión al producto evaluado</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sesión</th>
+<th>Qué produjiste en tu proyecto</th>
+<th>Dónde queda en el producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S12</td>
+<td>Elección y justificación de estructuras estáticas, con matrices y arreglos paralelos probados.</td>
+<td>Estructuras de datos del producto</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Estructura dinámica lineal (lista, pila o cola) integrada y justificada.</td>
+<td>Estructuras de datos del producto</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Práctica guiada de árboles y grafos y decisión de integrarlos o no.</td>
+<td>Evidencia de comprensión</td>
+</tr>
+<tr>
+<td>S6-S10</td>
+<td>Menú, validaciones, funciones, ordenamiento, búsqueda y persistencia por reemplazo completo.</td>
+<td>Flujo principal y archivo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-evaluacion-teorico-practica-s12-s14">4. Evaluación teórico-práctica (S12-S14)<a class="headerlink" href="#4-evaluacion-teorico-practica-s12-s14" title="Permanent link">&para;</a></h2>
+<p>El docente puede tomarla escrita, oral o mixta, con programas por completar o corregir.</p>
+<p><strong>Tabla 6. Temario de la evaluación teórico-práctica</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sesión</th>
+<th>Tema</th>
+<th>Qué puede evaluar el docente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S12</td>
+<td>Estructuras de datos estáticas</td>
+<td>Índices, recorridos, capacidad, matrices, elección entre arreglos paralelos y matriz.</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Estructuras dinámicas lineales</td>
+<td>Lista enlazada, pila y cola; reglas de entrada y salida; casos de estructura vacía.</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Estructuras dinámicas no lineales</td>
+<td>Árbol binario de búsqueda, recorridos, grafo, anchura y profundidad.</td>
+</tr>
+</tbody>
+</table>
+<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
+<p>Preguntas de referencia:</p>
+<ol>
+<li>En <code>VentasMatriz</code> (S12), ¿cómo calculas el total de una columna y qué índice recorre cada ciclo?</li>
+<li>En <code>Paralelos</code> y <code>MatrizBasica</code> (S12), ¿en qué caso usarías cada estructura?</li>
+<li>En <code>ListaEnlazada</code> (S13), dibuja los nodos después de agregar <code>P02</code>, <code>P03</code> y luego <code>P01</code> al inicio.</li>
+<li>En <code>PilaDeshacer</code> y <code>ColaTurnos</code> (S13), ¿qué regla de salida sigue cada una y qué devuelve <code>poll</code> con la cola vacía?</li>
+<li>En <code>ArbolBinario</code> (S14), ¿qué recorrido deja los datos ordenados y por qué?</li>
+<li>En <code>Grafo</code> (S14), ¿por qué los recorridos necesitan marcar los vértices visitados?</li>
+<li>Explica por qué <code>Catalogo</code> no imprime nada por pantalla y qué ventaja tiene para las pruebas.</li>
+</ol>
+<h2 id="5-sustentacion">5. Sustentación<a class="headerlink" href="#5-sustentacion" title="Permanent link">&para;</a></h2>
+<p>La sustentación es <strong>individual</strong>.</p>
+<p><strong>Tabla 7. Distribución de tiempo por estudiante</strong></p>
+<table>
+<thead>
+<tr>
+<th>Momento</th>
+<th style="text-align: right;">Tiempo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presentación técnica</td>
+<td style="text-align: right;">3 min</td>
+<td>Explicar el producto, las decisiones y su evolución.</td>
+</tr>
+<tr>
+<td>Demostración</td>
+<td style="text-align: right;">4 min</td>
+<td>Ejecutar en vivo, con un caso de éxito y uno de error.</td>
+</tr>
+<tr>
+<td>Preguntas individuales</td>
+<td style="text-align: right;">3 min</td>
+<td>Verificar dominio y autoría.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabla 8. Entregables obligatorios</strong></p>
+<table>
+<thead>
+<tr>
+<th>Entregable</th>
+<th>Evidencia mínima</th>
+<th>Criterio de aceptación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Producto de unidad</td>
+<td>Repositorio con el código y la documentación breve del producto</td>
+<td>Coherente con el sílabo y ejecutable por otra persona.</td>
+</tr>
+<tr>
+<td>Pruebas</td>
+<td>Código de pruebas y su ejecución</td>
+<td>Las pruebas pasan y cubren casos válidos, de borde e inválidos.</td>
+</tr>
+<tr>
+<td>Sustentación individual</td>
+<td>Demostración y defensa</td>
+<td>Autoría demostrada con el reloj del sistema y tu usuario visibles en las capturas.</td>
+</tr>
+</tbody>
+</table>
+<p>Criterios mínimos de aceptación:</p>
+<ul>
+<li>El producto funciona de principio a fin: menú, validaciones, gestión en memoria, búsqueda, ordenamiento, procesamiento, carga inicial y guardado completo.</li>
+<li>La demostración incluye entradas inválidas y casos límite.</li>
+<li>Cada estudiante responde individualmente al menos una pregunta de la tabla del temario.</li>
+</ul>
+<h2 id="6-rubrica-de-evaluacion">6. Rúbrica de evaluación<a class="headerlink" href="#6-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
+<p>La rúbrica (criterios cita literal del sílabo) vive en <a href="../../proyecto-sello/u3-producto/"><code>u3-producto.md</code></a>; no se duplica aquí.</p>
+<h2 id="7-observaciones-y-entrega-final">7. Observaciones y entrega final<a class="headerlink" href="#7-observaciones-y-entrega-final" title="Permanent link">&para;</a></h2>
+<p>Al terminar tu sustentación, el docente registra observaciones. Antes de la sesión 16 actualiza las evidencias y la entrega final con esas observaciones incorporadas.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
