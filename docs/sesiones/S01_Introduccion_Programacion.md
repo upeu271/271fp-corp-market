@@ -41,17 +41,13 @@ Repositorio del portafolio del proyecto con `Java 21` funcionando, los programas
 
 Un estudiante le pidió a un asistente de inteligencia artificial un programa para gestionar el inventario de su tienda, y funcionó. En la defensa le preguntaron por qué un cálculo daba un decimal de más y no supo responder: nunca entendió lo que había entregado. Otro estudiante escribió primero el algoritmo, lo programó línea por línea y pudo explicar y corregir cada parte.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué pasos sigues para resolver un problema de matemática antes de escribir la respuesta?
-2. ¿Qué crees que ocurre cuando le das a una computadora una instrucción ambigua?
+¿Qué pasos sigues para resolver un problema de matemática antes de escribir la respuesta?
 
 **Comprensión**
 
-1. ¿Qué parte del trabajo puede hacer una herramienta de inteligencia artificial y cuál no puede?
-2. ¿Por qué conviene escribir el algoritmo antes del programa?
+¿Qué hizo el segundo estudiante que le permitió explicar y corregir su programa?
 
 ### 1.7 Ubicación en el curso
 
@@ -173,7 +169,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** dejar listo el entorno de trabajo del curso y escribir, ejecutar y explicar tus primeros programas.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. Los comandos están en PowerShell; en macOS o Linux funcionan igual.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. Los comandos están en PowerShell; en macOS o Linux funcionan igual.
 
 **Actividades para realizar:**
 
@@ -186,8 +182,6 @@ Tiempo: 2h.
 - **3.7** Documentar y subir el avance.
 
 ### 3.1 Instalar el entorno
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 Necesitas el **JDK 21** (el kit para compilar y ejecutar Java) y un editor. Instala en Windows:
 
@@ -227,8 +221,6 @@ code --install-extension vscjava.vscode-java-pack
 
 ### 3.2 Definir el proyecto y crear el repositorio
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 Todo lo que programes en el curso vive en **un solo repositorio** que es tu portafolio. Antes de crearlo, define el **nombre de tu proyecto**: corto, en minúsculas, sin espacios, tildes ni guiones. En la clase es `market`, un sistema para gestionar productos e inventario de una microempresa. Tu equipo o tú pueden elegir otro problema real y acotado: lo decides en el brief de S2.
 
 **Tabla 6. Dónde se usa el nombre del proyecto**
@@ -253,8 +245,6 @@ Crea un `README.md` con el nombre del proyecto y una frase sobre el problema que
 **Producto del paso:** carpeta del proyecto con el nombre elegido, repositorio iniciado y `README.md`.
 
 ### 3.3 Escribir el primer programa
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** comprobar que el entorno funciona y reconocer la estructura mínima de un programa Java. Crea `portafolio/u1/nivel1-inicial/HolaMundo.java`:
 
@@ -297,8 +287,6 @@ Salida esperada:
 **Error frecuente:** `error: class HolaMundo is public, should be declared in a file named HolaMundo.java`. El nombre del archivo y el de la clase deben ser iguales, con las mismas mayúsculas.
 
 ### 3.4 Pasar de un problema a un algoritmo y a un programa
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Problema:** pedir el radio de un círculo y calcular su perímetro. Primero el análisis, luego el programa.
 
@@ -348,8 +336,6 @@ Perímetro: 31.42
 
 ### 3.5 Usar variables y tipos de datos
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** guardar y mostrar los datos de un producto del `market`, cada uno con el tipo adecuado. Crea `FichaProducto.java`:
 
 **`FichaProducto.java`**
@@ -396,8 +382,6 @@ Con IGV  : S/ 212.99
 **Error frecuente:** `incompatible types: possible lossy conversion from double to int`. Intentaste guardar un decimal en una variable `int`. Cambia el tipo de la variable o replantea el cálculo.
 
 ### 3.6 Resolver un algoritmo propio
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Problema:** calcular el valor del inventario de un producto, es decir, su precio multiplicado por las unidades en stock.
 

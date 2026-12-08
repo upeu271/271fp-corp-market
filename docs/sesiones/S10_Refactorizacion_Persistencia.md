@@ -41,17 +41,13 @@ Programas `DespuesRefactor`, `Complejidad`, `Duplicados`, `Persistencia` y `Mark
 
 Una tienda de barrio usaba un programa de consola para registrar su inventario. Cada noche lo cerraban, y cada mañana tenían que volver a ingresar todos los productos. Al agregar un archivo donde el programa guardaba su estado al salir y lo cargaba al entrar, el trabajo del día anterior dejó de perderse.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Dónde viven los datos de un arreglo mientras el programa se ejecuta, y qué les pasa al cerrarlo?
-2. ¿Cómo sabrías si una versión nueva de tu código es mejor que la anterior?
+¿Qué les pasa a los datos de un arreglo cuando cierras el programa?
 
 **Comprensión**
 
-1. ¿Por qué se guarda en un archivo temporal antes de reemplazar el original?
-2. ¿Cuándo se justifica cambiar un algoritmo que ya funciona?
+¿En qué dos momentos el programa de la tienda lee y escribe el archivo?
 
 ### 1.7 Ubicación en el curso
 
@@ -343,7 +339,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** dejar el código del portafolio ordenado, justificar con números una mejora y lograr que los datos sobrevivan entre ejecuciones.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: `javac -d out *.java`.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: `javac -d out *.java`.
 
 **Actividades para realizar:**
 
@@ -357,15 +353,11 @@ Tiempo: 2h.
 
 ### 3.1 Refactorizar sin cambiar el resultado
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** ordenar un programa que funciona. Ejecuta `AntesRefactor.java` y `DespuesRefactor.java` (2.2): deben imprimir exactamente lo mismo. Elige una función de tu portafolio que supere las 30 líneas o que mezcle tareas y refactorízala. Antes de tocarla, asegúrate de tener pruebas en verde; después, vuélvelas a ejecutar.
 
 **Producto del paso:** la función antes y después, y las pruebas en verde en ambos momentos.
 
 ### 3.2 Medir la eficiencia de dos búsquedas
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** comprobar con números que la búsqueda binaria es mejor con muchos datos. Ejecuta `Complejidad.java` (2.3).
 
@@ -374,8 +366,6 @@ Tiempo: 2h.
 **Error frecuente:** concluir que la binaria "siempre es mejor". Exige datos ordenados; si los datos cambian a menudo, mantenerlos ordenados también cuesta.
 
 ### 3.3 Justificar una mejora algorítmica
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** detectar si un arreglo tiene códigos repetidos. La forma ingenua compara todos con todos (`n²`). La alternativa ordena una copia y compara solo los vecinos.
 
@@ -441,8 +431,6 @@ Con `2000` datos, la segunda forma hace unas mil veces menos comparaciones (aunq
 
 ### 3.4 Guardar y cargar el estado
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** que los productos registrados sigan existiendo al volver a abrir el programa. `guardar` reescribe el archivo completo; `cargar` lee el archivo y llena los arreglos, ignorando las líneas dañadas. Revisa `Persistencia.java` (2.4) y explica con tus palabras para qué sirve el archivo temporal.
 
 **Producto del paso:** tu explicación del archivo temporal.
@@ -450,8 +438,6 @@ Con `2000` datos, la segunda forma hace unas mil veces menos comparaciones (aunq
 **Error frecuente:** `NoSuchFileException` al cargar la primera vez. Es lo que `cargar` evita: si el archivo no existe, devuelve `0` y el programa empieza vacío.
 
 ### 3.5 Probar la persistencia
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** estar seguro de que guardar y cargar no pierden ni corrompen datos.
 
@@ -538,8 +524,6 @@ OK    nombre con tilde
 **Producto del paso:** las 11 pruebas correctas.
 
 ### 3.6 Integrar el archivo al menú
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** que el programa cargue los datos al iniciar y los guarde al salir. El menú del `market` llama a `cargar` antes del ciclo y a `guardar` después de él.
 

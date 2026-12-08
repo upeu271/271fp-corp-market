@@ -41,17 +41,13 @@ Funciones `Estadisticas`, `Busqueda`, `Ordenamiento` y `Recursividad`, cada una 
 
 Un mayorista tenía un catálogo de cincuenta mil productos y buscaba cada código revisándolos uno por uno. Cada consulta tardaba varios segundos y la cola del mostrador crecía. Al ordenar el catálogo y usar búsqueda binaria, la misma consulta pasó a requerir unas dieciséis comparaciones.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Cómo buscas una palabra en un diccionario impreso: de la primera página a la última o abriendo por el medio?
-2. ¿Qué crees que cambia si el catálogo tiene diez veces más productos?
+¿Cómo buscas una palabra en un diccionario impreso: página por página o abriendo por el medio?
 
 **Comprensión**
 
-1. ¿Por qué la búsqueda binaria exige datos ordenados?
-2. ¿Qué dos partes tiene toda función recursiva y qué ocurre si falta una?
+¿Por qué el mayorista tuvo que ordenar el catálogo antes de usar la búsqueda binaria?
 
 ### 1.7 Ubicación en el curso
 
@@ -386,7 +382,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** construir las herramientas algorítmicas que tu aplicación usará para consultar y procesar sus datos.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Todas las funciones se prueban con la clase `Pruebas` de S4. Compila los archivos de cada paso juntos: `javac -d out *.java`.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Todas las funciones se prueban con la clase `Pruebas` de S4. Compila los archivos de cada paso juntos: `javac -d out *.java`.
 
 **Actividades para realizar:**
 
@@ -400,15 +396,11 @@ Tiempo: 2h.
 
 ### 3.1 Recorrer con ciclos anidados
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** dibujar patrones y tablas, y entender el costo de un ciclo dentro de otro. Ejecuta `Anidados.java` (2.2) y modifica `n` a `6`. Después escribe un cuadrado hueco de asteriscos, usando un `if` dentro del ciclo interno para decidir si se escribe `*` o un espacio.
 
 **Producto del paso:** el triángulo y el cuadrado hueco de tamaño `5`.
 
 ### 3.2 Calcular totales, promedios, máximos y mínimos
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** estadística de los precios del `market`. Las funciones de `Estadisticas.java` (2.3) se prueban con una clase de pruebas:
 
@@ -460,8 +452,6 @@ OK    arreglo vacío: promedio
 
 ### 3.3 Buscar un dato
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** hallar un producto por su código. Se escriben **primero** las pruebas, con los casos normales, los extremos y el que no existe.
 
 **`BusquedaTest.java`**
@@ -512,8 +502,6 @@ OK    binaria en arreglo vacío
 **Error frecuente:** usar la búsqueda binaria en un arreglo desordenado devuelve `-1` aunque el dato exista. Si no estás seguro de que está ordenado, usa la lineal.
 
 ### 3.4 Ordenar un arreglo
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** mostrar los productos de menor a mayor precio. Para comprobar tus algoritmos se usa `Arrays.sort` como referencia: si tu resultado coincide en seis casos distintos (desordenado, ya ordenado, invertido, con repetidos, de un elemento y vacío), tu algoritmo es correcto.
 
@@ -567,8 +555,6 @@ OK    selección [5, 2, 9, 1, 7]
 
 ### 3.5 Resolver con recursividad
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** escribir funciones cuyo enunciado se define a sí mismo. Se sigue siempre el mismo método: 1) encuentra el caso más simple, 2) reduce el problema, 3) escribe la llamada, 4) pruébala a mano. Ejemplo con `potencia(2, 3)`:
 
 ```text
@@ -615,8 +601,6 @@ OK    iterativo y recursivo coinciden
 **Producto del paso:** las nueve pruebas correctas y la traza a mano de `sumaDigitos(1234)`.
 
 ### 3.6 Comparar la iteración y la recursividad
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** comprobar que una solución recursiva elegante puede ser lenta. La recursión doble de Fibonacci recalcula los mismos valores muchas veces: con `n = 35` hace casi treinta millones de llamadas.
 

@@ -41,17 +41,13 @@ Programas `OperadoresBasicos`, `Precedencia`, `Conversiones`, `CompraMarket`, `S
 
 Una bodega registraba cada compra en una calculadora y luego pasaba el total a un cuaderno. Al cerrar el día, la caja no cuadraba por unos céntimos: unas veces se olvidaba el descuento, otras el IGV se aplicaba sobre el monto equivocado. Un programa que siga siempre el mismo orden de cálculo evita ese error.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Sobre qué monto se calcula el IGV: antes o después del descuento?
-2. ¿Qué pasa si dividimos 17 entre 5 con números enteros?
+Si compras con descuento, ¿el IGV se calcula antes o después del descuento?
 
 **Comprensión**
 
-1. ¿Por qué `(a + b + c) / 3` y `a + b + c / 3` dan resultados distintos?
-2. ¿Cuándo conviene truncar y cuándo redondear un precio?
+¿Por qué un programa que sigue siempre el mismo orden de cálculo evita que la caja no cuadre?
 
 ### 1.7 Ubicación en el curso
 
@@ -266,7 +262,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** dominar los operadores y la lectura de datos para resolver problemas secuenciales completos.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
 
 **Actividades para realizar:**
 
@@ -279,23 +275,17 @@ Tiempo: 2h.
 
 ### 3.1 Probar operadores y precedencia
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** predecir el resultado de una expresión antes de ejecutarla. Antes de correr `OperadoresBasicos.java` y `Precedencia.java` (programas de 2.2 y 2.3), anota en tu cuaderno qué crees que imprimirá cada línea; luego compáralo con la salida.
 
 **Producto del paso:** una lista con tus predicciones y las diferencias que encontraste.
 
 ### 3.2 Convertir tipos
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** transformar datos de un tipo a otro sin perder información por accidente. Ejecuta `Conversiones.java` (2.4) y cambia `precio` a `9.49`: ¿qué cambia en `redondeado`? ¿Y en `truncado`?
 
 **Producto del paso:** una frase que explique la diferencia entre truncar y redondear con tus propios valores.
 
 ### 3.3 Leer datos del usuario y calcular una compra
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** el cajero del `market` escribe el producto, el precio y la cantidad, y el programa calcula el total con descuento e IGV (Impuesto General a las Ventas, 18%). Primero el modelo:
 
@@ -366,8 +356,6 @@ Comprueba a mano: `20.00 × 3 = 60.00`; descuento `6.00`; base `54.00`; IGV `9.7
 
 ### 3.4 Evitar el error del salto de línea pendiente
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** leer un número y luego un texto sin perder el texto. `nextInt()` lee el número, pero deja pendiente el salto de línea que escribiste con la tecla Enter; el siguiente `nextLine()` lo recibe y devuelve un texto vacío.
 
 **`SaltoDeLinea.java`**
@@ -406,8 +394,6 @@ En el programa del paso 3.3 no hay problema porque primero se lee el texto. Cuan
 **Producto del paso:** el programa ejecutado mostrando `[]` y `[Teclado]`.
 
 ### 3.5 Resolver un problema del banco
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Problema:** convertir un total de minutos en horas y minutos (`130` minutos son `2` horas y `10` minutos). Escribe antes el modelo Entrada-Proceso-Salida: la entrada es `totalMinutos`; el proceso usa la división entera para las horas y el residuo para los minutos.
 

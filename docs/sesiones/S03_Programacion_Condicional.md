@@ -41,17 +41,13 @@ Programas `Booleanas`, `ParImpar`, `Bisiesto`, `Evaluacion`, `DescuentoMarket` y
 
 Una tienda anunció 15% de descuento desde S/ 500. El programa de caja comparaba con `>` en lugar de `>=`, así que quien compraba exactamente S/ 500 no recibía el descuento y reclamaba. Otro día, una condición mal ordenada aplicaba el 10% a compras de S/ 800. En ambos casos el error estaba en el límite de la condición, no en el cálculo.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué diferencia hay entre `>` y `>=`?
-2. ¿Qué crees que ocurre si el cliente ingresa una nota de 25 en un sistema que va de 0 a 20?
+¿Qué diferencia hay entre «más de S/ 500» y «desde S/ 500»?
 
 **Comprensión**
 
-1. ¿Por qué los valores frontera son los más importantes de probar?
-2. ¿Cuándo conviene `switch` y cuándo una cadena de `if`?
+¿Qué compra tendrías que probar para descubrir el error del descuento de la tienda?
 
 ### 1.7 Ubicación en el curso
 
@@ -176,7 +172,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** convertir reglas del negocio en condiciones que el programa evalúa correctamente, incluidos los casos límite.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
 
 **Actividades para realizar:**
 
@@ -190,15 +186,11 @@ Tiempo: 2h.
 
 ### 3.1 Evaluar expresiones booleanas
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** predecir el valor de una condición antes de usarla. Ejecuta `Booleanas.java` (2.2): anota qué crees que imprimirá cada línea y luego compara. Cambia `edad` a `17` y repite.
 
 **Producto del paso:** tus predicciones y las diferencias con lo que mostró el programa.
 
 ### 3.2 Decidir entre dos caminos
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** el programa responde distinto según el dato. Dos casos: par o impar con el operador `%`, y año bisiesto con una condición compuesta.
 
@@ -269,8 +261,6 @@ Año: 1900
 
 ### 3.3 Elegir entre varios rangos
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** convertir una nota de 0 a 20 en una evaluación cualitativa. Cada rango se prueba de mayor a menor, y el rango inválido se descarta primero.
 
 **`Evaluacion.java`**
@@ -315,8 +305,6 @@ Resultado: Bueno
 **Error frecuente:** poner `nota >= 13` antes de `nota >= 18`: toda nota alta caería en "Suficiente" y los rangos siguientes nunca se evaluarían.
 
 ### 3.4 Validar y decidir con condiciones anidadas
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** el cajero del `market` calcula el descuento de una compra. Reglas: el monto debe ser mayor que cero; desde S/ 200 se descuenta el 10%, desde S/ 500 el 15%; los clientes frecuentes reciben 5% adicional. La validación va primero.
 
@@ -375,8 +363,6 @@ Comprueba a mano: `250` está entre `200` y `500`, o sea `10%`; más `5%` por se
 **Error frecuente:** `char frecuente = sc.next();`. `next()` devuelve un `String`; para obtener un `char` usa `.charAt(0)`.
 
 ### 3.5 Usar `switch` y el operador ternario
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** traducir un código de categoría a su nombre. Como se compara una sola variable con valores exactos, el `switch` es más claro que una cadena de `if`.
 
@@ -437,8 +423,6 @@ Estado    : Agotado
 **Producto del paso:** el programa probado con `P`, `l` y un código inexistente como `X`.
 
 ### 3.6 Diseñar casos de prueba con valores frontera
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 Un programa condicional falla casi siempre **en el límite** de una condición. Antes de dar por bueno un programa, prueba los valores justo antes, justo en y justo después de cada límite.
 

@@ -41,17 +41,13 @@ Clase `Inventario` con las funciones `buscarPorCodigo`, `registrar`, `actualizar
 
 Una tienda registró dos veces el mismo producto: una vez como `P01` y otra como `p01`. Cada uno tenía su propio stock y el sistema vendía de los dos. Al contar el almacén, las cifras no coincidían. Al eliminar un producto, además, el programa dejaba un hueco y la lista mostraba un nombre vacío.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Por qué `P01` y `p01` pueden ser el mismo producto para una persona y distintos para un programa?
-2. ¿Qué crees que pasa con un arreglo cuando eliminas un elemento del medio?
+¿Por qué `P01` y `p01` son el mismo producto para una persona y distintos para un programa?
 
 **Comprensión**
 
-1. ¿Por qué las funciones del inventario reciben los arreglos como parámetros en lugar de usar variables globales?
-2. ¿Qué casos límite debe tener toda operación sobre un arreglo?
+¿Qué debe revisar el programa antes de registrar un producto para no repetirlo?
 
 ### 1.7 Ubicación en el curso
 
@@ -277,7 +273,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** integrar las operaciones de gestión sobre arreglos y comprobarlas con conjuntos de datos y casos límite.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: `javac -d out *.java`.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: `javac -d out *.java`.
 
 **Actividades para realizar:**
 
@@ -291,8 +287,6 @@ Tiempo: 2h.
 
 ### 3.1 Manipular texto con `String`
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** que `Arroz`, `arroz ` y `ARROZ` se reconozcan como el mismo nombre. Ejecuta `TextoProducto.java` (2.2) y predice cada línea antes de ver la salida. Escribe dos funciones nuevas: `esVacio(String)` y `contarVocales(String)`.
 
 **Producto del paso:** las funciones nuevas con tres casos de prueba cada una.
@@ -300,8 +294,6 @@ Tiempo: 2h.
 **Error frecuente:** `texto == "arroz"` da `false` aunque ambos digan lo mismo. Usa `equals` o `equalsIgnoreCase`.
 
 ### 3.2 Escribir las pruebas del inventario
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** fijar el comportamiento esperado antes de programarlo. Las pruebas cubren las cuatro operaciones y los casos límite de 2.4.
 
@@ -373,8 +365,6 @@ OK    tres productos registrados
 
 ### 3.3 Registrar sin duplicar
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** que el mismo código no entre dos veces ni se desborde el arreglo. La función `registrar` busca primero y recién después guarda; devuelve valores distintos para cada falla, de modo que el menú pueda mostrar el mensaje correcto.
 
 **Producto del paso:** las pruebas de `registrar` en verde.
@@ -383,15 +373,11 @@ OK    tres productos registrados
 
 ### 3.4 Consultar por código y por nombre
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** hallar un producto aunque el cajero escriba parte del nombre o cambie las mayúsculas. La consulta por código compara con `equalsIgnoreCase`; la consulta por nombre usa `contains` sobre el texto en minúsculas y puede devolver **varios** resultados, por eso llena un arreglo de posiciones y devuelve cuántas halló.
 
 **Producto del paso:** las consultas de `P02`, `ECLA` y `zapato` ejecutadas con sus resultados.
 
 ### 3.5 Actualizar y eliminar
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** cambiar el precio de un producto y quitar uno que ya no se vende. Para comprobar visualmente el desplazamiento, ejecuta la demostración:
 
@@ -450,8 +436,6 @@ Después de eliminar P01 (2 productos)
 **Error frecuente:** eliminar y no reducir la cantidad. El producto "eliminado" seguiría apareciendo en el listado porque el programa recorre hasta `cantidad`.
 
 ### 3.6 Verificar los casos límite
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Tabla 5. Casos de prueba por operación**
 

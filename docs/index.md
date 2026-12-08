@@ -4,6 +4,8 @@ Curso del primer ciclo de Ingeniería de Sistemas: el estudiante aprende a const
 
 **Repositorio:** [upeu271/271fp-corp-market](https://github.com/upeu271/271fp-corp-market)
 
+**Referencia (ciclo 2026-2):** [262fp.github.io/market-cli](https://262fp.github.io/market-cli/)
+
 ## Producto del curso
 
 Producto del curso = Producto U3:

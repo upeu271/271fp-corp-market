@@ -41,17 +41,13 @@ Programas `ListaEnlazada`, `ListaJava`, `PilaDeshacer`, `Balanceo` y `ColaTurnos
 
 Una oficina de atención al público usaba un arreglo de 20 posiciones para sus turnos. El lunes llegaron 35 personas y el programa se detuvo con un error. Al cambiar el arreglo por una cola, el sistema atendió a todos en orden de llegada sin importar cuántos fueran.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué pasa con un arreglo de 20 posiciones cuando llega el dato número 21?
-2. ¿Qué ejemplos de tu vida siguen la regla "el primero en llegar es el primero en salir"?
+¿Qué pasa con un arreglo de 20 posiciones cuando llega el dato número 21?
 
 **Comprensión**
 
-1. ¿Qué diferencia hay entre una pila y una cola?
-2. ¿Por qué insertar al inicio es más barato en una lista enlazada que en un arreglo?
+¿Por qué una cola atiende a las 35 personas en el orden en que llegaron?
 
 ### 1.7 Ubicación en el curso
 
@@ -274,7 +270,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** entender cómo funciona una estructura dinámica por dentro y decidir qué estructura de Java usa tu proyecto.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: `javac -d out *.java`.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: `javac -d out *.java`.
 
 **Actividades para realizar:**
 
@@ -288,15 +284,11 @@ Tiempo: 2h.
 
 ### 3.1 Construir una lista enlazada
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** guardar códigos sin fijar una capacidad. Revisa `ListaEnlazada.java` (2.2) y dibuja en papel cómo quedan los nodos después de `agregarAlFinal("P02")`, `agregarAlFinal("P03")` y `agregarAlInicio("P01")`.
 
 **Producto del paso:** tu dibujo de los tres nodos y sus referencias.
 
 ### 3.2 Probar la lista enlazada
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** estar seguro de que agregar, buscar y eliminar funcionan, incluidos los casos de borde.
 
@@ -363,15 +355,11 @@ OK    tamaño con 3 datos
 
 ### 3.3 Usar `ArrayList` en lugar de arreglos paralelos
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** registrar productos sin preocuparte por la capacidad. Ejecuta `ListaJava.java` (2.3) y compara: ¿cuántas líneas del manejo de capacidad de la sesión 9 desaparecen?
 
 **Producto del paso:** una frase que compare el registro con arreglos y con `ArrayList`.
 
 ### 3.4 Deshacer acciones con una pila
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** volver atrás en el orden inverso al que se hicieron las acciones. Cada acción se apila con `push`; deshacer es `pop`.
 
@@ -412,8 +400,6 @@ Pila vacía: true
 **Producto del paso:** la salida y una frase que explique por qué "deshacer" es una pila y no una cola.
 
 ### 3.5 Revisar paréntesis balanceados con una pila
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** comprobar que una expresión como `precio * (cantidad + 1)` cierra bien todos sus paréntesis. Cada apertura se apila y cada cierre debe coincidir con la última apertura.
 
@@ -482,8 +468,6 @@ OK    mezcla correcta
 **Producto del paso:** las 8 pruebas correctas.
 
 ### 3.6 Atender turnos con una cola
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** atender a los clientes del `market` en el orden en que llegaron.
 

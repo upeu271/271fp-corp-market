@@ -41,17 +41,13 @@ Programas `ContarDigitos`, `ValidacionEntrada`, `PromedioCentinela`, `MenuMarket
 
 El programa de caja de una tienda se cerraba cada vez que el cajero escribía una letra por error, y los datos del día se perdían. Otro cierre ocurría al terminar una venta: no había menú, el programa atendía una sola compra. Con un menú repetitivo y entradas validadas, el cajero trabaja todo el turno sin reiniciar nada.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué ocurre en un programa que pide un número si el usuario escribe una letra?
-2. ¿Qué diferencia hay entre repetir 5 veces y repetir hasta que el usuario diga que termina?
+¿Qué ocurre en un programa que pide un número si el usuario escribe una letra?
 
 **Comprensión**
 
-1. ¿Por qué un menú usa `do-while` y no `while`?
-2. ¿Qué es una condición de parada y por qué es imprescindible?
+¿Qué dos cambios permiten al cajero trabajar todo el turno sin reiniciar el programa?
 
 ### 1.7 Ubicación en el curso
 
@@ -265,7 +261,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** construir la navegación de la aplicación y blindarla contra datos inválidos.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
 
 **Actividades para realizar:**
 
@@ -278,8 +274,6 @@ Tiempo: 2h.
 - **3.7** Documentar y subir el avance.
 
 ### 3.1 Repetir mientras se cumpla una condición
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** contar los dígitos de un número sin saber cuántos tiene. Ejecuta `ContarDigitos.java` (2.2) con `7`, `12345` y `1000000`. Luego haz una **traza**: para `345`, anota el valor de `resto` y `digitos` al final de cada vuelta.
 
@@ -296,15 +290,11 @@ Tiempo: 2h.
 
 ### 3.2 Parar con un centinela
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** calcular el promedio de cuantas notas ingrese el usuario. Ejecuta `PromedioCentinela.java` (2.3) con `14, 16, 12, -1`. Después escribe `-1` de inmediato y comprueba que el programa no falla.
 
 **Producto del paso:** las dos ejecuciones y su explicación de por qué no hay división entre cero.
 
 ### 3.3 Validar datos de entrada
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** que el programa no acepte un stock con letras ni fuera de rango. Ejecuta `ValidacionEntrada.java` (2.4) con las entradas `abc`, `-3`, `5000` y `250`. Reutilizarás `leerEntero` en todo el proyecto: guárdala en tu portafolio.
 
@@ -313,8 +303,6 @@ Tiempo: 2h.
 **Error frecuente:** `InputMismatchException` al usar `nextInt()` con texto. La función `leerEntero` lo evita porque lee texto y convierte dentro de `try ... catch`.
 
 ### 3.4 Construir el menú repetitivo
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** el cajero del `market` registra y lista productos sin reiniciar el programa. El programa separa **mostrar**, **leer**, **registrar** y **listar** en funciones, y `main` solo coordina.
 
@@ -428,8 +416,6 @@ Opción inválida. Elige entre 1 y 3.
 
 ### 3.5 Probar el flujo completo
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 Un flujo se prueba con una **secuencia**, no con un solo dato. Ejecuta esta secuencia y anota si cada paso se comporta como esperas:
 
 **Tabla 6. Secuencia de prueba del menú**
@@ -447,8 +433,6 @@ Un flujo se prueba con una **secuencia**, no con un solo dato. Ejecuta esta secu
 **Producto del paso:** la secuencia ejecutada, con una marca de aprobado o fallido en cada fila.
 
 ### 3.6 Jugar con el número secreto
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** practicar un ciclo condicional con un dato aleatorio. El programa elige un número del 1 al 10 y pide intentos hasta que el usuario acierte.
 

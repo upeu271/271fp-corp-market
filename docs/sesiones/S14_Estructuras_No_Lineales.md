@@ -41,17 +41,13 @@ Programas `ArbolBinario`, `CategoriasArbol`, `Grafo` y `RutasMarket`, con 22 pru
 
 Un repartidor de un mercado debía saber a qué zonas podía llegar desde el almacén y cuál era la ruta con menos calles. Dibujó las zonas como puntos y las calles como líneas. Ese dibujo es un grafo, y recorrerlo permitió responder ambas preguntas sin probar caminos al azar.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué datos de tu vida tienen forma de jerarquía, como las carpetas de una computadora?
-2. ¿Cómo describirías un mapa de calles a una computadora?
+¿Cómo le describirías el mapa de tu barrio a alguien que no lo conoce?
 
 **Comprensión**
 
-1. ¿Qué regla cumple un árbol binario de búsqueda?
-2. ¿En qué se diferencian el recorrido en anchura y el recorrido en profundidad?
+¿Qué representan los puntos y las líneas en el dibujo del repartidor?
 
 ### 1.7 Ubicación en el curso
 
@@ -355,7 +351,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** comprender cómo se organizan y recorren estas estructuras con una práctica guiada, sin obligación de integrarlas al producto final.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: `javac -d out *.java`.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: `javac -d out *.java`.
 
 **Actividades para realizar:**
 
@@ -369,15 +365,11 @@ Tiempo: 2h.
 
 ### 3.1 Dibujar un árbol binario de búsqueda
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** entender dónde cae cada dato. Dibuja en papel el árbol que resulta de insertar `50, 30, 70, 20, 40, 60, 80` en ese orden. Compáralo con la figura de 2.2. Luego dibuja el que resulta de insertar `20, 30, 40, 50, 60, 70, 80`.
 
 **Producto del paso:** tus dos dibujos y una frase que explique por qué el segundo es peor para buscar.
 
 ### 3.2 Probar el árbol
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** estar seguro de la inserción, la búsqueda y los tres recorridos.
 
@@ -449,8 +441,6 @@ OK    árbol vacío no encuentra
 
 ### 3.3 Mostrar una jerarquía de categorías
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** mostrar las categorías del `market` con sus subcategorías. Aquí un nodo puede tener **cualquier cantidad de hijos**, así que es un árbol general: cada categoría guarda una lista de categorías hijas, y una función recursiva las recorre aumentando la sangría.
 
 **`CategoriasArbol.java`**
@@ -520,8 +510,6 @@ Categorías en total: 6
 
 ### 3.4 Dibujar y probar un grafo
 
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
-
 **Necesidad:** modelar zonas de reparto conectadas por calles. Dibuja el grafo de la figura de 2.3 y escribe a mano el recorrido en anchura y el recorrido en profundidad que esperas desde `Almacén`. Luego prueba la clase `Grafo`.
 
 **`GrafoTest.java`**
@@ -574,8 +562,6 @@ OK    anchura desde A
 
 ### 3.5 Recorrer un mapa de reparto
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** saber a qué zonas puede llegar un repartidor que sale del almacén.
 
 **`RutasMarket.java`**
@@ -625,8 +611,6 @@ La isla y el faro forman una zona separada: no hay camino hacia ellos desde el a
 3. Agrega una categoría nueva a `CategoriasArbol` con tres niveles de profundidad.
 
 ### 3.6 Decidir si aportan valor a tu producto
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** decidir con criterio. La rúbrica pide **comprender** árboles y grafos con la práctica guiada; **integrarlos al producto solo se exige cuando aportan valor**.
 

@@ -41,17 +41,13 @@ Programas `MatrizBasica`, `VentasMatriz`, `ReporteVentas` y `Cubo3D`, con 14 pru
 
 El encargado de una tienda anotaba las ventas en una libreta: una página por categoría y una columna por mes. Para saber qué mes había vendido más, sumaba a mano cada columna. Al pasar la libreta a una matriz, el programa calculó los totales de cada fila y de cada columna en un instante.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué datos de tu vida cotidiana se organizan en filas y columnas?
-2. ¿Cómo recorrerías con ciclos una tabla de 3 filas y 4 columnas?
+¿Qué datos de tu vida cotidiana se organizan en filas y columnas?
 
 **Comprensión**
 
-1. ¿En qué se diferencian los arreglos paralelos de una matriz?
-2. ¿Qué limitación tienen todas las estructuras estáticas?
+¿Qué representan las filas y las columnas de la matriz que reemplazó a la libreta de ventas?
 
 ### 1.7 Ubicación en el curso
 
@@ -201,7 +197,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** practicar el recorrido de matrices con funciones probadas y justificar la elección de la estructura para tu propio proyecto.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: `javac -d out *.java`.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: `javac -d out *.java`.
 
 **Actividades para realizar:**
 
@@ -215,15 +211,11 @@ Tiempo: 2h.
 
 ### 3.1 Recorrer una matriz y mostrar sus totales
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** mostrar las ventas por categoría y mes con el total de cada categoría. Ejecuta `MatrizBasica.java` (2.3) y localiza los dos ciclos anidados.
 
 **Producto del paso:** la tabla en consola y una frase que explique qué recorre cada ciclo.
 
 ### 3.2 Convertir los cálculos en funciones
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** que los cálculos no dependan de cómo se muestran. Cada función recibe la matriz por parámetro: `totalFila`, `totalColumna`, `totalGeneral`, `posicionMayor` y `registrar`, que valida los índices.
 
@@ -284,8 +276,6 @@ public class VentasMatriz {
 **Producto del paso:** `VentasMatriz.java` compilando sin errores.
 
 ### 3.3 Probar las funciones de la matriz
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** estar seguro de los resultados antes de armar el menú.
 
@@ -350,8 +340,6 @@ OK    total de la columna 0
 **Producto del paso:** las 14 pruebas correctas.
 
 ### 3.4 Registrar ventas desde un menú
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** que el usuario cargue ventas y vea el reporte con totales por fila y por columna.
 
@@ -438,8 +426,6 @@ Las tres primeras ventas se registran; la cuarta usa el mes `9`, que no existe, 
 
 ### 3.5 Ampliar a tres dimensiones
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** sumar las ventas de cada sucursal. Con un tercer criterio, la matriz pasa a ser un arreglo `[sucursal][categoría][mes]` y se recorre con tres ciclos anidados.
 
 **`Cubo3D.java`**
@@ -482,8 +468,6 @@ Sucursal Juliaca: total S/ 465
 3. Permite restar una devolución con una función `devolver` que no deje la celda en negativo.
 
 ### 3.6 Justificar la estructura de tu proyecto
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** decidir con criterio qué estructura usa tu proyecto.
 

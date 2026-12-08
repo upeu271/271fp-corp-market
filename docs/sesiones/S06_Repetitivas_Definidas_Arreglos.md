@@ -41,17 +41,13 @@ Programas `TablaMultiplicar`, `ContadoresAcumuladores`, `Series`, `ArreglosBasic
 
 Una bodega registraba sus productos copiando cada uno en un cuaderno, y luego pasaba el total a una calculadora. Con cincuenta productos, el inventario del fin de mes tardaba un día. Un programa que guarda los productos en un arreglo y recorre todos los elementos para sumar el valor lo hace en un instante y sin errores de copia.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué pasa si debes sumar cien números escribiendo `a + b + c + ...` a mano?
-2. ¿Cómo guardarías el nombre, precio y stock de veinte productos?
+¿Cómo guardarías el nombre, el precio y el stock de cincuenta productos sin crear cincuenta variables?
 
 **Comprensión**
 
-1. ¿Cuál es la diferencia entre un contador y un acumulador?
-2. ¿Por qué un índice fuera de rango produce un error?
+¿Qué parte del programa reemplaza a la calculadora de la bodega al sumar el valor del inventario?
 
 ### 1.7 Ubicación en el curso
 
@@ -272,7 +268,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** dominar los ciclos controlados por cantidad y registrar y listar datos en arreglos.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
 
 **Actividades para realizar:**
 
@@ -285,15 +281,11 @@ Tiempo: 2h.
 
 ### 3.1 Repetir con `for`
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** mostrar la tabla de multiplicar de un número sin escribir diez líneas. Ejecuta `TablaMultiplicar.java` (2.2) y modifícalo para que la tabla vaya del `1` al `12`, y para que muestre solo los resultados pares con `continue`.
 
 **Producto del paso:** el programa modificado y su ejecución con `7`.
 
 ### 3.2 Contar y acumular
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** sumar los números de `1` a `N`, contar cuántos son pares y calcular el promedio. Ejecuta `ContadoresAcumuladores.java` (2.3) con `10` y con `100`. Comprueba con la fórmula `N(N+1)/2`: para `100` debe dar `5050`.
 
@@ -302,8 +294,6 @@ Tiempo: 2h.
 **Error frecuente:** el promedio sale `5` en vez de `5.5`. Divides dos `int`. Convierte uno a `double`: `(double) suma / n`.
 
 ### 3.3 Generar series
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** producir una sucesión de términos con una regla. Cada término de Fibonacci es la suma de los dos anteriores; el factorial multiplica `1 × 2 × ... × n`; la serie alternada multiplica el signo por `-1` en cada vuelta.
 
@@ -362,15 +352,11 @@ Alternada: 1 -2 3 -4 5 -6
 
 ### 3.4 Recorrer un arreglo
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** calcular el total, el promedio y el precio mayor de una lista de precios. Primero el algoritmo: se toma el primer elemento como mayor provisional y se compara con los demás. Ejecuta `ArreglosBasico.java` (2.4). Cambia un precio, agrega uno y comprueba que `length` cambia.
 
 **Producto del paso:** el total, promedio y mayor con tus propios precios, verificados a mano.
 
 ### 3.5 Registrar y listar productos en arreglos
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** guardar los productos del `market` que ingresa el usuario y mostrarlos en una tabla con el valor del inventario. Se usan tres arreglos paralelos con una capacidad fija. Para evitar los problemas de `nextInt()` con `nextLine()` (S2), todo se lee con `nextLine()` y se convierte con `parseInt` o `parseDouble`.
 

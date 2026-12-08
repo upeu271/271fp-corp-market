@@ -41,17 +41,13 @@ Programas `Funciones`, `Market`, `Principal`, `Pruebas`, `Calendario` y `MarketT
 
 Una tienda corrigió el cálculo del descuento para los clientes frecuentes y, sin querer, dejó de aplicar el IGV a las compras grandes. Nadie lo notó hasta el cierre del mes. Un equipo con pruebas automáticas habría visto fallar la prueba del IGV al ejecutar el conjunto después del cambio.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué haces cuando un programa que ya funcionaba deja de funcionar tras un cambio?
-2. ¿Qué ventaja tiene dividir un problema grande en partes pequeñas?
+¿Qué haces cuando un programa que ya funcionaba deja de funcionar tras un cambio?
 
 **Comprensión**
 
-1. ¿Por qué se escribe primero la prueba y no la función?
-2. ¿Cuál es la diferencia entre mejorar el código y cambiar lo que hace?
+¿Cómo habría detectado la tienda el error del IGV el mismo día del cambio?
 
 ### 1.7 Ubicación en el curso
 
@@ -172,7 +168,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** pasar de programas de un solo bloque a funciones pequeñas, cohesivas y probadas.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú, con la guía). Desde esta sesión tu proyecto tiene varios archivos `.java` en una misma carpeta; se compilan juntos con `javac`.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Desde esta sesión tu proyecto tiene varios archivos `.java` en una misma carpeta; se compilan juntos con `javac`.
 
 **Actividades para realizar:**
 
@@ -185,8 +181,6 @@ Tiempo: 2h.
 
 ### 3.1 Reconocer funciones y procedimientos
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** identificar cada parte de un método. Ejecuta `Funciones.java` (2.2) y completa la tabla de 2.2 con los métodos del programa: ámbito, tipo de retorno, nombre y parámetros.
 
 **Producto del paso:** la tabla completada para `imprimirTitulo`, `calcularIgv` y `formatear`.
@@ -194,8 +188,6 @@ Tiempo: 2h.
 **Error frecuente:** `non-static method ... cannot be referenced from a static context`. Llamaste desde `main` (que es `static`) a un método sin `static`. Agrega `static` al método.
 
 ### 3.2 Refactorizar las condiciones de S3 en funciones
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** sacar de `DescuentoMarket` y `Evaluacion` las reglas a funciones que se puedan reutilizar y probar. **Refactorizar** es cambiar la estructura del código sin cambiar su comportamiento. Crea una clase `Market` con las reglas y una clase `Principal` que solo lee, llama y muestra.
 
@@ -292,8 +284,6 @@ El resultado es el mismo que en S3: eso es refactorizar bien.
 
 ### 3.3 Crear el ejecutor de pruebas
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** comprobar resultados sin mirar la consola. `Pruebas` compara lo esperado con lo obtenido y cuenta los casos. `verificarDecimal` compara números con decimales con una tolerancia, porque `0.1 + 0.2` no es exactamente `0.3`.
 
 **`Pruebas.java`**
@@ -335,8 +325,6 @@ public class Pruebas {
 **Producto del paso:** `Pruebas.java` en la carpeta de tu proyecto.
 
 ### 3.4 Desarrollar una función guiada por pruebas
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** escribir `esBisiesto(int anio)` empezando por las pruebas. Sigue el ciclo en tres vueltas.
 
@@ -432,8 +420,6 @@ OK    2000 es bisiesto (divisible por 400)
 **Error frecuente:** escribir primero la función y después las pruebas "a medida" para que pasen. Así la prueba solo confirma lo que ya programaste. Escribe la prueba primero, desde el enunciado.
 
 ### 3.5 Probar las reglas del `market`
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Necesidad:** asegurar las reglas de `Market` con una batería de pruebas, incluidos los valores frontera de S3.
 
