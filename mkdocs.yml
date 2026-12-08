@@ -16,7 +16,7 @@ nav:
   - Silabos:
       - Silabo 2026-2: silabo_fp_2026_2.md
       # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
-      # - Silabo 2027-1: silabo_fp_2027_1.md
+      - Silabo 2027-1: silabo_fp_2027_1.md
   - "I. Estructuras secuenciales y condicionales":
       - "S1 - Introducción a la programación": sesiones/S01_Introduccion_Programacion.md
       - "S2 - Programación secuencial": sesiones/S02_Programacion_Secuencial.md
