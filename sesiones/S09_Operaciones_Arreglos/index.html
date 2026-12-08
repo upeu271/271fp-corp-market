@@ -2105,17 +2105,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-el-producto-que-aparecio-dos-veces">1.6.1 Caso: el producto que apareció dos veces<a class="headerlink" href="#161-caso-el-producto-que-aparecio-dos-veces" title="Permanent link">&para;</a></h4>
 <p>Una tienda registró dos veces el mismo producto: una vez como <code>P01</code> y otra como <code>p01</code>. Cada uno tenía su propio stock y el sistema vendía de los dos. Al contar el almacén, las cifras no coincidían. Al eliminar un producto, además, el programa dejaba un hueco y la lista mostraba un nombre vacío.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Por qué <code>P01</code> y <code>p01</code> pueden ser el mismo producto para una persona y distintos para un programa?</li>
-<li>¿Qué crees que pasa con un arreglo cuando eliminas un elemento del medio?</li>
-</ol>
+<p>¿Por qué <code>P01</code> y <code>p01</code> son el mismo producto para una persona y distintos para un programa?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Por qué las funciones del inventario reciben los arreglos como parámetros en lugar de usar variables globales?</li>
-<li>¿Qué casos límite debe tener toda operación sobre un arreglo?</li>
-</ol>
+<p>¿Qué debe revisar el programa antes de registrar un producto para no repetirlo?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U2 - Estructuras repetitivas y operaciones algorítmicas.</li>
@@ -2403,7 +2396,7 @@ normalizado : Arroz extra
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> construcción del inventario del <code>market</code>: consulta, actualización, eliminación y control de duplicados, con pruebas (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> integrar las operaciones de gestión sobre arreglos y comprobarlas con conjuntos de datos y casos límite.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Manipular texto con <code>String</code>.</li>
@@ -2415,12 +2408,10 @@ normalizado : Arroz extra
 <li><strong>3.7</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-manipular-texto-con-string">3.1 Manipular texto con <code>String</code><a class="headerlink" href="#31-manipular-texto-con-string" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> que <code>Arroz</code>, <code>arroz</code> y <code>ARROZ</code> se reconozcan como el mismo nombre. Ejecuta <code>TextoProducto.java</code> (2.2) y predice cada línea antes de ver la salida. Escribe dos funciones nuevas: <code>esVacio(String)</code> y <code>contarVocales(String)</code>.</p>
 <p><strong>Producto del paso:</strong> las funciones nuevas con tres casos de prueba cada una.</p>
 <p><strong>Error frecuente:</strong> <code>texto == "arroz"</code> da <code>false</code> aunque ambos digan lo mismo. Usa <code>equals</code> o <code>equalsIgnoreCase</code>.</p>
 <h3 id="32-escribir-las-pruebas-del-inventario">3.2 Escribir las pruebas del inventario<a class="headerlink" href="#32-escribir-las-pruebas-del-inventario" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> fijar el comportamiento esperado antes de programarlo. Las pruebas cubren las cuatro operaciones y los casos límite de 2.4.</p>
 <p><strong><code>InventarioTest.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InventarioTest</span><span class="w"> </span><span class="p">{</span>
@@ -2480,16 +2471,13 @@ OK    tres productos registrados
 </code></pre></div>
 <p><strong>Producto del paso:</strong> las 18 pruebas correctas.</p>
 <h3 id="33-registrar-sin-duplicar">3.3 Registrar sin duplicar<a class="headerlink" href="#33-registrar-sin-duplicar" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> que el mismo código no entre dos veces ni se desborde el arreglo. La función <code>registrar</code> busca primero y recién después guarda; devuelve valores distintos para cada falla, de modo que el menú pueda mostrar el mensaje correcto.</p>
 <p><strong>Producto del paso:</strong> las pruebas de <code>registrar</code> en verde.</p>
 <p><strong>Error frecuente:</strong> registrar sin verificar la capacidad: <code>ArrayIndexOutOfBoundsException</code>. La función compara <code>cantidad</code> con <code>codigos.length</code> antes de guardar. El duplicado se revisa <strong>primero</strong>: si el código ya existe, ese es el aviso más útil aunque además no quede espacio.</p>
 <h3 id="34-consultar-por-codigo-y-por-nombre">3.4 Consultar por código y por nombre<a class="headerlink" href="#34-consultar-por-codigo-y-por-nombre" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> hallar un producto aunque el cajero escriba parte del nombre o cambie las mayúsculas. La consulta por código compara con <code>equalsIgnoreCase</code>; la consulta por nombre usa <code>contains</code> sobre el texto en minúsculas y puede devolver <strong>varios</strong> resultados, por eso llena un arreglo de posiciones y devuelve cuántas halló.</p>
 <p><strong>Producto del paso:</strong> las consultas de <code>P02</code>, <code>ECLA</code> y <code>zapato</code> ejecutadas con sus resultados.</p>
 <h3 id="35-actualizar-y-eliminar">3.5 Actualizar y eliminar<a class="headerlink" href="#35-actualizar-y-eliminar" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> cambiar el precio de un producto y quitar uno que ya no se vende. Para comprobar visualmente el desplazamiento, ejecuta la demostración:</p>
 <p><strong><code>InventarioDemo.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InventarioDemo</span><span class="w"> </span><span class="p">{</span>
@@ -2538,7 +2526,6 @@ Después de eliminar P01 (2 productos)
 <p><strong>Producto del paso:</strong> la demostración ejecutada y una explicación del desplazamiento al eliminar <code>P01</code>.</p>
 <p><strong>Error frecuente:</strong> eliminar y no reducir la cantidad. El producto "eliminado" seguiría apareciendo en el listado porque el programa recorre hasta <code>cantidad</code>.</p>
 <h3 id="36-verificar-los-casos-limite">3.6 Verificar los casos límite<a class="headerlink" href="#36-verificar-los-casos-limite" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Tabla 5. Casos de prueba por operación</strong></p>
 <table>
 <thead>

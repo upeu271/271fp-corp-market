@@ -2149,17 +2149,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-buscar-una-aguja-entre-cincuenta-mil-productos">1.6.1 Caso: buscar una aguja entre cincuenta mil productos<a class="headerlink" href="#161-caso-buscar-una-aguja-entre-cincuenta-mil-productos" title="Permanent link">&para;</a></h4>
 <p>Un mayorista tenía un catálogo de cincuenta mil productos y buscaba cada código revisándolos uno por uno. Cada consulta tardaba varios segundos y la cola del mostrador crecía. Al ordenar el catálogo y usar búsqueda binaria, la misma consulta pasó a requerir unas dieciséis comparaciones.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Cómo buscas una palabra en un diccionario impreso: de la primera página a la última o abriendo por el medio?</li>
-<li>¿Qué crees que cambia si el catálogo tiene diez veces más productos?</li>
-</ol>
+<p>¿Cómo buscas una palabra en un diccionario impreso: página por página o abriendo por el medio?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Por qué la búsqueda binaria exige datos ordenados?</li>
-<li>¿Qué dos partes tiene toda función recursiva y qué ocurre si falta una?</li>
-</ol>
+<p>¿Por qué el mayorista tuvo que ordenar el catálogo antes de usar la búsqueda binaria?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U2 - Estructuras repetitivas y operaciones algorítmicas.</li>
@@ -2548,7 +2541,7 @@ Tablas del 1 al 3:
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> implementación de funciones probadas de búsqueda, ordenamiento y estadística, y de un algoritmo recursivo guiado (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> construir las herramientas algorítmicas que tu aplicación usará para consultar y procesar sus datos.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Todas las funciones se prueban con la clase <code>Pruebas</code> de S4. Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Todas las funciones se prueban con la clase <code>Pruebas</code> de S4. Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Recorrer con ciclos anidados.</li>
@@ -2560,11 +2553,9 @@ Tablas del 1 al 3:
 <li><strong>3.7</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-recorrer-con-ciclos-anidados">3.1 Recorrer con ciclos anidados<a class="headerlink" href="#31-recorrer-con-ciclos-anidados" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> dibujar patrones y tablas, y entender el costo de un ciclo dentro de otro. Ejecuta <code>Anidados.java</code> (2.2) y modifica <code>n</code> a <code>6</code>. Después escribe un cuadrado hueco de asteriscos, usando un <code>if</code> dentro del ciclo interno para decidir si se escribe <code>*</code> o un espacio.</p>
 <p><strong>Producto del paso:</strong> el triángulo y el cuadrado hueco de tamaño <code>5</code>.</p>
 <h3 id="32-calcular-totales-promedios-maximos-y-minimos">3.2 Calcular totales, promedios, máximos y mínimos<a class="headerlink" href="#32-calcular-totales-promedios-maximos-y-minimos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> estadística de los precios del <code>market</code>. Las funciones de <code>Estadisticas.java</code> (2.3) se prueban con una clase de pruebas:</p>
 <p><strong><code>EstadisticasTest.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">EstadisticasTest</span><span class="w"> </span><span class="p">{</span>
@@ -2603,7 +2594,6 @@ OK    arreglo vacío: promedio
 <p><strong>Producto del paso:</strong> las siete pruebas correctas.</p>
 <p><strong>Error frecuente:</strong> <code>ArrayIndexOutOfBoundsException</code> al pedir el máximo de un arreglo vacío. <code>maximo</code> y <code>minimo</code> suponen que hay al menos un elemento: quien las llama debe comprobarlo.</p>
 <h3 id="33-buscar-un-dato">3.3 Buscar un dato<a class="headerlink" href="#33-buscar-un-dato" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> hallar un producto por su código. Se escriben <strong>primero</strong> las pruebas, con los casos normales, los extremos y el que no existe.</p>
 <p><strong><code>BusquedaTest.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BusquedaTest</span><span class="w"> </span><span class="p">{</span>
@@ -2643,7 +2633,6 @@ OK    binaria en arreglo vacío
 <p><strong>Producto del paso:</strong> las nueve pruebas correctas.</p>
 <p><strong>Error frecuente:</strong> usar la búsqueda binaria en un arreglo desordenado devuelve <code>-1</code> aunque el dato exista. Si no estás seguro de que está ordenado, usa la lineal.</p>
 <h3 id="34-ordenar-un-arreglo">3.4 Ordenar un arreglo<a class="headerlink" href="#34-ordenar-un-arreglo" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> mostrar los productos de menor a mayor precio. Para comprobar tus algoritmos se usa <code>Arrays.sort</code> como referencia: si tu resultado coincide en seis casos distintos (desordenado, ya ordenado, invertido, con repetidos, de un elemento y vacío), tu algoritmo es correcto.</p>
 <p><strong><code>OrdenamientoTest.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Arrays</span><span class="p">;</span>
@@ -2685,7 +2674,6 @@ OK    selección [5, 2, 9, 1, 7]
 </code></pre></div>
 <p><strong>Producto del paso:</strong> las 12 pruebas correctas.</p>
 <h3 id="35-resolver-con-recursividad">3.5 Resolver con recursividad<a class="headerlink" href="#35-resolver-con-recursividad" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> escribir funciones cuyo enunciado se define a sí mismo. Se sigue siempre el mismo método: 1) encuentra el caso más simple, 2) reduce el problema, 3) escribe la llamada, 4) pruébala a mano. Ejemplo con <code>potencia(2, 3)</code>:</p>
 <div class="highlight"><pre><span></span><code>potencia(2, 3) = 2 × potencia(2, 2)
                = 2 × 2 × potencia(2, 1)
@@ -2722,7 +2710,6 @@ OK    iterativo y recursivo coinciden
 </code></pre></div>
 <p><strong>Producto del paso:</strong> las nueve pruebas correctas y la traza a mano de <code>sumaDigitos(1234)</code>.</p>
 <h3 id="36-comparar-la-iteracion-y-la-recursividad">3.6 Comparar la iteración y la recursividad<a class="headerlink" href="#36-comparar-la-iteracion-y-la-recursividad" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> comprobar que una solución recursiva elegante puede ser lenta. La recursión doble de Fibonacci recalcula los mismos valores muchas veces: con <code>n = 35</code> hace casi treinta millones de llamadas.</p>
 <p><strong><code>CompararFibonacci.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CompararFibonacci</span><span class="w"> </span><span class="p">{</span>

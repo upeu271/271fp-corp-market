@@ -2105,17 +2105,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-el-inventario-que-se-perdia-al-cerrar">1.6.1 Caso: el inventario que se perdía al cerrar<a class="headerlink" href="#161-caso-el-inventario-que-se-perdia-al-cerrar" title="Permanent link">&para;</a></h4>
 <p>Una tienda de barrio usaba un programa de consola para registrar su inventario. Cada noche lo cerraban, y cada mañana tenían que volver a ingresar todos los productos. Al agregar un archivo donde el programa guardaba su estado al salir y lo cargaba al entrar, el trabajo del día anterior dejó de perderse.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Dónde viven los datos de un arreglo mientras el programa se ejecuta, y qué les pasa al cerrarlo?</li>
-<li>¿Cómo sabrías si una versión nueva de tu código es mejor que la anterior?</li>
-</ol>
+<p>¿Qué les pasa a los datos de un arreglo cuando cierras el programa?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Por qué se guarda en un archivo temporal antes de reemplazar el original?</li>
-<li>¿Cuándo se justifica cambiar un algoritmo que ya funciona?</li>
-</ol>
+<p>¿En qué dos momentos el programa de la tienda lee y escribe el archivo?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U2 - Estructuras repetitivas y operaciones algorítmicas.</li>
@@ -2429,7 +2422,7 @@ P02,Mouse óptico,45.0,60
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> refactorización de tu código, análisis de su eficiencia y carga y guardado de los datos del <code>market</code> en un archivo (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> dejar el código del portafolio ordenado, justificar con números una mejora y lograr que los datos sobrevivan entre ejecuciones.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Refactorizar sin cambiar el resultado.</li>
@@ -2441,16 +2434,13 @@ P02,Mouse óptico,45.0,60
 <li><strong>3.7</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-refactorizar-sin-cambiar-el-resultado">3.1 Refactorizar sin cambiar el resultado<a class="headerlink" href="#31-refactorizar-sin-cambiar-el-resultado" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> ordenar un programa que funciona. Ejecuta <code>AntesRefactor.java</code> y <code>DespuesRefactor.java</code> (2.2): deben imprimir exactamente lo mismo. Elige una función de tu portafolio que supere las 30 líneas o que mezcle tareas y refactorízala. Antes de tocarla, asegúrate de tener pruebas en verde; después, vuélvelas a ejecutar.</p>
 <p><strong>Producto del paso:</strong> la función antes y después, y las pruebas en verde en ambos momentos.</p>
 <h3 id="32-medir-la-eficiencia-de-dos-busquedas">3.2 Medir la eficiencia de dos búsquedas<a class="headerlink" href="#32-medir-la-eficiencia-de-dos-busquedas" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> comprobar con números que la búsqueda binaria es mejor con muchos datos. Ejecuta <code>Complejidad.java</code> (2.3).</p>
 <p><strong>Producto del paso:</strong> la tabla de comparaciones y una frase que diga cuántas veces menos trabaja la binaria con <code>1 000 000</code> de datos.</p>
 <p><strong>Error frecuente:</strong> concluir que la binaria "siempre es mejor". Exige datos ordenados; si los datos cambian a menudo, mantenerlos ordenados también cuesta.</p>
 <h3 id="33-justificar-una-mejora-algoritmica">3.3 Justificar una mejora algorítmica<a class="headerlink" href="#33-justificar-una-mejora-algoritmica" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> detectar si un arreglo tiene códigos repetidos. La forma ingenua compara todos con todos (<code>n²</code>). La alternativa ordena una copia y compara solo los vecinos.</p>
 <p><strong><code>Duplicados.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Arrays</span><span class="p">;</span>
@@ -2505,12 +2495,10 @@ Ordenando y comparando vecinos: 1999 comparaciones
 <p>Con <code>2000</code> datos, la segunda forma hace unas mil veces menos comparaciones (aunque ordenar también cuesta). La conclusión se apoya en el conteo, no en una intuición.</p>
 <p><strong>Producto del paso:</strong> la salida y tu decisión escrita: ¿con cuántos productos tu proyecto notaría la diferencia? ¿Vale la pena complicar el código?</p>
 <h3 id="34-guardar-y-cargar-el-estado">3.4 Guardar y cargar el estado<a class="headerlink" href="#34-guardar-y-cargar-el-estado" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> que los productos registrados sigan existiendo al volver a abrir el programa. <code>guardar</code> reescribe el archivo completo; <code>cargar</code> lee el archivo y llena los arreglos, ignorando las líneas dañadas. Revisa <code>Persistencia.java</code> (2.4) y explica con tus palabras para qué sirve el archivo temporal.</p>
 <p><strong>Producto del paso:</strong> tu explicación del archivo temporal.</p>
 <p><strong>Error frecuente:</strong> <code>NoSuchFileException</code> al cargar la primera vez. Es lo que <code>cargar</code> evita: si el archivo no existe, devuelve <code>0</code> y el programa empieza vacío.</p>
 <h3 id="35-probar-la-persistencia">3.5 Probar la persistencia<a class="headerlink" href="#35-probar-la-persistencia" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> estar seguro de que guardar y cargar no pierden ni corrompen datos.</p>
 <p><strong>Tabla 5. Casos de prueba de la persistencia</strong></p>
 <table>
@@ -2613,7 +2601,6 @@ OK    nombre con tilde
 </code></pre></div>
 <p><strong>Producto del paso:</strong> las 11 pruebas correctas.</p>
 <h3 id="36-integrar-el-archivo-al-menu">3.6 Integrar el archivo al menú<a class="headerlink" href="#36-integrar-el-archivo-al-menu" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> que el programa cargue los datos al iniciar y los guarde al salir. El menú del <code>market</code> llama a <code>cargar</code> antes del ciclo y a <code>guardar</code> después de él.</p>
 <p><strong><code>MarketConArchivo.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>

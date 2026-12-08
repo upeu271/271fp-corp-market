@@ -2083,17 +2083,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-el-arreglo-que-rompio-otra-cosa">1.6.1 Caso: el arreglo que rompió otra cosa<a class="headerlink" href="#161-caso-el-arreglo-que-rompio-otra-cosa" title="Permanent link">&para;</a></h4>
 <p>Una tienda corrigió el cálculo del descuento para los clientes frecuentes y, sin querer, dejó de aplicar el IGV a las compras grandes. Nadie lo notó hasta el cierre del mes. Un equipo con pruebas automáticas habría visto fallar la prueba del IGV al ejecutar el conjunto después del cambio.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué haces cuando un programa que ya funcionaba deja de funcionar tras un cambio?</li>
-<li>¿Qué ventaja tiene dividir un problema grande en partes pequeñas?</li>
-</ol>
+<p>¿Qué haces cuando un programa que ya funcionaba deja de funcionar tras un cambio?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Por qué se escribe primero la prueba y no la función?</li>
-<li>¿Cuál es la diferencia entre mejorar el código y cambiar lo que hace?</li>
-</ol>
+<p>¿Cómo habría detectado la tienda el error del IGV el mismo día del cambio?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U1 - Estructuras secuenciales y condicionales.</li>
@@ -2234,7 +2227,7 @@ IGV de 80 : S/ 14.40
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> organización de las soluciones de S3 en funciones y desarrollo de sus reglas con pruebas escritas primero (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> pasar de programas de un solo bloque a funciones pequeñas, cohesivas y probadas.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Desde esta sesión tu proyecto tiene varios archivos <code>.java</code> en una misma carpeta; se compilan juntos con <code>javac</code>.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Desde esta sesión tu proyecto tiene varios archivos <code>.java</code> en una misma carpeta; se compilan juntos con <code>javac</code>.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Reconocer funciones y procedimientos.</li>
@@ -2245,12 +2238,10 @@ IGV de 80 : S/ 14.40
 <li><strong>3.6</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-reconocer-funciones-y-procedimientos">3.1 Reconocer funciones y procedimientos<a class="headerlink" href="#31-reconocer-funciones-y-procedimientos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> identificar cada parte de un método. Ejecuta <code>Funciones.java</code> (2.2) y completa la tabla de 2.2 con los métodos del programa: ámbito, tipo de retorno, nombre y parámetros.</p>
 <p><strong>Producto del paso:</strong> la tabla completada para <code>imprimirTitulo</code>, <code>calcularIgv</code> y <code>formatear</code>.</p>
 <p><strong>Error frecuente:</strong> <code>non-static method ... cannot be referenced from a static context</code>. Llamaste desde <code>main</code> (que es <code>static</code>) a un método sin <code>static</code>. Agrega <code>static</code> al método.</p>
 <h3 id="32-refactorizar-las-condiciones-de-s3-en-funciones">3.2 Refactorizar las condiciones de S3 en funciones<a class="headerlink" href="#32-refactorizar-las-condiciones-de-s3-en-funciones" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> sacar de <code>DescuentoMarket</code> y <code>Evaluacion</code> las reglas a funciones que se puedan reutilizar y probar. <strong>Refactorizar</strong> es cambiar la estructura del código sin cambiar su comportamiento. Crea una clase <code>Market</code> con las reglas y una clase <code>Principal</code> que solo lee, llama y muestra.</p>
 <p><strong><code>Market.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Market</span><span class="w"> </span><span class="p">{</span>
@@ -2329,7 +2320,6 @@ A pagar  : S/ 212.50
 <p><strong>Producto del paso:</strong> el programa dividido en <code>Market</code> y <code>Principal</code>, con la misma salida que antes.</p>
 <p><strong>Error frecuente:</strong> <code>error: cannot find symbol ... class Market</code>. Compilaste <code>Principal.java</code> sin <code>Market.java</code>. Compila todos los archivos juntos o usa <code>javac -d out *.java</code>.</p>
 <h3 id="33-crear-el-ejecutor-de-pruebas">3.3 Crear el ejecutor de pruebas<a class="headerlink" href="#33-crear-el-ejecutor-de-pruebas" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> comprobar resultados sin mirar la consola. <code>Pruebas</code> compara lo esperado con lo obtenido y cuenta los casos. <code>verificarDecimal</code> compara números con decimales con una tolerancia, porque <code>0.1 + 0.2</code> no es exactamente <code>0.3</code>.</p>
 <p><strong><code>Pruebas.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Pruebas</span><span class="w"> </span><span class="p">{</span>
@@ -2366,7 +2356,6 @@ A pagar  : S/ 212.50
 </code></pre></div>
 <p><strong>Producto del paso:</strong> <code>Pruebas.java</code> en la carpeta de tu proyecto.</p>
 <h3 id="34-desarrollar-una-funcion-guiada-por-pruebas">3.4 Desarrollar una función guiada por pruebas<a class="headerlink" href="#34-desarrollar-una-funcion-guiada-por-pruebas" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> escribir <code>esBisiesto(int anio)</code> empezando por las pruebas. Sigue el ciclo en tres vueltas.</p>
 <p><strong>Vuelta 1, rojo.</strong> Escribe las pruebas y una función que solo compile:</p>
 <p><strong><code>CalendarioTest.java</code></strong></p>
@@ -2452,7 +2441,6 @@ OK    2000 es bisiesto (divisible por 400)
 <p><strong>Producto del paso:</strong> las tres salidas (roja, casi verde y verde) en tu cuaderno o en capturas.</p>
 <p><strong>Error frecuente:</strong> escribir primero la función y después las pruebas "a medida" para que pasen. Así la prueba solo confirma lo que ya programaste. Escribe la prueba primero, desde el enunciado.</p>
 <h3 id="35-probar-las-reglas-del-market">3.5 Probar las reglas del <code>market</code><a class="headerlink" href="#35-probar-las-reglas-del-market" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> asegurar las reglas de <code>Market</code> con una batería de pruebas, incluidos los valores frontera de S3.</p>
 <p><strong><code>MarketTest.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MarketTest</span><span class="w"> </span><span class="p">{</span>

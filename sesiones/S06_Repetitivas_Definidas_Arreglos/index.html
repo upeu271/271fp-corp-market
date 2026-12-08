@@ -2105,17 +2105,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-el-inventario-que-se-escribia-a-mano">1.6.1 Caso: el inventario que se escribía a mano<a class="headerlink" href="#161-caso-el-inventario-que-se-escribia-a-mano" title="Permanent link">&para;</a></h4>
 <p>Una bodega registraba sus productos copiando cada uno en un cuaderno, y luego pasaba el total a una calculadora. Con cincuenta productos, el inventario del fin de mes tardaba un día. Un programa que guarda los productos en un arreglo y recorre todos los elementos para sumar el valor lo hace en un instante y sin errores de copia.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué pasa si debes sumar cien números escribiendo <code>a + b + c + ...</code> a mano?</li>
-<li>¿Cómo guardarías el nombre, precio y stock de veinte productos?</li>
-</ol>
+<p>¿Cómo guardarías el nombre, el precio y el stock de cincuenta productos sin crear cincuenta variables?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Cuál es la diferencia entre un contador y un acumulador?</li>
-<li>¿Por qué un índice fuera de rango produce un error?</li>
-</ol>
+<p>¿Qué parte del programa reemplaza a la calculadora de la bodega al sumar el valor del inventario?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U2 - Estructuras repetitivas y operaciones algorítmicas.</li>
@@ -2352,7 +2345,7 @@ Precios  : 180.5 47.5 8.9 22.5 12.0
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> programación guiada de ciclos y arreglos para registrar y listar los productos del <code>market</code> (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> dominar los ciclos controlados por cantidad y registrar y listar datos en arreglos.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Repetir con <code>for</code>.</li>
@@ -2363,16 +2356,13 @@ Precios  : 180.5 47.5 8.9 22.5 12.0
 <li><strong>3.6</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-repetir-con-for">3.1 Repetir con <code>for</code><a class="headerlink" href="#31-repetir-con-for" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> mostrar la tabla de multiplicar de un número sin escribir diez líneas. Ejecuta <code>TablaMultiplicar.java</code> (2.2) y modifícalo para que la tabla vaya del <code>1</code> al <code>12</code>, y para que muestre solo los resultados pares con <code>continue</code>.</p>
 <p><strong>Producto del paso:</strong> el programa modificado y su ejecución con <code>7</code>.</p>
 <h3 id="32-contar-y-acumular">3.2 Contar y acumular<a class="headerlink" href="#32-contar-y-acumular" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> sumar los números de <code>1</code> a <code>N</code>, contar cuántos son pares y calcular el promedio. Ejecuta <code>ContadoresAcumuladores.java</code> (2.3) con <code>10</code> y con <code>100</code>. Comprueba con la fórmula <code>N(N+1)/2</code>: para <code>100</code> debe dar <code>5050</code>.</p>
 <p><strong>Producto del paso:</strong> los resultados para <code>10</code> y <code>100</code>, y la comprobación con la fórmula.</p>
 <p><strong>Error frecuente:</strong> el promedio sale <code>5</code> en vez de <code>5.5</code>. Divides dos <code>int</code>. Convierte uno a <code>double</code>: <code>(double) suma / n</code>.</p>
 <h3 id="33-generar-series">3.3 Generar series<a class="headerlink" href="#33-generar-series" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> producir una sucesión de términos con una regla. Cada término de Fibonacci es la suma de los dos anteriores; el factorial multiplica <code>1 × 2 × ... × n</code>; la serie alternada multiplica el signo por <code>-1</code> en cada vuelta.</p>
 <p><strong><code>Series.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
@@ -2420,11 +2410,9 @@ Alternada: 1 -2 3 -4 5 -6
 <p><strong>Producto del paso:</strong> la serie con <code>10</code> términos y la ejecución con <code>15</code>.</p>
 <p><strong>Error frecuente:</strong> el factorial de un número grande sale negativo o incorrecto. <code>int</code> se desborda (supera su rango máximo); usa <code>long</code>, y aun así <code>21!</code> ya no cabe.</p>
 <h3 id="34-recorrer-un-arreglo">3.4 Recorrer un arreglo<a class="headerlink" href="#34-recorrer-un-arreglo" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> calcular el total, el promedio y el precio mayor de una lista de precios. Primero el algoritmo: se toma el primer elemento como mayor provisional y se compara con los demás. Ejecuta <code>ArreglosBasico.java</code> (2.4). Cambia un precio, agrega uno y comprueba que <code>length</code> cambia.</p>
 <p><strong>Producto del paso:</strong> el total, promedio y mayor con tus propios precios, verificados a mano.</p>
 <h3 id="35-registrar-y-listar-productos-en-arreglos">3.5 Registrar y listar productos en arreglos<a class="headerlink" href="#35-registrar-y-listar-productos-en-arreglos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> guardar los productos del <code>market</code> que ingresa el usuario y mostrarlos en una tabla con el valor del inventario. Se usan tres arreglos paralelos con una capacidad fija. Para evitar los problemas de <code>nextInt()</code> con <code>nextLine()</code> (S2), todo se lee con <code>nextLine()</code> y se convierte con <code>parseInt</code> o <code>parseDouble</code>.</p>
 <p><strong><code>RegistroProductos.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Locale</span><span class="p">;</span>

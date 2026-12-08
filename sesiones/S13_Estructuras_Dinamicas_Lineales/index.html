@@ -2083,17 +2083,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-la-fila-que-no-cabia-en-un-arreglo">1.6.1 Caso: la fila que no cabía en un arreglo<a class="headerlink" href="#161-caso-la-fila-que-no-cabia-en-un-arreglo" title="Permanent link">&para;</a></h4>
 <p>Una oficina de atención al público usaba un arreglo de 20 posiciones para sus turnos. El lunes llegaron 35 personas y el programa se detuvo con un error. Al cambiar el arreglo por una cola, el sistema atendió a todos en orden de llegada sin importar cuántos fueran.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué pasa con un arreglo de 20 posiciones cuando llega el dato número 21?</li>
-<li>¿Qué ejemplos de tu vida siguen la regla "el primero en llegar es el primero en salir"?</li>
-</ol>
+<p>¿Qué pasa con un arreglo de 20 posiciones cuando llega el dato número 21?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Qué diferencia hay entre una pila y una cola?</li>
-<li>¿Por qué insertar al inicio es más barato en una lista enlazada que en un arreglo?</li>
-</ol>
+<p>¿Por qué una cola atiende a las 35 personas en el orden en que llegaron?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U3 - Estructuras de datos e integración del producto.</li>
@@ -2334,7 +2327,7 @@ Historial: [Registrar P01, Registrar P03]
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> construir una lista enlazada con pruebas, usar las estructuras de Java y aplicar una pila y una cola al <code>market</code> (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> entender cómo funciona una estructura dinámica por dentro y decidir qué estructura de Java usa tu proyecto.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Construir una lista enlazada.</li>
@@ -2346,11 +2339,9 @@ Historial: [Registrar P01, Registrar P03]
 <li><strong>3.7</strong> Elegir la estructura de tu proyecto y subir el avance.</li>
 </ul>
 <h3 id="31-construir-una-lista-enlazada">3.1 Construir una lista enlazada<a class="headerlink" href="#31-construir-una-lista-enlazada" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> guardar códigos sin fijar una capacidad. Revisa <code>ListaEnlazada.java</code> (2.2) y dibuja en papel cómo quedan los nodos después de <code>agregarAlFinal("P02")</code>, <code>agregarAlFinal("P03")</code> y <code>agregarAlInicio("P01")</code>.</p>
 <p><strong>Producto del paso:</strong> tu dibujo de los tres nodos y sus referencias.</p>
 <h3 id="32-probar-la-lista-enlazada">3.2 Probar la lista enlazada<a class="headerlink" href="#32-probar-la-lista-enlazada" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> estar seguro de que agregar, buscar y eliminar funcionan, incluidos los casos de borde.</p>
 <p><strong>Tabla 4. Casos de prueba de la lista enlazada</strong></p>
 <table>
@@ -2425,11 +2416,9 @@ OK    tamaño con 3 datos
 <p><strong>Producto del paso:</strong> las 14 pruebas correctas.</p>
 <p><strong>Error frecuente:</strong> <code>NullPointerException</code> al recorrer. Se produce al pedir <code>actual.siguiente</code> cuando <code>actual</code> ya es <code>null</code>; por eso los ciclos preguntan primero si el nodo existe.</p>
 <h3 id="33-usar-arraylist-en-lugar-de-arreglos-paralelos">3.3 Usar <code>ArrayList</code> en lugar de arreglos paralelos<a class="headerlink" href="#33-usar-arraylist-en-lugar-de-arreglos-paralelos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> registrar productos sin preocuparte por la capacidad. Ejecuta <code>ListaJava.java</code> (2.3) y compara: ¿cuántas líneas del manejo de capacidad de la sesión 9 desaparecen?</p>
 <p><strong>Producto del paso:</strong> una frase que compare el registro con arreglos y con <code>ArrayList</code>.</p>
 <h3 id="34-deshacer-acciones-con-una-pila">3.4 Deshacer acciones con una pila<a class="headerlink" href="#34-deshacer-acciones-con-una-pila" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> volver atrás en el orden inverso al que se hicieron las acciones. Cada acción se apila con <code>push</code>; deshacer es <code>pop</code>.</p>
 <p><strong><code>PilaDeshacer.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayDeque</span><span class="p">;</span>
@@ -2461,7 +2450,6 @@ Pila vacía: true
 </code></pre></div>
 <p><strong>Producto del paso:</strong> la salida y una frase que explique por qué "deshacer" es una pila y no una cola.</p>
 <h3 id="35-revisar-parentesis-balanceados-con-una-pila">3.5 Revisar paréntesis balanceados con una pila<a class="headerlink" href="#35-revisar-parentesis-balanceados-con-una-pila" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> comprobar que una expresión como <code>precio * (cantidad + 1)</code> cierra bien todos sus paréntesis. Cada apertura se apila y cada cierre debe coincidir con la última apertura.</p>
 <p><strong><code>Balanceo.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayDeque</span><span class="p">;</span>
@@ -2516,7 +2504,6 @@ OK    mezcla correcta
 </code></pre></div>
 <p><strong>Producto del paso:</strong> las 8 pruebas correctas.</p>
 <h3 id="36-atender-turnos-con-una-cola">3.6 Atender turnos con una cola<a class="headerlink" href="#36-atender-turnos-con-una-cola" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> atender a los clientes del <code>market</code> en el orden en que llegaron.</p>
 <p><strong><code>ColaTurnos.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayDeque</span><span class="p">;</span>

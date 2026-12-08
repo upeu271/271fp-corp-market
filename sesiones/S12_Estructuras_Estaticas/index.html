@@ -2083,17 +2083,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-el-reporte-de-ventas-en-una-libreta">1.6.1 Caso: el reporte de ventas en una libreta<a class="headerlink" href="#161-caso-el-reporte-de-ventas-en-una-libreta" title="Permanent link">&para;</a></h4>
 <p>El encargado de una tienda anotaba las ventas en una libreta: una página por categoría y una columna por mes. Para saber qué mes había vendido más, sumaba a mano cada columna. Al pasar la libreta a una matriz, el programa calculó los totales de cada fila y de cada columna en un instante.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué datos de tu vida cotidiana se organizan en filas y columnas?</li>
-<li>¿Cómo recorrerías con ciclos una tabla de 3 filas y 4 columnas?</li>
-</ol>
+<p>¿Qué datos de tu vida cotidiana se organizan en filas y columnas?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿En qué se diferencian los arreglos paralelos de una matriz?</li>
-<li>¿Qué limitación tienen todas las estructuras estáticas?</li>
-</ol>
+<p>¿Qué representan las filas y las columnas de la matriz que reemplazó a la libreta de ventas?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U3 - Estructuras de datos e integración del producto.</li>
@@ -2244,7 +2237,7 @@ Almacenamiento   200   180   220   210     810
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> modelar con matrices el reporte de ventas del <code>market</code> y decidir qué estructura estática usa tu proyecto (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> practicar el recorrido de matrices con funciones probadas y justificar la elección de la estructura para tu propio proyecto.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Recorrer una matriz y mostrar sus totales.</li>
@@ -2256,11 +2249,9 @@ Almacenamiento   200   180   220   210     810
 <li><strong>3.7</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-recorrer-una-matriz-y-mostrar-sus-totales">3.1 Recorrer una matriz y mostrar sus totales<a class="headerlink" href="#31-recorrer-una-matriz-y-mostrar-sus-totales" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> mostrar las ventas por categoría y mes con el total de cada categoría. Ejecuta <code>MatrizBasica.java</code> (2.3) y localiza los dos ciclos anidados.</p>
 <p><strong>Producto del paso:</strong> la tabla en consola y una frase que explique qué recorre cada ciclo.</p>
 <h3 id="32-convertir-los-calculos-en-funciones">3.2 Convertir los cálculos en funciones<a class="headerlink" href="#32-convertir-los-calculos-en-funciones" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> que los cálculos no dependan de cómo se muestran. Cada función recibe la matriz por parámetro: <code>totalFila</code>, <code>totalColumna</code>, <code>totalGeneral</code>, <code>posicionMayor</code> y <code>registrar</code>, que valida los índices.</p>
 <p><strong><code>VentasMatriz.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">VentasMatriz</span><span class="w"> </span><span class="p">{</span>
@@ -2315,7 +2306,6 @@ Almacenamiento   200   180   220   210     810
 </code></pre></div>
 <p><strong>Producto del paso:</strong> <code>VentasMatriz.java</code> compilando sin errores.</p>
 <h3 id="33-probar-las-funciones-de-la-matriz">3.3 Probar las funciones de la matriz<a class="headerlink" href="#33-probar-las-funciones-de-la-matriz" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> estar seguro de los resultados antes de armar el menú.</p>
 <p><strong>Tabla 4. Casos de prueba de la matriz de ventas</strong></p>
 <table>
@@ -2393,7 +2383,6 @@ OK    total de la columna 0
 </code></pre></div>
 <p><strong>Producto del paso:</strong> las 14 pruebas correctas.</p>
 <h3 id="34-registrar-ventas-desde-un-menu">3.4 Registrar ventas desde un menú<a class="headerlink" href="#34-registrar-ventas-desde-un-menu" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> que el usuario cargue ventas y vea el reporte con totales por fila y por columna.</p>
 <p><strong><code>ReporteVentas.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
@@ -2466,7 +2455,6 @@ Mayor venta: Almacenamiento en Feb (S/ 200)
 <p><strong>Producto del paso:</strong> una ejecución con una venta válida y una inválida.</p>
 <p><strong>Error frecuente:</strong> <code>NumberFormatException</code> si escribes una letra donde se espera un número. En esta sesión se asume entrada numérica; la validación robusta ya la resolviste en la sesión 7.</p>
 <h3 id="35-ampliar-a-tres-dimensiones">3.5 Ampliar a tres dimensiones<a class="headerlink" href="#35-ampliar-a-tres-dimensiones" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> sumar las ventas de cada sucursal. Con un tercer criterio, la matriz pasa a ser un arreglo <code>[sucursal][categoría][mes]</code> y se recorre con tres ciclos anidados.</p>
 <p><strong><code>Cubo3D.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Cubo3D</span><span class="w"> </span><span class="p">{</span>
@@ -2501,7 +2489,6 @@ Sucursal Juliaca: total S/ 465
 <li>Permite restar una devolución con una función <code>devolver</code> que no deje la celda en negativo.</li>
 </ol>
 <h3 id="36-justificar-la-estructura-de-tu-proyecto">3.6 Justificar la estructura de tu proyecto<a class="headerlink" href="#36-justificar-la-estructura-de-tu-proyecto" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> decidir con criterio qué estructura usa tu proyecto.</p>
 <p><strong>Tabla 5. Dónde encaja una matriz en tu proyecto</strong></p>
 <table>

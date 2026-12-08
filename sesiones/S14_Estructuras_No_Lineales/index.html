@@ -2083,17 +2083,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-las-rutas-del-repartidor">1.6.1 Caso: las rutas del repartidor<a class="headerlink" href="#161-caso-las-rutas-del-repartidor" title="Permanent link">&para;</a></h4>
 <p>Un repartidor de un mercado debía saber a qué zonas podía llegar desde el almacén y cuál era la ruta con menos calles. Dibujó las zonas como puntos y las calles como líneas. Ese dibujo es un grafo, y recorrerlo permitió responder ambas preguntas sin probar caminos al azar.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué datos de tu vida tienen forma de jerarquía, como las carpetas de una computadora?</li>
-<li>¿Cómo describirías un mapa de calles a una computadora?</li>
-</ol>
+<p>¿Cómo le describirías el mapa de tu barrio a alguien que no lo conoce?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Qué regla cumple un árbol binario de búsqueda?</li>
-<li>¿En qué se diferencian el recorrido en anchura y el recorrido en profundidad?</li>
-</ol>
+<p>¿Qué representan los puntos y las líneas en el dibujo del repartidor?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U3 - Estructuras de datos e integración del producto.</li>
@@ -2414,7 +2407,7 @@
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> construir un árbol binario de búsqueda y un grafo con sus recorridos, y evaluar si aportan valor al producto del <code>market</code> (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> comprender cómo se organizan y recorren estas estructuras con una práctica guiada, sin obligación de integrarlas al producto final.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: <code>javac -d out *.java</code>.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Dibujar un árbol binario de búsqueda.</li>
@@ -2426,11 +2419,9 @@
 <li><strong>3.7</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-dibujar-un-arbol-binario-de-busqueda">3.1 Dibujar un árbol binario de búsqueda<a class="headerlink" href="#31-dibujar-un-arbol-binario-de-busqueda" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> entender dónde cae cada dato. Dibuja en papel el árbol que resulta de insertar <code>50, 30, 70, 20, 40, 60, 80</code> en ese orden. Compáralo con la figura de 2.2. Luego dibuja el que resulta de insertar <code>20, 30, 40, 50, 60, 70, 80</code>.</p>
 <p><strong>Producto del paso:</strong> tus dos dibujos y una frase que explique por qué el segundo es peor para buscar.</p>
 <h3 id="32-probar-el-arbol">3.2 Probar el árbol<a class="headerlink" href="#32-probar-el-arbol" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> estar seguro de la inserción, la búsqueda y los tres recorridos.</p>
 <p><strong>Tabla 4. Casos de prueba del árbol y del grafo</strong></p>
 <table>
@@ -2520,7 +2511,6 @@ OK    árbol vacío no encuentra
 </code></pre></div>
 <p><strong>Producto del paso:</strong> las 13 pruebas correctas.</p>
 <h3 id="33-mostrar-una-jerarquia-de-categorias">3.3 Mostrar una jerarquía de categorías<a class="headerlink" href="#33-mostrar-una-jerarquia-de-categorias" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> mostrar las categorías del <code>market</code> con sus subcategorías. Aquí un nodo puede tener <strong>cualquier cantidad de hijos</strong>, así que es un árbol general: cada categoría guarda una lista de categorías hijas, y una función recursiva las recorre aumentando la sangría.</p>
 <p><strong><code>CategoriasArbol.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
@@ -2581,7 +2571,6 @@ Categorías en total: 6
 </code></pre></div>
 <p><strong>Producto del paso:</strong> la salida y una frase que explique por qué la recursión es natural en un árbol.</p>
 <h3 id="34-dibujar-y-probar-un-grafo">3.4 Dibujar y probar un grafo<a class="headerlink" href="#34-dibujar-y-probar-un-grafo" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> modelar zonas de reparto conectadas por calles. Dibuja el grafo de la figura de 2.3 y escribe a mano el recorrido en anchura y el recorrido en profundidad que esperas desde <code>Almacén</code>. Luego prueba la clase <code>Grafo</code>.</p>
 <p><strong><code>GrafoTest.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">GrafoTest</span><span class="w"> </span><span class="p">{</span>
@@ -2623,7 +2612,6 @@ OK    anchura desde A
 </code></pre></div>
 <p><strong>Producto del paso:</strong> las 9 pruebas correctas y tu predicción comparada con el resultado.</p>
 <h3 id="35-recorrer-un-mapa-de-reparto">3.5 Recorrer un mapa de reparto<a class="headerlink" href="#35-recorrer-un-mapa-de-reparto" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> saber a qué zonas puede llegar un repartidor que sale del almacén.</p>
 <p><strong><code>RutasMarket.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">RutasMarket</span><span class="w"> </span><span class="p">{</span>
@@ -2662,7 +2650,6 @@ Profundidad desde el almacén: [Almacén, Centro, Sur, Norte, Puerto]
 <li>Agrega una categoría nueva a <code>CategoriasArbol</code> con tres niveles de profundidad.</li>
 </ol>
 <h3 id="36-decidir-si-aportan-valor-a-tu-producto">3.6 Decidir si aportan valor a tu producto<a class="headerlink" href="#36-decidir-si-aportan-valor-a-tu-producto" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> decidir con criterio. La rúbrica pide <strong>comprender</strong> árboles y grafos con la práctica guiada; <strong>integrarlos al producto solo se exige cuando aportan valor</strong>.</p>
 <p><strong>Tabla 5. ¿Integrar árboles o grafos a tu producto?</strong></p>
 <table>

@@ -2127,17 +2127,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-el-cajero-que-se-cerraba-solo">1.6.1 Caso: el cajero que se cerraba solo<a class="headerlink" href="#161-caso-el-cajero-que-se-cerraba-solo" title="Permanent link">&para;</a></h4>
 <p>El programa de caja de una tienda se cerraba cada vez que el cajero escribía una letra por error, y los datos del día se perdían. Otro cierre ocurría al terminar una venta: no había menú, el programa atendía una sola compra. Con un menú repetitivo y entradas validadas, el cajero trabaja todo el turno sin reiniciar nada.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué ocurre en un programa que pide un número si el usuario escribe una letra?</li>
-<li>¿Qué diferencia hay entre repetir 5 veces y repetir hasta que el usuario diga que termina?</li>
-</ol>
+<p>¿Qué ocurre en un programa que pide un número si el usuario escribe una letra?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Por qué un menú usa <code>do-while</code> y no <code>while</code>?</li>
-<li>¿Qué es una condición de parada y por qué es imprescindible?</li>
-</ol>
+<p>¿Qué dos cambios permiten al cajero trabajar todo el turno sin reiniciar el programa?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U2 - Estructuras repetitivas y operaciones algorítmicas.</li>
@@ -2364,7 +2357,7 @@ Stock registrado: 250
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> programación guiada de ciclos condicionales, validación y el menú repetitivo del <code>market</code> (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> construir la navegación de la aplicación y blindarla contra datos inválidos.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Repetir mientras se cumpla una condición.</li>
@@ -2376,7 +2369,6 @@ Stock registrado: 250
 <li><strong>3.7</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-repetir-mientras-se-cumpla-una-condicion">3.1 Repetir mientras se cumpla una condición<a class="headerlink" href="#31-repetir-mientras-se-cumpla-una-condicion" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> contar los dígitos de un número sin saber cuántos tiene. Ejecuta <code>ContarDigitos.java</code> (2.2) con <code>7</code>, <code>12345</code> y <code>1000000</code>. Luego haz una <strong>traza</strong>: para <code>345</code>, anota el valor de <code>resto</code> y <code>digitos</code> al final de cada vuelta.</p>
 <p><strong>Tabla 5. Traza de <code>ContarDigitos</code> con el número 345</strong></p>
 <table>
@@ -2412,16 +2404,13 @@ Stock registrado: 250
 </table>
 <p><strong>Producto del paso:</strong> tu traza para otro número, como <code>9087</code>.</p>
 <h3 id="32-parar-con-un-centinela">3.2 Parar con un centinela<a class="headerlink" href="#32-parar-con-un-centinela" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> calcular el promedio de cuantas notas ingrese el usuario. Ejecuta <code>PromedioCentinela.java</code> (2.3) con <code>14, 16, 12, -1</code>. Después escribe <code>-1</code> de inmediato y comprueba que el programa no falla.</p>
 <p><strong>Producto del paso:</strong> las dos ejecuciones y su explicación de por qué no hay división entre cero.</p>
 <h3 id="33-validar-datos-de-entrada">3.3 Validar datos de entrada<a class="headerlink" href="#33-validar-datos-de-entrada" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> que el programa no acepte un stock con letras ni fuera de rango. Ejecuta <code>ValidacionEntrada.java</code> (2.4) con las entradas <code>abc</code>, <code>-3</code>, <code>5000</code> y <code>250</code>. Reutilizarás <code>leerEntero</code> en todo el proyecto: guárdala en tu portafolio.</p>
 <p><strong>Producto del paso:</strong> la ejecución con los cuatro datos y la lista de lo que el programa rechazó.</p>
 <p><strong>Error frecuente:</strong> <code>InputMismatchException</code> al usar <code>nextInt()</code> con texto. La función <code>leerEntero</code> lo evita porque lee texto y convierte dentro de <code>try ... catch</code>.</p>
 <h3 id="34-construir-el-menu-repetitivo">3.4 Construir el menú repetitivo<a class="headerlink" href="#34-construir-el-menu-repetitivo" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> el cajero del <code>market</code> registra y lista productos sin reiniciar el programa. El programa separa <strong>mostrar</strong>, <strong>leer</strong>, <strong>registrar</strong> y <strong>listar</strong> en funciones, y <code>main</code> solo coordina.</p>
 <p><strong><code>MenuMarket.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Locale</span><span class="p">;</span>
@@ -2521,7 +2510,6 @@ Opción inválida. Elige entre 1 y 3.
 <p><strong>Producto del paso:</strong> el menú funcionando con las opciones 1, 2 y 3.</p>
 <p><strong>Error frecuente:</strong> el menú se muestra una vez y se cierra. Revisa que el <code>do-while</code> tenga la condición <code>opcion != 3</code>.</p>
 <h3 id="35-probar-el-flujo-completo">3.5 Probar el flujo completo<a class="headerlink" href="#35-probar-el-flujo-completo" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>Un flujo se prueba con una <strong>secuencia</strong>, no con un solo dato. Ejecuta esta secuencia y anota si cada paso se comporta como esperas:</p>
 <p><strong>Tabla 6. Secuencia de prueba del menú</strong></p>
 <table>
@@ -2564,7 +2552,6 @@ Opción inválida. Elige entre 1 y 3.
 </table>
 <p><strong>Producto del paso:</strong> la secuencia ejecutada, con una marca de aprobado o fallido en cada fila.</p>
 <h3 id="36-jugar-con-el-numero-secreto">3.6 Jugar con el número secreto<a class="headerlink" href="#36-jugar-con-el-numero-secreto" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> practicar un ciclo condicional con un dato aleatorio. El programa elige un número del 1 al 10 y pide intentos hasta que el usuario acierte.</p>
 <p><strong><code>NumeroSecreto.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Random</span><span class="p">;</span>

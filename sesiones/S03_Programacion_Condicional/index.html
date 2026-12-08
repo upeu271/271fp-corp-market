@@ -2105,17 +2105,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-la-promocion-que-regalaba-la-tienda">1.6.1 Caso: la promoción que regalaba la tienda<a class="headerlink" href="#161-caso-la-promocion-que-regalaba-la-tienda" title="Permanent link">&para;</a></h4>
 <p>Una tienda anunció 15% de descuento desde S/ 500. El programa de caja comparaba con <code>&gt;</code> en lugar de <code>&gt;=</code>, así que quien compraba exactamente S/ 500 no recibía el descuento y reclamaba. Otro día, una condición mal ordenada aplicaba el 10% a compras de S/ 800. En ambos casos el error estaba en el límite de la condición, no en el cálculo.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué diferencia hay entre <code>&gt;</code> y <code>&gt;=</code>?</li>
-<li>¿Qué crees que ocurre si el cliente ingresa una nota de 25 en un sistema que va de 0 a 20?</li>
-</ol>
+<p>¿Qué diferencia hay entre «más de S/ 500» y «desde S/ 500»?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Por qué los valores frontera son los más importantes de probar?</li>
-<li>¿Cuándo conviene <code>switch</code> y cuándo una cadena de <code>if</code>?</li>
-</ol>
+<p>¿Qué compra tendrías que probar para descubrir el error del descuento de la tienda?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U1 - Estructuras secuenciales y condicionales.</li>
@@ -2295,7 +2288,7 @@ NO tiene DNI            : false
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> programación guiada de decisiones del <code>market</code>: clasificar, validar y descontar (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> convertir reglas del negocio en condiciones que el programa evalúa correctamente, incluidos los casos límite.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Evaluar expresiones booleanas.</li>
@@ -2307,11 +2300,9 @@ NO tiene DNI            : false
 <li><strong>3.7</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-evaluar-expresiones-booleanas">3.1 Evaluar expresiones booleanas<a class="headerlink" href="#31-evaluar-expresiones-booleanas" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> predecir el valor de una condición antes de usarla. Ejecuta <code>Booleanas.java</code> (2.2): anota qué crees que imprimirá cada línea y luego compara. Cambia <code>edad</code> a <code>17</code> y repite.</p>
 <p><strong>Producto del paso:</strong> tus predicciones y las diferencias con lo que mostró el programa.</p>
 <h3 id="32-decidir-entre-dos-caminos">3.2 Decidir entre dos caminos<a class="headerlink" href="#32-decidir-entre-dos-caminos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> el programa responde distinto según el dato. Dos casos: par o impar con el operador <code>%</code>, y año bisiesto con una condición compuesta.</p>
 <p><strong><code>ParImpar.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
@@ -2364,7 +2355,6 @@ NO tiene DNI            : false
 <p><strong>Producto del paso:</strong> los dos programas con sus pruebas, incluidos <code>1900</code> y <code>2000</code>.</p>
 <p><strong>Error frecuente:</strong> <code>if (numero % 2 = 0)</code>. El operador de comparación es <code>==</code>.</p>
 <h3 id="33-elegir-entre-varios-rangos">3.3 Elegir entre varios rangos<a class="headerlink" href="#33-elegir-entre-varios-rangos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> convertir una nota de 0 a 20 en una evaluación cualitativa. Cada rango se prueba de mayor a menor, y el rango inválido se descarta primero.</p>
 <p><strong><code>Evaluacion.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
@@ -2400,7 +2390,6 @@ Resultado: Bueno
 <p><strong>Producto del paso:</strong> el programa probado con <code>20</code>, <code>18</code>, <code>17</code>, <code>13</code>, <code>12</code>, <code>0</code> y <code>25</code>.</p>
 <p><strong>Error frecuente:</strong> poner <code>nota &gt;= 13</code> antes de <code>nota &gt;= 18</code>: toda nota alta caería en "Suficiente" y los rangos siguientes nunca se evaluarían.</p>
 <h3 id="34-validar-y-decidir-con-condiciones-anidadas">3.4 Validar y decidir con condiciones anidadas<a class="headerlink" href="#34-validar-y-decidir-con-condiciones-anidadas" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> el cajero del <code>market</code> calcula el descuento de una compra. Reglas: el monto debe ser mayor que cero; desde S/ 200 se descuenta el 10%, desde S/ 500 el 15%; los clientes frecuentes reciben 5% adicional. La validación va primero.</p>
 <p><strong><code>DescuentoMarket.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Locale</span><span class="p">;</span>
@@ -2448,7 +2437,6 @@ A pagar  : S/ 212.50
 <p><strong>Producto del paso:</strong> el programa probado con <code>250</code> y <code>s</code>, con <code>250</code> y <code>n</code>, con <code>500</code>, con <code>199.99</code> y con <code>-5</code>.</p>
 <p><strong>Error frecuente:</strong> <code>char frecuente = sc.next();</code>. <code>next()</code> devuelve un <code>String</code>; para obtener un <code>char</code> usa <code>.charAt(0)</code>.</p>
 <h3 id="35-usar-switch-y-el-operador-ternario">3.5 Usar <code>switch</code> y el operador ternario<a class="headerlink" href="#35-usar-switch-y-el-operador-ternario" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Necesidad:</strong> traducir un código de categoría a su nombre. Como se compara una sola variable con valores exactos, el <code>switch</code> es más claro que una cadena de <code>if</code>.</p>
 <p><strong><code>CategoriaProducto.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
@@ -2500,7 +2488,6 @@ Estado    : Agotado
 </code></pre></div>
 <p><strong>Producto del paso:</strong> el programa probado con <code>P</code>, <code>l</code> y un código inexistente como <code>X</code>.</p>
 <h3 id="36-disenar-casos-de-prueba-con-valores-frontera">3.6 Diseñar casos de prueba con valores frontera<a class="headerlink" href="#36-disenar-casos-de-prueba-con-valores-frontera" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>Un programa condicional falla casi siempre <strong>en el límite</strong> de una condición. Antes de dar por bueno un programa, prueba los valores justo antes, justo en y justo después de cada límite.</p>
 <p><strong>Tabla 5. Casos de prueba de la función de evaluación (valores frontera)</strong></p>
 <table>

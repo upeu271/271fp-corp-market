@@ -2105,17 +2105,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-la-caja-que-no-cuadraba">1.6.1 Caso: la caja que no cuadraba<a class="headerlink" href="#161-caso-la-caja-que-no-cuadraba" title="Permanent link">&para;</a></h4>
 <p>Una bodega registraba cada compra en una calculadora y luego pasaba el total a un cuaderno. Al cerrar el día, la caja no cuadraba por unos céntimos: unas veces se olvidaba el descuento, otras el IGV se aplicaba sobre el monto equivocado. Un programa que siga siempre el mismo orden de cálculo evita ese error.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Sobre qué monto se calcula el IGV: antes o después del descuento?</li>
-<li>¿Qué pasa si dividimos 17 entre 5 con números enteros?</li>
-</ol>
+<p>Si compras con descuento, ¿el IGV se calcula antes o después del descuento?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Por qué <code>(a + b + c) / 3</code> y <code>a + b + c / 3</code> dan resultados distintos?</li>
-<li>¿Cuándo conviene truncar y cuándo redondear un precio?</li>
-</ol>
+<p>¿Por qué un programa que sigue siempre el mismo orden de cálculo evita que la caja no cuadre?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U1 - Estructuras secuenciales y condicionales.</li>
@@ -2395,7 +2388,7 @@ texto      = 42 unidades
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> programación guiada de cálculos del <code>market</code> con lectura de datos, operadores y conversiones (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> dominar los operadores y la lectura de datos para resolver problemas secuenciales completos.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Probar operadores y precedencia.</li>
@@ -2406,15 +2399,12 @@ texto      = 42 unidades
 <li><strong>3.6</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-probar-operadores-y-precedencia">3.1 Probar operadores y precedencia<a class="headerlink" href="#31-probar-operadores-y-precedencia" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> predecir el resultado de una expresión antes de ejecutarla. Antes de correr <code>OperadoresBasicos.java</code> y <code>Precedencia.java</code> (programas de 2.2 y 2.3), anota en tu cuaderno qué crees que imprimirá cada línea; luego compáralo con la salida.</p>
 <p><strong>Producto del paso:</strong> una lista con tus predicciones y las diferencias que encontraste.</p>
 <h3 id="32-convertir-tipos">3.2 Convertir tipos<a class="headerlink" href="#32-convertir-tipos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> transformar datos de un tipo a otro sin perder información por accidente. Ejecuta <code>Conversiones.java</code> (2.4) y cambia <code>precio</code> a <code>9.49</code>: ¿qué cambia en <code>redondeado</code>? ¿Y en <code>truncado</code>?</p>
 <p><strong>Producto del paso:</strong> una frase que explique la diferencia entre truncar y redondear con tus propios valores.</p>
 <h3 id="33-leer-datos-del-usuario-y-calcular-una-compra">3.3 Leer datos del usuario y calcular una compra<a class="headerlink" href="#33-leer-datos-del-usuario-y-calcular-una-compra" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> el cajero del <code>market</code> escribe el producto, el precio y la cantidad, y el programa calcula el total con descuento e IGV (Impuesto General a las Ventas, 18%). Primero el modelo:</p>
 <p><strong>Tabla 6. Modelo Entrada-Proceso-Salida de la compra</strong></p>
 <table>
@@ -2488,7 +2478,6 @@ TOTAL     : S/ 63.72
 <p><strong>Producto del paso:</strong> el desglose de una compra, con el total verificado a mano.</p>
 <p><strong>Error frecuente:</strong> <code>%</code> dentro de <code>printf</code> produce error de formato. Para escribir el símbolo de porcentaje usa <code>%%</code>, como en <code>IGV (18%%)</code>.</p>
 <h3 id="34-evitar-el-error-del-salto-de-linea-pendiente">3.4 Evitar el error del salto de línea pendiente<a class="headerlink" href="#34-evitar-el-error-del-salto-de-linea-pendiente" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> leer un número y luego un texto sin perder el texto. <code>nextInt()</code> lee el número, pero deja pendiente el salto de línea que escribiste con la tecla Enter; el siguiente <code>nextLine()</code> lo recibe y devuelve un texto vacío.</p>
 <p><strong><code>SaltoDeLinea.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
@@ -2518,7 +2507,6 @@ Producto (corregido): [Teclado]
 <p>En el programa del paso 3.3 no hay problema porque primero se lee el texto. Cuando necesites leer un número y luego un texto, agrega un <code>sc.nextLine();</code> en medio para consumir el salto pendiente.</p>
 <p><strong>Producto del paso:</strong> el programa ejecutado mostrando <code>[]</code> y <code>[Teclado]</code>.</p>
 <h3 id="35-resolver-un-problema-del-banco">3.5 Resolver un problema del banco<a class="headerlink" href="#35-resolver-un-problema-del-banco" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Problema:</strong> convertir un total de minutos en horas y minutos (<code>130</code> minutos son <code>2</code> horas y <code>10</code> minutos). Escribe antes el modelo Entrada-Proceso-Salida: la entrada es <code>totalMinutos</code>; el proceso usa la división entera para las horas y el residuo para los minutos.</p>
 <p><strong><code>MinutosAHoras.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>

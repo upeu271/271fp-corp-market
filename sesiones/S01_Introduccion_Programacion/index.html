@@ -2149,17 +2149,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-el-programa-que-nadie-sabia-explicar">1.6.1 Caso: el programa que nadie sabía explicar<a class="headerlink" href="#161-caso-el-programa-que-nadie-sabia-explicar" title="Permanent link">&para;</a></h4>
 <p>Un estudiante le pidió a un asistente de inteligencia artificial un programa para gestionar el inventario de su tienda, y funcionó. En la defensa le preguntaron por qué un cálculo daba un decimal de más y no supo responder: nunca entendió lo que había entregado. Otro estudiante escribió primero el algoritmo, lo programó línea por línea y pudo explicar y corregir cada parte.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué pasos sigues para resolver un problema de matemática antes de escribir la respuesta?</li>
-<li>¿Qué crees que ocurre cuando le das a una computadora una instrucción ambigua?</li>
-</ol>
+<p>¿Qué pasos sigues para resolver un problema de matemática antes de escribir la respuesta?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Qué parte del trabajo puede hacer una herramienta de inteligencia artificial y cuál no puede?</li>
-<li>¿Por qué conviene escribir el algoritmo antes del programa?</li>
-</ol>
+<p>¿Qué hizo el segundo estudiante que le permitió explicar y corregir su programa?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U1 - Estructuras secuenciales y condicionales.</li>
@@ -2319,7 +2312,7 @@ FIN
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> construcción guiada del portafolio inicial: entorno, repositorio y los tres primeros programas (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> dejar listo el entorno de trabajo del curso y escribir, ejecutar y explicar tus primeros programas.</p>
-<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú, con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. Los comandos están en PowerShell; en macOS o Linux funcionan igual.</p>
+<p><strong>Orientaciones metodológicas:</strong> se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. Los comandos están en PowerShell; en macOS o Linux funcionan igual.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Instalar el entorno.</li>
@@ -2331,7 +2324,6 @@ FIN
 <li><strong>3.7</strong> Documentar y subir el avance.</li>
 </ul>
 <h3 id="31-instalar-el-entorno">3.1 Instalar el entorno<a class="headerlink" href="#31-instalar-el-entorno" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>Necesitas el <strong>JDK 21</strong> (el kit para compilar y ejecutar Java) y un editor. Instala en Windows:</p>
 <div class="highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="p">-</span><span class="n">-id</span> <span class="n">EclipseAdoptium</span><span class="p">.</span><span class="n">Temurin</span><span class="p">.</span><span class="n">21</span><span class="p">.</span><span class="n">JDK</span> <span class="p">-</span><span class="o">-exact</span>
 <span class="n">winget</span> <span class="n">install</span> <span class="n">-e</span> <span class="p">-</span><span class="n">-id</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">VisualStudioCode</span>
@@ -2388,7 +2380,6 @@ FIN
 </tbody>
 </table>
 <h3 id="32-definir-el-proyecto-y-crear-el-repositorio">3.2 Definir el proyecto y crear el repositorio<a class="headerlink" href="#32-definir-el-proyecto-y-crear-el-repositorio" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>Todo lo que programes en el curso vive en <strong>un solo repositorio</strong> que es tu portafolio. Antes de crearlo, define el <strong>nombre de tu proyecto</strong>: corto, en minúsculas, sin espacios, tildes ni guiones. En la clase es <code>market</code>, un sistema para gestionar productos e inventario de una microempresa. Tu equipo o tú pueden elegir otro problema real y acotado: lo decides en el brief de S2.</p>
 <p><strong>Tabla 6. Dónde se usa el nombre del proyecto</strong></p>
 <table>
@@ -2426,7 +2417,6 @@ FIN
 <p>Crea un <code>README.md</code> con el nombre del proyecto y una frase sobre el problema que resolverá.</p>
 <p><strong>Producto del paso:</strong> carpeta del proyecto con el nombre elegido, repositorio iniciado y <code>README.md</code>.</p>
 <h3 id="33-escribir-el-primer-programa">3.3 Escribir el primer programa<a class="headerlink" href="#33-escribir-el-primer-programa" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> comprobar que el entorno funciona y reconocer la estructura mínima de un programa Java. Crea <code>portafolio/u1/nivel1-inicial/HolaMundo.java</code>:</p>
 <p><strong><code>HolaMundo.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">HolaMundo</span><span class="w"> </span><span class="p">{</span>
@@ -2473,7 +2463,6 @@ FIN
 <p><strong>Error frecuente:</strong> caracteres raros como <code>Â¡</code> en Windows. Ejecuta <code>chcp 65001</code> en la terminal y vuelve a intentar.</p>
 <p><strong>Error frecuente:</strong> <code>error: class HolaMundo is public, should be declared in a file named HolaMundo.java</code>. El nombre del archivo y el de la clase deben ser iguales, con las mismas mayúsculas.</p>
 <h3 id="34-pasar-de-un-problema-a-un-algoritmo-y-a-un-programa">3.4 Pasar de un problema a un algoritmo y a un programa<a class="headerlink" href="#34-pasar-de-un-problema-a-un-algoritmo-y-a-un-programa" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Problema:</strong> pedir el radio de un círculo y calcular su perímetro. Primero el análisis, luego el programa.</p>
 <p><strong>Paso 1: modelo Entrada-Proceso-Salida.</strong> Ya está en 2.3.</p>
 <p><strong>Paso 2: pseudocódigo.</strong> Ya está en 2.2.</p>
@@ -2506,7 +2495,6 @@ Perímetro: 31.42
 <p><strong>Producto del paso:</strong> el perímetro de un círculo de radio <code>5</code> es <code>31.42</code>.</p>
 <p><strong>Error frecuente:</strong> <code>InputMismatchException</code>. Escribiste algo que no es un número, o usaste coma decimal. Escribe <code>5.5</code>, no <code>5,5</code>.</p>
 <h3 id="35-usar-variables-y-tipos-de-datos">3.5 Usar variables y tipos de datos<a class="headerlink" href="#35-usar-variables-y-tipos-de-datos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> guardar y mostrar los datos de un producto del <code>market</code>, cada uno con el tipo adecuado. Crea <code>FichaProducto.java</code>:</p>
 <p><strong><code>FichaProducto.java</code></strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Locale</span><span class="p">;</span>
@@ -2544,7 +2532,6 @@ Con IGV  : S/ 212.99
 <p><strong>Producto del paso:</strong> la ficha del producto con su precio y su precio con IGV.</p>
 <p><strong>Error frecuente:</strong> <code>incompatible types: possible lossy conversion from double to int</code>. Intentaste guardar un decimal en una variable <code>int</code>. Cambia el tipo de la variable o replantea el cálculo.</p>
 <h3 id="36-resolver-un-algoritmo-propio">3.6 Resolver un algoritmo propio<a class="headerlink" href="#36-resolver-un-algoritmo-propio" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p><strong>Problema:</strong> calcular el valor del inventario de un producto, es decir, su precio multiplicado por las unidades en stock.</p>
 <p><strong>Tabla 8. Modelo Entrada-Proceso-Salida del valor de inventario</strong></p>
 <table>
