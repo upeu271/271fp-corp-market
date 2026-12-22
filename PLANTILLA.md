@@ -96,12 +96,12 @@ Un repositorio por grupo.
 4. Borra los comentarios `<!-- ... -->` cuando ya no los necesites (no se ven en el sitio).
 5. Prueba el sitio con `mkdocs serve`.
 
-La evaluación de la Unidad I está en S5. Si tu sílabo la pone en S6, intercambia los archivos y ajusta `mkdocs.yml`.
+La evaluación de la Unidad I está en S5 y la evaluación de la Unidad II en S12. Si tu sílabo las ubica en otras sesiones, intercambia los archivos y ajusta `mkdocs.yml`.
 
 ## Sílabos
 
-- `silabo_<sigla>_2026_2.md`: vigente y publicado.
-- `silabo_<sigla>_2027_1.md`: borrador en revisión. Está en `.gitignore` y fuera del menú. Al aprobarse: quita el aviso del archivo, borra la línea del `.gitignore` y descomenta su entrada en `mkdocs.yml`.
+- `silabo_<sigla>_2027_1.md`: **vigente y publicado en el menú** (`mkdocs.yml`); no está ignorado por `.gitignore`.
+- `silabo_<sigla>_2026_2.md`: se conserva como referencia de periodo anterior.
 
 ## Repositorios del periodo 2027-1
 

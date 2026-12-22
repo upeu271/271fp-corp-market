@@ -1,4 +1,5 @@
-# S1 - Programación secuencial
+# S2 - Programación secuencial
+Semana 2: 14/03/2027 - 20/03/2027 · HAA: 2.5 h
 
 ## 1. Introducción
 
@@ -23,7 +24,7 @@ Al concluir la clase, estarás en condiciones de:
 
 ### 1.4 Producto de sesión
 
-Programas `OperadoresBasicos`, `Precedencia`, `Conversiones`, `CompraMarket`, `SaltoDeLinea` y `MinutosAHoras`, con casos de prueba verificados a mano y el brief técnico del proyecto.
+Programas `OperadoresBasicos`, `Precedencia`, `Conversiones`, `CompraMarket`, `SaltoDeLinea` y `MinutosAHoras`, con casos de prueba verificados a mano.
 
 ### 1.5 Metodología
 
@@ -31,9 +32,11 @@ Programas `OperadoresBasicos`, `Precedencia`, `Conversiones`, `CompraMarket`, `S
 
 | Actividades a Realizar en el Periodo | Orientaciones generales (Orientaciones Metodológicas) | Material de estudio recomendado |
 |---|---|---|
-| Revisión previa individual | Revisar tu portafolio de S1 y el caso de 1.6. Tener Java 21 funcionando. | Guía de la sesión 1 y esta guía. |
-| Clase presencial | El docente escribe en vivo los primeros programas; cada estudiante los replica, los modifica y verifica sus resultados. | Pasos 3.1 a 3.6 de esta guía. |
-| Evaluación formativa | Revisión de los programas ejecutando. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+| Revisión previa individual — Aprendizaje Basado en Problemas (1.1) | Revisar tu portafolio de S1 y el caso de 1.6; anticipar el resultado de cada expresión antes de ejecutarla. Tener Java 21 funcionando. | Guía de la sesión 1 y esta guía. |
+| Clase presencial — Desarrollo incremental y verificación manual (1.4), Desarrollo guiado por especificaciones (1.5) | Se define primero la entrada, el cálculo y la salida esperada; el docente escribe en vivo los programas y cada estudiante los replica, los modifica y verifica sus resultados. | Pasos 3.1 a 3.6 de esta guía. |
+| Evaluación formativa — Desarrollo incremental y verificación manual (1.4) | Revisión de los programas ejecutando y comprobando los cálculos a mano. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+
+Estrategias metodológicas del sílabo VI aplicadas en esta sesión: **Aprendizaje Basado en Problemas (1.1)**, **Desarrollo incremental y verificación manual (1.4)** y **Desarrollo guiado por especificaciones (1.5)**.
 
 ### 1.6 Motivación de la sesión
 
@@ -62,8 +65,8 @@ Si compras con descuento, ¿el IGV se calcula antes o después del descuento?
 flowchart TB
     N1["S1: Introducción"]
     N2["S2: Secuencial"]
-    N3["S3: Condicional"]
-    N4["S4: Funciones y pruebas"]
+    N3["S3: Condicionales simples"]
+    N4["S4: Condicionales compuestas, múltiples y anidadas"]
     N5["S5: Evaluación U1"]
     N1 --> N2 --> N3 --> N4 --> N5
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
@@ -449,11 +452,11 @@ git push origin main --tags
 
 ## 4. Crea: actividad autónoma
 
-Tiempo: 3h fuera del aula.
+Tiempo: 2 h 30 min fuera del aula (HAA 2.5 h).
 
 ### 4.1 Actividad
 
-Agrega **cinco problemas secuenciales** al nivel inicial de tu portafolio: tres del banco siguiente y dos **de tu proyecto**. Para cada uno entrega el modelo Entrada-Proceso-Salida, el programa y una captura con un caso de prueba calculado a mano.
+**Resolver ejercicios de programación secuencial y comprobar sus resultados.** Agrega **cinco problemas** del banco siguiente al nivel inicial de tu portafolio. Para cada uno entrega el modelo Entrada-Proceso-Salida, el pseudocódigo, el programa y un caso de prueba calculado a mano.
 
 **Tabla 7. Banco de problemas secuenciales (práctica calificada)**
 
@@ -468,13 +471,11 @@ Agrega **cinco problemas secuenciales** al nivel inicial de tu portafolio: tres 
 | 7 | Hipotenusa | Dos catetos | Hipotenusa con dos decimales |
 | 8 | Suma de los primeros `n` naturales | `n` | `n(n+1)/2` |
 
-Escribe el **brief técnico** de tu proyecto (hito de S2): nombre, problema, usuarios, datos que manejará y qué cálculos secuenciales necesitará.
-
 ### 4.2 Propósito
 
-Demostrar que puedes resolver problemas secuenciales completos sin acompañamiento y plantear el problema de tu proyecto.
+Demostrar que puedes resolver ejercicios de programación secuencial y comprobar sus resultados sin acompañamiento.
 
-Esta actividad autónoma se desarrolla sobre el proyecto de fin de ciclo del equipo. El producto de la unidad se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del proyecto.
+El producto de la Unidad 1 se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del portafolio.
 
 ### 4.3 Indicaciones
 
@@ -484,13 +485,11 @@ Entrega un PDF con el siguiente nombre:
 S02_ApellidoNombre.pdf
 ```
 
-Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.
-
 #### 4.3.1 Estructura del informe
 
 **Datos del estudiante:** nombre, equipo, sesión, rol o aporte realizado, link de GitHub.
 
-**Evidencia técnica:** capturas o salidas de consola con una breve explicación, organizadas en los mismos bloques de la rúbrica (4.6).
+**Evidencia técnica:** modelos Entrada-Proceso-Salida, pseudocódigo y salidas de consola con un caso de prueba calculado a mano y una breve explicación, organizados en los mismos bloques de la rúbrica (4.6).
 
 **Error o hallazgo:** un error real diagnosticado.
 
@@ -513,12 +512,9 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 ### 4.4 Criterios mínimos de aceptación
 
 - El archivo respeta el nombre solicitado.
-- Se entregan cinco programas con su modelo Entrada-Proceso-Salida y una captura.
+- Se entregan cinco programas con su modelo Entrada-Proceso-Salida, pseudocódigo y caso de prueba.
 - Cada programa compila y su resultado coincide con el cálculo a mano.
 - Se usan conversiones de tipo y formato de salida con `printf`.
-- Dos de los problemas son del proyecto del estudiante.
-- El brief técnico declara nombre, problema, usuarios y datos.
-- Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
 
 ### 4.5 Preguntas de defensa
@@ -538,17 +534,19 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 | 1. Modelo y algoritmo de cada problema* | 25 | Cada problema tiene su modelo Entrada-Proceso-Salida correcto y coherente con el programa. | Modelos correctos con detalles menores. | Modelos incompletos o inconsistentes. | No hay modelos. | |
 | 2. Cálculos con operadores y conversiones* | 25 | Resultados correctos, con precedencia y conversiones bien usadas y verificados a mano. | Resultados correctos con una prueba parcial. | Errores de precedencia o de tipo en algún cálculo. | Los resultados son incorrectos. | |
 | 3. Entrada y salida con formato* | 25 | Lee los datos sin errores y presenta los resultados con el formato pedido. | Entrada y salida correctas con detalles menores. | Falla la lectura o el formato en algún caso. | No lee datos ni da formato. | |
-| 4. Proyecto propio y brief técnico* | 25 | Dos problemas del proyecto bien planteados y un brief claro y acotado. | Problemas y brief correctos con detalles menores. | Brief genérico o problemas poco relacionados. | No presenta brief. | |
+| 4. Verificación manual y documentación* | 25 | Cada resultado se comprueba con un caso calculado a mano y la documentación del portafolio registra los programas y cómo ejecutarlos. | Verificación y documentación correctas, con detalles menores. | Verificación parcial o documentación incompleta. | No verifica resultados ni documenta. | |
 
 \* Agregado manual (el criterio no es cita literal del sílabo).
 
-Nota final = suma de (`Peso` / 100 × `Puntos del nivel obtenido`) = ____ / 20.
+Nota de la sesión = suma de (`Peso` / 100 × `Puntos del nivel obtenido`) = ____ / 20.
+
+Esta rúbrica califica la **Evaluación de Sesiones (ES)** de S2, de carácter individual y con peso **5% en la semana 5** dentro de la Unidad I; **no es la nota final del curso** ni la rúbrica del producto de la unidad (EP, 20% en S5).
 
 Para usar la rúbrica con IA, solicita:
 
 ```text
 Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
-Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Justifica cada nivel y comprueba los resultados con el cálculo a mano declarado.
 Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
 ```
 
@@ -562,7 +560,7 @@ Tiempo: 5 min.
 
 **Metacognición:** ¿cómo supiste que un resultado era incorrecto?
 
-**Proyección:** en S3 tus programas empezarán a tomar decisiones según los datos.
+**Proyección:** en S3 tus programas empezarán a tomar decisiones de una sola alternativa con condicionales simples según los datos.
 
 ## Bibliografía
 

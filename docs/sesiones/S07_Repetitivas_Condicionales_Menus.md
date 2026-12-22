@@ -1,4 +1,6 @@
-# S1 - Estructuras repetitivas condicionales y menús
+# S7 - Estructuras repetitivas condicionales y menús
+
+Semana 7: 18/04/2027 - 24/04/2027 · HAA: 2.5 h
 
 ## 1. Introducción
 
@@ -27,13 +29,15 @@ Programas `ContarDigitos`, `ValidacionEntrada`, `PromedioCentinela`, `MenuMarket
 
 ### 1.5 Metodología
 
+Se articulan las estrategias del apartado VI del sílabo: **Aprendizaje Basado en Problemas (ABP)**, **Estudios de caso**, **Proyectos**, **Desarrollo incremental y verificación manual**, **Desarrollo guiado por especificaciones** y **Aprendizaje servicio**, con el portafolio orientado a un beneficiario real y una reflexión sobre el impacto y la responsabilidad social.
+
 **Tabla 1. Metodología de la sesión**
 
 | Actividades a Realizar en el Periodo | Orientaciones generales (Orientaciones Metodológicas) | Material de estudio recomendado |
 |---|---|---|
-| Revisión previa individual | Revisar el portafolio de S6. Recordar cómo se registran productos en arreglos. | Guía de la sesión 6 y esta guía. |
-| Clase presencial | El docente escribe en vivo el menú y la validación; cada estudiante los replica y los adapta al menú de su proyecto. | Pasos 3.1 a 3.7 de esta guía. |
-| Evaluación formativa | Revisión del menú ejecutando con la secuencia de prueba. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+| Revisión previa individual | Revisar el portafolio de S6. Recordar cómo se usan contadores y acumuladores en ciclos definidos. | Guía de la sesión 6 y esta guía. |
+| Clase presencial | Bajo **Aprendizaje Basado en Problemas (ABP)** y **Desarrollo incremental y verificación manual**, el docente escribe en vivo el menú y la validación; cada estudiante los replica y los adapta al menú de su proyecto. Se aplica **Desarrollo guiado por especificaciones**: primero se definen las opciones, la condición de salida y la secuencia con que se verificará el menú. | Pasos 3.1 a 3.7 de esta guía. |
+| Evaluación formativa | Revisión del menú ejecutando con la secuencia de verificación manual. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
 
 ### 1.6 Motivación de la sesión
 
@@ -60,13 +64,14 @@ El programa de caja de una tienda se cerraba cada vez que el cajero escribía un
 
 ```mermaid
 flowchart TB
-    N6["S6: Repetitivas y arreglos"]
-    N7["S7: Centinelas y menús"]
-    N8["S8: Anidados y recursividad"]
+    N6["S6: Repetitivas definidas"]
+    N7["S7: Repetitivas condicionales y menús"]
+    N8["S8: Ciclos anidados y procesamiento"]
     N9["S9: Operaciones con arreglos"]
-    N10["S10: Refactorización y archivos"]
-    N11["S11: Evaluación U2"]
-    N6 --> N7 --> N8 --> N9 --> N10 --> N11
+    N10["S10: Funciones y procedimientos"]
+    N11["S11: Recursividad"]
+    N12["S12: Evaluación U2"]
+    N6 --> N7 --> N8 --> N9 --> N10 --> N11 --> N12
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
     class N7 today;
 ```
@@ -490,11 +495,15 @@ git push origin main --tags
 
 ## 4. Crea: actividad autónoma
 
-Tiempo: 3h fuera del aula.
+Tiempo: 2 h 30 min fuera del aula (HAA 2.5 h).
 
 ### 4.1 Actividad
 
-Construye el **menú repetitivo de tu proyecto** y resuelve **tres problemas** del banco siguiente.
+Mejorar la navegación, las condiciones de salida y la validación del menú.
+
+Toma el menú de tu proyecto y mejóralo: al menos **tres opciones y una de salida**, validación de la opción y de los datos de entrada, condiciones de salida que siempre se cumplan y una función por opción. Entrega también la **secuencia de verificación manual** del menú, como la de 3.5, ejecutada contra tu programa con entradas válidas, inválidas y la de salida.
+
+Además, resuelve **dos problemas** del banco siguiente.
 
 **Tabla 7. Banco de problemas con ciclos condicionales**
 
@@ -508,8 +517,6 @@ Construye el **menú repetitivo de tu proyecto** y resuelve **tres problemas** d
 | 6 | Conjetura de Collatz | `while` con dos caminos |
 | 7 | Máximo común divisor (Euclides) | `while` con residuo |
 | 8 | Suma separada de números pares e impares | Dos acumuladores |
-
-El menú de tu proyecto debe tener al menos **tres opciones y una de salida**, validar la opción con una función, y usar una función por opción. Entrega también la **secuencia de pruebas** del menú, como la de 3.5, ejecutada contra tu programa.
 
 ### 4.2 Propósito
 
@@ -525,7 +532,7 @@ Entrega un PDF con el siguiente nombre:
 S07_ApellidoNombre.pdf
 ```
 
-Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.
+Cada captura o salida de consola del informe debe mostrar las entradas y los resultados obtenidos, sin recortar la ejecución.
 
 #### 4.3.1 Estructura del informe
 
@@ -557,9 +564,9 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 - El menú del proyecto tiene al menos tres opciones y una de salida.
 - La opción se valida con una función y el programa no se cierra con entradas inválidas.
 - Cada opción usa una función y `main` solo coordina.
-- Se entrega la secuencia de pruebas del menú ejecutada.
-- Tres problemas del banco están resueltos con condiciones de parada correctas.
-- Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
+- Se entrega la secuencia de verificación manual del menú ejecutada con entradas válidas, inválidas y la de salida.
+- Las condiciones de salida se cumplen y el menú no produce repeticiones infinitas.
+- Dos problemas del banco están resueltos con condiciones de parada correctas.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
 
 ### 4.5 Preguntas de defensa
@@ -579,7 +586,7 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 | 1. Control de ciclos condicionales* | 25 | Las condiciones de parada son correctas y nunca producen repeticiones infinitas. | Condiciones correctas con un caso límite mejorable. | Un ciclo puede no terminar en algún caso. | Los ciclos no controlan su parada. | |
 | 2. Validación de entradas* | 25 | Valida tipo y rango, y vuelve a pedir el dato sin cerrarse. | Valida el rango pero no el tipo, o al revés. | La validación falla con algunas entradas. | No valida. | |
 | 3. Menú repetitivo del proyecto* | 25 | Menú con función por opción, opción de salida y navegación sin errores. | Menú correcto con detalles menores. | Menú que no se repite o mezcla las funciones. | No hay menú. | |
-| 4. Pruebas del flujo* | 25 | Secuencia de pruebas completa con entradas válidas, inválidas y la salida. | Secuencia correcta con casos incompletos. | Pruebas con un solo camino. | No hay pruebas. | |
+| 4. Verificación manual del flujo* | 25 | Secuencia completa con entradas válidas, inválidas y la salida. | Secuencia correcta con casos incompletos. | Verificación con un solo camino. | No verifica el flujo. | |
 
 \* Agregado manual (el criterio no es cita literal del sílabo).
 
@@ -589,7 +596,7 @@ Para usar la rúbrica con IA, solicita:
 
 ```text
 Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
-Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Justifica cada nivel y comprueba la coherencia entre entradas, condiciones de parada y resultados.
 Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
 ```
 
@@ -603,11 +610,13 @@ Tiempo: 5 min.
 
 **Metacognición:** ¿cómo decides qué datos validar y cuáles no?
 
-**Proyección:** en S8 agregarás cálculos sobre los datos, búsqueda, ordenamiento y recursividad.
+**Proyección:** en S8 trabajarás ciclos anidados, procesamiento acumulativo, búsqueda y ordenamiento básico.
 
 ## Bibliografía
 
 - Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill.
+- De la Cueva Hernández, V. M., González Guerra, L. H., & Salinas Gurrión, E. G. (2024). *Estructuras de datos y algoritmos fundamentales*. Editorial Digital del Tecnológico de Monterrey.
+- Lévano Rodríguez, D., & Cerdán León, F. E. (2025). *Fundamentos de programación con Java*. Universidad Peruana Unión.
 - Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. https://docs.oracle.com/en/java/javase/21/
-- Condori Coaquira, A. R. (2026). *Java Programming Basics 3: estructuras iterativas* [Diapositivas del curso]. Universidad Peruana Unión.
+- PSeInt: https://pseint.sourceforge.net/
 

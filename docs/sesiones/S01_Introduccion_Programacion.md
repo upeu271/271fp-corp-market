@@ -1,4 +1,5 @@
 # S1 - Introducción a la programación
+Semana 1: 07/03/2027 - 13/03/2027 · HAA: 2.5 h
 
 ## 1. Introducción
 
@@ -13,7 +14,7 @@ Una computadora hace exactamente lo que se le indica, sin interpretar ni adivina
 1. Algoritmos y pseudocódigo.
 2. Modelo Entrada-Proceso-Salida.
 3. Variables y tipos de datos.
-4. Lenguajes, paradigmas y primer programa en Java.
+4. Primeros programas en Java.
 
 ### 1.3 Propósito de aprendizaje
 
@@ -23,7 +24,7 @@ Al concluir la clase, estarás en condiciones de:
 
 ### 1.4 Producto de sesión
 
-Repositorio del portafolio del proyecto con `Java 21` funcionando, los programas `HolaMundo`, `Perimetro`, `FichaProducto` y `ValorInventario`, y el modelo Entrada-Proceso-Salida y el pseudocódigo de cada problema.
+Portafolio de ejercicios, los cuatro programas `HolaMundo`, `Perimetro`, `FichaProducto` y `ValorInventario`, y el modelo Entrada-Proceso-Salida y el pseudocódigo de los problemas con entrada de datos (`Perimetro` y `ValorInventario`).
 
 ### 1.5 Metodología
 
@@ -31,23 +32,25 @@ Repositorio del portafolio del proyecto con `Java 21` funcionando, los programas
 
 | Actividades a Realizar en el Periodo | Orientaciones generales (Orientaciones Metodológicas) | Material de estudio recomendado |
 |---|---|---|
-| Revisión previa individual | Leer el sílabo de la Unidad I y el caso de 1.6. Instalar el JDK 21 si ya tienes tu equipo disponible. | Sílabo del curso y esta guía. |
-| Clase presencial | Se construye por incrementos: el docente escribe en vivo los primeros programas y cada estudiante los replica y los ejecuta en su equipo. | Pasos 3.1 a 3.7 de esta guía. |
-| Evaluación formativa | Revisión de los programas ejecutando. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+| Revisión previa individual — Aprendizaje Basado en Problemas (1.1) | Leer el sílabo de la Unidad I y el caso de 1.6; anticipar los pasos del problema antes de programar. Instalar el JDK 21 si ya tienes tu equipo disponible. | Sílabo del curso y esta guía. |
+| Clase presencial — Desarrollo incremental y verificación manual (1.4), Desarrollo guiado por especificaciones (1.5) | Se define primero qué debe hacer cada programa (entrada, proceso, salida) y luego se construye por incrementos: el docente escribe en vivo los primeros programas y cada estudiante los replica y los ejecuta en su equipo. | Pasos 3.1 a 3.7 de esta guía. |
+| Evaluación formativa — Desarrollo incremental y verificación manual (1.4) | Revisión de los programas ejecutando y comprobando sus resultados. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+
+Estrategias metodológicas del sílabo VI aplicadas en esta sesión: **Aprendizaje Basado en Problemas (1.1)**, **Desarrollo incremental y verificación manual (1.4)** y **Desarrollo guiado por especificaciones (1.5)**.
 
 ### 1.6 Motivación de la sesión
 
-#### 1.6.1 Caso: el programa que nadie sabía explicar
+#### 1.6.1 Caso: el pollo en las manos, ¿vivo o muerto?
 
-Un estudiante le pidió a un asistente de inteligencia artificial un programa para gestionar el inventario de su tienda, y funcionó. En la defensa le preguntaron por qué un cálculo daba un decimal de más y no supo responder: nunca entendió lo que había entregado. Otro estudiante escribió primero el algoritmo, lo programó línea por línea y pudo explicar y corregir cada parte.
+En una intervención pública en el Perú, el entonces presidente Pedro Castillo relató un antiguo relato sobre un joven que sostenía un pollo entre las manos y le preguntaba a otro si el ave estaba viva o muerta. La trampa estaba en que, cualquiera fuera la respuesta, el resultado cambiaba según lo que el joven decidiera hacer con sus manos: nadie podía asegurar con certeza qué ocurría dentro ni cuál sería la salida. En programación pasa algo parecido cuando entregamos un programa sin definir sus pasos ni revisar cómo transforma los datos: se convierte en una «caja cerrada» cuyo resultado nadie puede explicar ni garantizar.
 
 **Activación de conocimientos previos**
 
-¿Qué pasos sigues para resolver un problema de matemática antes de escribir la respuesta?
+Cuando lees o escuchas un problema por primera vez, ¿qué información necesitas conocer con claridad antes de dar una respuesta?
 
 **Comprensión**
 
-¿Qué hizo el segundo estudiante que le permitió explicar y corregir su programa?
+En el relato, ¿qué hacía imposible saber de antemano si el resultado sería «vivo» o «muerto», y cómo se relaciona eso con definir bien la **entrada**, el **proceso** y la **salida** de un algoritmo?
 
 ### 1.7 Ubicación en el curso
 
@@ -62,8 +65,8 @@ Un estudiante le pidió a un asistente de inteligencia artificial un programa pa
 flowchart TB
     N1["S1: Introducción"]
     N2["S2: Secuencial"]
-    N3["S3: Condicional"]
-    N4["S4: Funciones y pruebas"]
+    N3["S3: Condicionales simples"]
+    N4["S4: Condicionales compuestas, múltiples y anidadas"]
     N5["S5: Evaluación U1"]
     N1 --> N2 --> N3 --> N4 --> N5
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
@@ -129,7 +132,7 @@ Todo programa de este curso se puede analizar con el modelo **Entrada-Proceso-Sa
 
 Una **variable** es un espacio de memoria con un nombre donde se guarda un dato que puede cambiar. Una **constante** guarda un dato que no cambia (`final` en Java). El **tipo de dato** dice qué clase de valor guarda y cuánta memoria usa. Java exige declarar el tipo.
 
-**Tabla 3. Tipos de datos primitivos de Java más usados**
+**Tabla 3. Tipos de datos más usados en Java**
 
 | Tipo | Guarda | Ejemplo |
 |---|---|---|
@@ -142,22 +145,7 @@ Una **variable** es un espacio de memoria con un nombre donde se guarda un dato 
 
 Los otros primitivos (`byte`, `short` y `float`) existen, pero casi no los usarás.
 
-### 2.5 Lenguajes y paradigmas: dónde estamos
-
-Una computadora ejecuta instrucciones muy simples: traerlas, decodificarlas, tomar sus datos, ejecutarlas y guardar el resultado, en ciclo. Los lenguajes de programación son la forma humana de escribir esas instrucciones. Un **paradigma** es el estilo de abordar un problema; casi todos derivan de tres: **imperativo** (se indica paso a paso cómo hacerlo), **declarativo** (se indica qué se quiere) y **dirigido por eventos** (se reacciona a lo que ocurre).
-
-**Tabla 4. Lenguajes y paradigmas: de dónde viene Java**
-
-| Lenguaje | Época | Paradigma principal | Para qué se usa hoy |
-|---|---|---|---|
-| C | 1970s | Imperativo | Sistemas y dispositivos |
-| Java | 1995 | Orientado a objetos (multiparadigma) | Aplicaciones empresariales, Android y servicios |
-| Python | 1991 | Multiparadigma | Datos, automatización e inteligencia artificial |
-| JavaScript | 1995 | Multiparadigma, por eventos | Web |
-
-En este curso aprenderás **programación estructurada** (secuencia, decisión y repetición) con **Java 21**, porque Java es la base de los cursos siguientes: está tipado, se compila antes de ejecutar y corre igual en cualquier sistema operativo gracias a la JVM.
-
-### 2.6 Programar en la era de la inteligencia artificial
+### 2.5 Programar en la era de la inteligencia artificial
 
 Las herramientas de inteligencia artificial generan código, pero no deciden qué problema resolver ni si la solución es correcta. Eso es trabajo tuyo: entender el problema, diseñar el algoritmo y **verificar** el resultado. Quien no sabe programar no puede detectar el error que la herramienta comete. En este curso puedes consultar asistentes, pero **tu portafolio debe poder explicarse y modificarse por ti en vivo**: si no puedes explicar una línea, no es tuya todavía.
 
@@ -165,11 +153,11 @@ Las herramientas de inteligencia artificial generan código, pero no deciden qu�
 
 Tiempo: 2h.
 
-**Actividad:** construcción guiada del portafolio inicial: entorno, repositorio y los tres primeros programas (Producto de la sesión en 1.4).
+**Actividad:** construcción guiada del portafolio inicial: entorno, repositorio y los cuatro programas (Producto de la sesión en 1.4).
 
 **Propósito de la actividad:** dejar listo el entorno de trabajo del curso y escribir, ejecutar y explicar tus primeros programas.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. Los comandos están en PowerShell; en macOS o Linux funcionan igual.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. Los comandos (`winget`, `chcp 65001`) y las rutas con `\` de esta guía son de **Windows** y se ejecutan en **PowerShell**; en macOS o Linux los comandos de instalación y las rutas cambian (`/`), aunque el código Java y los comandos `java` / `javac` / `git` se comportan igual.
 
 **Actividades para realizar:**
 
@@ -183,7 +171,7 @@ Tiempo: 2h.
 
 ### 3.1 Instalar el entorno
 
-Necesitas el **JDK 21** (el kit para compilar y ejecutar Java) y un editor. Instala en Windows:
+Necesitas el **JDK 21** (el kit para compilar y ejecutar Java) y un editor. Los siguientes comandos `winget` son de **Windows** (PowerShell):
 
 ```powershell
 winget install --id EclipseAdoptium.Temurin.21.JDK --exact
@@ -211,7 +199,7 @@ code --install-extension vscjava.vscode-java-pack
 
 **Para completar en clase:** compara tres entornos de desarrollo (por ejemplo Visual Studio Code, NetBeans e IntelliJ IDEA).
 
-**Tabla 5. Cuadro comparativo de entornos de desarrollo (para completar)**
+**Tabla 4. Cuadro comparativo de entornos de desarrollo (para completar)**
 
 | Entorno | Autor | Año | Ventajas | Desventajas | Uso recomendado |
 |---|---|---|---|---|---|
@@ -221,28 +209,27 @@ code --install-extension vscjava.vscode-java-pack
 
 ### 3.2 Definir el proyecto y crear el repositorio
 
-Todo lo que programes en el curso vive en **un solo repositorio** que es tu portafolio. Antes de crearlo, define el **nombre de tu proyecto**: corto, en minúsculas, sin espacios, tildes ni guiones. En la clase es `market`, un sistema para gestionar productos e inventario de una microempresa. Tu equipo o tú pueden elegir otro problema real y acotado: lo decides en el brief de S2.
+Todo lo que programes en el curso vive en **un solo repositorio** que es tu portafolio. El repositorio del grupo se crea en GitHub con **Use this template → Create a new repository** desde la plantilla `upeu271/271fp-corp-market` (ver `PLANTILLA.md`), y se nombra `271fp-<campus>-<proyecto>`, donde `<campus>` es `lim`, `jul` o `tpp` y `<proyecto>` es corto, en minúsculas, sin espacios, tildes ni guiones. En la clase el ejemplo es `market`, un sistema para gestionar productos e inventario de una microempresa: `271fp-lim-market`. No se crea con `git init` ni se usa `271fp-corp-market` como repositorio del estudiante.
 
-**Tabla 6. Dónde se usa el nombre del proyecto**
+**Tabla 5. Dónde se usa el nombre del proyecto**
 
 | Elemento | Patrón | Ejemplo de clase |
 |---|---|---|
-| Repositorio | `271fp-<campus>-<proyecto>` | `271fp-corp-market` |
+| Repositorio del grupo | `271fp-<campus>-<proyecto>` | `271fp-lim-market` |
 | Carpeta de trabajo | `<proyecto>` | `market` |
-| Archivo de datos (desde S10) | `data/<entidad>.csv` | `data/productos.csv` |
+| Archivo de datos (nivel avanzado de U2) | `data/<entidad>.csv` | `data/productos.csv` |
 
-Crea la estructura del portafolio, que sigue los tres niveles del sílabo:
+Clona tu repositorio y crea la estructura del portafolio, que sigue los tres niveles del sílabo (rutas de Windows con `\`):
 
 ```powershell
-mkdir market
-cd market
+git clone https://github.com/<usuario>/271fp-lim-market.git
+cd 271fp-lim-market
 mkdir portafolio\u1\nivel1-inicial, portafolio\u1\nivel2-intermedio, portafolio\u1\nivel3-avanzado
-git init -b main
 ```
 
-Crea un `README.md` con el nombre del proyecto y una frase sobre el problema que resolverá.
+Crea un `README.md` con el nombre del proyecto y una frase sobre el problema del ejemplo que resolverá.
 
-**Producto del paso:** carpeta del proyecto con el nombre elegido, repositorio iniciado y `README.md`.
+**Producto del paso:** repositorio creado desde la plantilla, carpeta clonada con la estructura del portafolio y `README.md`.
 
 ### 3.3 Escribir el primer programa
 
@@ -258,7 +245,7 @@ public class HolaMundo {
 }
 ```
 
-**Tabla 7. Qué hace cada parte del primer programa**
+**Tabla 6. Qué hace cada parte del primer programa**
 
 | Línea | Qué hace |
 |---|---|
@@ -282,7 +269,7 @@ Salida esperada:
 
 **Producto del paso:** el mensaje en la consola.
 
-**Error frecuente:** caracteres raros como `Â¡` en Windows. Ejecuta `chcp 65001` en la terminal y vuelve a intentar.
+**Error frecuente (Windows):** caracteres raros como `Â¡`. Ejecuta `chcp 65001` en PowerShell (comando de Windows) y vuelve a intentar.
 
 **Error frecuente:** `error: class HolaMundo is public, should be declared in a file named HolaMundo.java`. El nombre del archivo y el de la clase deben ser iguales, con las mismas mayúsculas.
 
@@ -385,7 +372,7 @@ Con IGV  : S/ 212.99
 
 **Problema:** calcular el valor del inventario de un producto, es decir, su precio multiplicado por las unidades en stock.
 
-**Tabla 8. Modelo Entrada-Proceso-Salida del valor de inventario**
+**Tabla 7. Modelo Entrada-Proceso-Salida del valor de inventario**
 
 | Parte | Contenido |
 |---|---|
@@ -451,23 +438,22 @@ Actualiza el `README.md` con la lista de programas de la sesión y cómo ejecuta
 git add .
 git commit -m "S1: entorno, HolaMundo, Perimetro, FichaProducto y ValorInventario"
 git tag s01
-git remote add origin https://github.com/<usuario>/271fp-<campus>-<proyecto>.git
 git push -u origin main --tags
 ```
 
 **Producto del paso:** portafolio publicado con la etiqueta `s01`.
 
-**Evidencia de aprendizaje:** Java ejecutando, repositorio con la estructura del portafolio, cuatro programas ejecutados y, para el último, su modelo Entrada-Proceso-Salida y su pseudocódigo.
+**Evidencia de aprendizaje:** Java ejecutando, repositorio con la estructura del portafolio, cuatro programas ejecutados y el modelo Entrada-Proceso-Salida y el pseudocódigo de los problemas con entrada de datos (`Perimetro` y `ValorInventario`).
 
 ## 4. Crea: actividad autónoma
 
-Tiempo: 3h fuera del aula.
+Tiempo: 2 h 30 min fuera del aula (HAA 2.5 h).
 
 ### 4.1 Actividad
 
-Resuelve **tres problemas secuenciales** del banco siguiente y agrégalos al nivel inicial de tu portafolio. Para cada uno entrega: la tabla Entrada-Proceso-Salida, el pseudocódigo, el programa y una captura de su ejecución con un caso de prueba que hayas calculado a mano.
+**Resolver problemas mediante pseudocódigo y el modelo Entrada-Proceso-Salida.** Elige **tres problemas** del banco siguiente y representa cada uno con su tabla Entrada-Proceso-Salida y su pseudocódigo, verificando a mano los pasos del proceso y la salida esperada.
 
-**Tabla 9. Banco de problemas secuenciales para el portafolio**
+**Tabla 8. Banco de problemas para representar en pseudocódigo**
 
 | N.º | Problema | Entrada | Salida |
 |---|---|---|---|
@@ -479,13 +465,11 @@ Resuelve **tres problemas secuenciales** del banco siguiente y agrégalos al niv
 | 6 | Perímetro de un rectángulo | Largo y ancho | Perímetro |
 | 7 | Conversión de dólares a soles | Monto en dólares | Soles con dos decimales |
 
-Además, prepara el problema **de tu proyecto**: describe en un párrafo qué problema real y acotado resolverá tu `{proyecto}` y qué datos manejará. Este texto será la base del brief de la sesión 2.
-
 ### 4.2 Propósito
 
-Demostrar que puedes pasar de un problema a un algoritmo y a un programa sin acompañamiento, y dejar listo el problema de tu proyecto.
+Demostrar que puedes analizar un problema e identificar entradas, proceso y salida antes de programar, y representarlo sin ambigüedad mediante pseudocódigo.
 
-Esta actividad autónoma se desarrolla sobre el proyecto de fin de ciclo del equipo. El producto de la unidad se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del proyecto.
+El producto de la Unidad 1 se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del portafolio.
 
 ### 4.3 Indicaciones
 
@@ -495,13 +479,11 @@ Entrega un PDF con el siguiente nombre:
 S01_ApellidoNombre.pdf
 ```
 
-Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.
-
 #### 4.3.1 Estructura del informe
 
 **Datos del estudiante:** nombre, equipo, sesión, rol o aporte realizado, link de GitHub.
 
-**Evidencia técnica:** capturas o salidas de consola con una breve explicación, organizadas en los mismos bloques de la rúbrica (4.6).
+**Evidencia técnica:** tablas Entrada-Proceso-Salida y pseudocódigo de los tres problemas, con una breve explicación y la verificación a mano de la salida esperada, organizados en los mismos bloques de la rúbrica (4.6).
 
 **Error o hallazgo:** un error real diagnosticado.
 
@@ -524,12 +506,11 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 ### 4.4 Criterios mínimos de aceptación
 
 - El archivo respeta el nombre solicitado.
-- El repositorio tiene el nombre del proyecto y la estructura del portafolio.
-- Cada problema trae su modelo Entrada-Proceso-Salida y su pseudocódigo.
-- Cada programa compila y se ejecuta, con un caso de prueba calculado a mano.
+- El repositorio sigue la convención `271fp-<campus>-<proyecto>` y tiene la estructura del portafolio.
+- Cada problema trae su modelo Entrada-Proceso-Salida y su pseudocódigo, coherentes entre sí.
+- Los cuatro programas de la sesión compilan y se ejecutan, con un caso de prueba calculado a mano.
 - Se usan tipos de datos adecuados (`int`, `double`, `String`).
-- El párrafo del problema del proyecto es claro y acotado.
-- Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
+- En `Perimetro` y `ValorInventario` se documentan el modelo Entrada-Proceso-Salida y el pseudocódigo.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
 
 ### 4.5 Preguntas de defensa
@@ -542,24 +523,26 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 
 ### 4.6 Rúbrica de evaluación
 
-**Tabla 10. Rúbrica de evaluación**
+**Tabla 9. Rúbrica de evaluación de la sesión**
 
 | Criterio | Peso (%) | A (20 pts) | B (15 pts) | C (10 pts) | D (5 pts) | Nivel obtenido |
 |---|---:|---|---|---|---|---:|
-| 1. Entorno y repositorio* | 25 | Java 21 y Git funcionando, y el repositorio con la estructura del portafolio y el nombre del proyecto. | Entorno y repositorio correctos, con detalles menores. | Entorno parcial o repositorio sin estructura. | No hay entorno ni repositorio. | |
-| 2. Algoritmo: pseudocódigo y Entrada-Proceso-Salida* | 25 | Cada problema tiene un modelo y un pseudocódigo claros y consistentes con el programa. | Modelo y pseudocódigo correctos, con detalles menores. | Solo uno de los dos o con ambigüedades. | No hay algoritmo. | |
-| 3. Programas Java ejecutables* | 25 | Programas que compilan, se ejecutan y responden a un caso de prueba verificado a mano. | Programas correctos con una prueba parcial. | Programas que compilan pero con resultados incorrectos. | No compilan. | |
+| 1. Entorno y repositorio* | 25 | Java 21 y Git funcionando; repositorio creado desde la plantilla con el nombre `271fp-<campus>-<proyecto>` y la estructura del portafolio. | Entorno y repositorio correctos, con detalles menores. | Entorno parcial o repositorio sin estructura. | No hay entorno ni repositorio. | |
+| 2. Algoritmo: pseudocódigo y Entrada-Proceso-Salida* | 25 | Los tres problemas autónomos y los problemas con entrada (`Perimetro`, `ValorInventario`) tienen modelo y pseudocódigo claros y coherentes. | Modelo y pseudocódigo correctos, con detalles menores. | Solo uno de los dos o con ambigüedades. | No hay algoritmo. | |
+| 3. Programas Java ejecutables* | 25 | Los cuatro programas compilan, se ejecutan y responden a un caso de prueba verificado a mano. | Programas correctos con una prueba parcial. | Programas que compilan pero con resultados incorrectos. | No compilan. | |
 | 4. Variables y tipos de datos* | 25 | Tipos adecuados al dato, constantes bien usadas y formato de salida correcto. | Tipos adecuados con detalles menores. | Tipos mal elegidos que alteran el resultado. | No usa variables correctamente. | |
 
 \* Agregado manual (el criterio no es cita literal del sílabo).
 
-Nota final = suma de (`Peso` / 100 × `Puntos del nivel obtenido`) = ____ / 20.
+Nota de la sesión = suma de (`Peso` / 100 × `Puntos del nivel obtenido`) = ____ / 20.
+
+Esta rúbrica califica la **Evaluación de Sesiones (ES)** de S1, de carácter individual y con peso **5% en la semana 5** dentro de la Unidad I; **no es la nota final del curso** ni la rúbrica del producto de la unidad (EP, 20% en S5).
 
 Para usar la rúbrica con IA, solicita:
 
 ```text
 Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
-Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Justifica cada nivel y verifica la coherencia entre el modelo Entrada-Proceso-Salida, el pseudocódigo y el programa.
 Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
 ```
 
@@ -569,7 +552,7 @@ Tiempo: 5 min.
 
 **Resumen breve:** montaste tu entorno y tu portafolio, y pasaste de un problema a un algoritmo y a un programa que funciona.
 
-**Dinámica participativa:** en una ronda, cada estudiante dice qué problema real elegiría para su proyecto.
+**Dinámica participativa:** en una ronda, cada estudiante dice qué paso del modelo Entrada-Proceso-Salida le resultó más útil para evitar ambigüedades.
 
 **Metacognición:** ¿qué paso del algoritmo te costó más escribir sin ambigüedad?
 
@@ -579,5 +562,4 @@ Tiempo: 5 min.
 
 - Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill.
 - Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. https://docs.oracle.com/en/java/javase/21/
-- Condori Coaquira, A. R. (2026). *Historia de lenguajes y paradigmas de programación* [Diapositivas del curso]. Universidad Peruana Unión.
 

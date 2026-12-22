@@ -1,4 +1,6 @@
-# S1 - Estructuras de datos dinámicas no lineales
+# S14 - Estructuras de datos dinámicas no lineales
+
+Semana 14: 06/06/2027 - 12/06/2027 · HAA: 2.5 h
 
 ## 1. Introducción
 
@@ -23,17 +25,20 @@ Al concluir la clase, estarás en condiciones de:
 
 ### 1.4 Producto de sesión
 
-Programas `ArbolBinario`, `CategoriasArbol`, `Grafo` y `RutasMarket`, con 22 pruebas en verde y tu decisión justificada sobre su integración.
+Programas `ArbolBinario`, `CategoriasArbol`, `Grafo` y `RutasMarket`, verificados manualmente con casos válidos, inválidos y de borde, y tu decisión justificada sobre su integración.
 
 ### 1.5 Metodología
 
-**Tabla 1. Metodología de la sesión**
+**Tabla 1. Metodología de la sesión (estrategias VI del sílabo 2027-1)**
 
 | Actividades a Realizar en el Periodo | Orientaciones generales (Orientaciones Metodológicas) | Material de estudio recomendado |
 |---|---|---|
-| Revisión previa individual | Revisar recursividad (sesión 8), listas, pilas y colas (sesión 13). | Guías de las sesiones 8 y 13 y esta guía. |
-| Clase presencial | El docente construye en vivo el árbol y el grafo; cada estudiante los recorre y los prueba. | Pasos 3.1 a 3.7 de esta guía. |
-| Evaluación formativa | Revisión de las ejecuciones. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+| Revisión previa individual | Revisar recursividad (S11) y listas, pilas y colas (S13). | Guías de S11 y S13 y esta guía. |
+| Clase presencial (1.1 ABP, 1.2 Estudios de caso, 1.3 Proyectos) | El docente guía la práctica del árbol y del grafo; cada equipo los recorre y decide con criterio si aportan valor a su caso. | Pasos 3.1 a 3.7 de esta guía y el [brief técnico](../proyecto-sello/brief.md). |
+| Desarrollo incremental y verificación manual (1.4) | Se ejecutan los recorridos y se comprueban en consola con casos válidos, inválidos y de borde. | Pasos 3.2 y 3.4, actividad autónoma (4.1). |
+| Desarrollo guiado por especificaciones (1.5) | Se contrasta la forma de los datos del problema con la estructura elegida antes de integrarla. | [Brief técnico](../proyecto-sello/brief.md) y decisión de integración (3.6). |
+| Aprendizaje servicio (1.6) | La integración se evalúa por el valor real que aporta al beneficiario, nunca por incorporación artificial. | [Brief técnico](../proyecto-sello/brief.md). |
+| Evaluación formativa | Revisión de las ejecuciones y de la decisión justificada. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
 
 ### 1.6 Motivación de la sesión
 
@@ -60,12 +65,11 @@ Un repartidor de un mercado debía saber a qué zonas podía llegar desde el alm
 
 ```mermaid
 flowchart TB
-    N12["S12: Estructuras estáticas"]
     N13["S13: Dinámicas lineales"]
-    N14["S14: Árboles y grafos"]
-    N15["S15: Integración (Evaluación U3)"]
-    N16["S16: Continuación de la evaluación"]
-    N12 --> N13 --> N14 --> N15 --> N16
+    N14["S14: No lineales"]
+    N15["S15: Integración y Evaluación U3"]
+    N16["S16: Continuación evaluación"]
+    N13 --> N14 --> N15 --> N16
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
     class N14 today;
 ```
@@ -638,22 +642,22 @@ git push origin main --tags
 
 **Producto del paso:** portafolio actualizado con la etiqueta `s14`.
 
-**Evidencia de aprendizaje:** los dibujos del árbol y del grafo, las 22 pruebas en verde, la jerarquía de categorías ejecutada y tu decisión de integrar o no.
+**Evidencia de aprendizaje:** los dibujos del árbol y del grafo, la verificación manual de los recorridos con casos válidos, inválidos y de borde, la jerarquía de categorías ejecutada y tu decisión de integrar o no.
 
 ## 4. Crea: actividad autónoma
 
-Tiempo: 3h fuera del aula.
+Tiempo: 2 h 30 min fuera del aula (HAA 2.5 h).
 
 ### 4.1 Actividad
 
-Demuestra tu **comprensión de árboles y grafos** con una práctica propia relacionada con tu **Proyecto Integrador Final**. Entrega:
+Actividad autónoma literal del sílabo: «Resolver ejercicios introductorios de representación y recorrido de estructuras no lineales». Trabájalos sobre un ejemplo propio relacionado con tu **Proyecto Integrador Final**. Entrega:
 
 - Un ejemplo propio (una jerarquía de tu dominio o un mapa de conexiones) modelado con un árbol o un grafo.
 - Los recorridos ejecutados y explicados.
-- Las pruebas de sus operaciones, con casos válidos, de borde e inválidos.
+- La verificación manual de sus operaciones con casos válidos, de borde e inválidos (las pruebas automatizadas del ejemplo `market` son apoyo opcional).
 - La **decisión justificada** de integrarlo o no a tu producto final.
 
-Recuerda: la rúbrica del producto final exige la **evidencia de comprensión**; la integración solo se pide cuando aporta valor al caso.
+Recuerda: la rúbrica del producto final exige la **evidencia de comprensión mediante una práctica guiada**; la integración solo se exige cuando aporta valor al caso.
 
 ### 4.2 Propósito
 
@@ -669,7 +673,7 @@ Entrega un PDF con el siguiente nombre:
 S14_ApellidoNombre.pdf
 ```
 
-Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.
+Adjunta las salidas de consola o capturas de la verificación manual, con la ejecución de casos válidos, de borde e inválidos.
 
 #### 4.3.1 Estructura del informe
 
@@ -700,10 +704,9 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 - El archivo respeta el nombre solicitado.
 - El ejemplo propio se modela con una estructura adecuada a la forma de los datos.
 - Los recorridos se ejecutan y se explican con claridad.
-- Hay pruebas con casos válidos, de borde e inválidos, todas en verde.
+- La verificación manual cubre casos válidos, de borde e inválidos con resultados esperados comprobados en consola.
 - La decisión de integrar o no está justificada con el valor para el caso.
 - El código es legible y los nombres expresan su propósito.
-- Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
 
 ### 4.5 Preguntas de defensa
@@ -712,7 +715,7 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 2. ¿Qué orden visita el recorrido que ejecutaste?
 3. ¿Qué pasa si los datos de un ABB llegan ya ordenados?
 4. ¿Por qué el grafo necesita marcar los vértices visitados?
-5. Muestra una prueba en verde y justifica si integrarías la estructura a tu producto.
+5. Muestra un caso de la verificación manual y justifica si integrarías la estructura a tu producto.
 
 ### 4.6 Rúbrica de evaluación
 
@@ -722,10 +725,10 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 |---|---:|---|---|---|---|---:|
 | 1. Modelado del ejemplo* | 25 | Elige la estructura según la forma de los datos y lo justifica. | Estructura correcta con justificación parcial. | Estructura poco adecuada al ejemplo. | No modela el ejemplo. | |
 | 2. Recorridos* | 25 | Ejecuta y explica los recorridos con el orden esperado. | Recorridos correctos con explicación parcial. | Recorridos con errores de orden. | No recorre la estructura. | |
-| 3. Pruebas* | 25 | Casos válidos, de borde e inválidos, todos en verde. | Pruebas correctas con casos parciales. | Solo pruebas del caso normal. | No hay pruebas. | |
+| 3. Verificación manual* | 25 | Casos válidos, de borde e inválidos verificados en consola. | Verificación correcta con casos parciales. | Solo el caso normal. | No verifica. | |
 | 4. Decisión de integración* | 25 | Decide con criterio de valor para el caso, sea que integre o no. | Decisión correcta con argumentos parciales. | Decide sin argumentos. | No decide. | |
 
-\* Agregado manual (el criterio no es cita literal del sílabo).
+\* Agregado manual (rúbrica formativa de la sesión; la evaluación del producto se rige por [u3-producto.md](../proyecto-sello/u3-producto.md)).
 
 Nota final = suma de (`Peso` / 100 × `Puntos del nivel obtenido`) = ____ / 20.
 
@@ -733,7 +736,7 @@ Para usar la rúbrica con IA, solicita:
 
 ```text
 Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
-Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Justifica cada nivel y verifica la coherencia con las salidas de consola y los commits.
 Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
 ```
 
@@ -751,6 +754,11 @@ Tiempo: 5 min.
 
 ## Bibliografía
 
-- Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill.
-- Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. https://docs.oracle.com/en/java/javase/21/
+Fuentes del sílabo 2027-1 (sección IX):
+
+- Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill. ISBN 978-607-15-1468-4.
+- De la Cueva Hernández, V. M., González Guerra, L. H., & Salinas Gurrión, E. G. (2024). *Estructuras de datos y algoritmos fundamentales*. Editorial Digital del Tecnológico de Monterrey. ISBN 978-607-501-622-1.
+- Lévano Rodríguez, D., & Cerdán León, F. E. (2025). *Fundamentos de programación con Java*. Universidad Peruana Unión. ISBN 978-612-304-792-4.
+- Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. <https://docs.oracle.com/en/java/javase/21/>
+- Lee, K. D., & Hubbard, S. (2024). *Data Structures and Algorithms with Python: With an Introduction to Multiprocessing* (2.ª ed.). Springer. ISBN 978-3-031-42208-9.
 

@@ -1,10 +1,10 @@
 # Brief Técnico del Proyecto
 
-Hito de **S2**: el estudiante declara por escrito qué problema va a resolver con su aplicación CLI ([guía](index.md)). Este curso es **individual**: cada estudiante define su propio problema, real y acotado.
+Hito de **S13** (semana 13: 30/05/2027 - 05/06/2027): el equipo declara por escrito qué problema va a resolver con su aplicación CLI ([guía](index.md)), antes de integrar la estructura dinámica lineal y de preparar la especificación de la [S15](../sesiones/S15_Integracion_Solucion_CLI.md). El producto se desarrolla **en equipo** y cada integrante defiende su aporte individualmente.
 
-## 1. Datos del estudiante
+## 1. Datos del equipo
 
-- Nombre y apellidos:
+- Integrantes del equipo (nombres y aporte previsto):
 - Sección:
 - Repositorio (URL):
 - Topics configurados (sí/no):
@@ -27,4 +27,4 @@ Hito de **S2**: el estudiante declara por escrito qué problema va a resolver co
 
 ## 4. Criterio de acotado
 
-El problema es aceptable cuando se resuelve con una aplicación de consola, sin base de datos, y cabe en menos de 10 opciones de menú. Si dudas, reduce el alcance: es mejor un producto pequeño que funciona y se defiende bien.
+El problema es aceptable cuando se resuelve con una aplicación de consola, sin base de datos ni exportaciones, con persistencia básica por reemplazo completo del archivo y cabe en menos de 10 opciones de menú. La comprobación se realiza **manualmente** en consola con casos válidos, inválidos y de borde; **no se exigen pruebas automáticas obligatorias**. Si dudas, reduce el alcance: es mejor un producto pequeño que funciona y se defiende bien.

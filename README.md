@@ -8,7 +8,7 @@
 
 <h3 align="center">Aplicación de consola para gestionar el inventario<br />de una tienda de barrio</h3>
 
-<p align="center">Proyecto Sello del curso Fundamentos de Programación<br />Docente: Condori Coaquira Angel Rosendo</p>
+<p align="center">Proyecto Sello del curso Fundamentos de Programación<br />Docente: Lanuza Bustamante Narda Naomi</p>
 
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="Java" height="40" />

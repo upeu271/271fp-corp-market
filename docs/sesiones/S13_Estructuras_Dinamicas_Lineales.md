@@ -1,4 +1,6 @@
-# S1 - Estructuras de datos dinámicas lineales
+# S13 - Estructuras de datos dinámicas lineales
+
+Semana 13: 30/05/2027 - 05/06/2027 · HAA: 2.5 h
 
 ## 1. Introducción
 
@@ -23,17 +25,20 @@ Al concluir la clase, estarás en condiciones de:
 
 ### 1.4 Producto de sesión
 
-Programas `ListaEnlazada`, `ListaJava`, `PilaDeshacer`, `Balanceo` y `ColaTurnos`, con 22 pruebas en verde y la elección de estructura de tu proyecto.
+Programas `ListaEnlazada`, `ListaJava`, `PilaDeshacer`, `Balanceo` y `ColaTurnos`, verificados manualmente con casos válidos, de borde e inválidos, el [brief técnico](../proyecto-sello/brief.md) del equipo y la elección justificada de estructura.
 
 ### 1.5 Metodología
 
-**Tabla 1. Metodología de la sesión**
+**Tabla 1. Metodología de la sesión (estrategias VI del sílabo 2027-1)**
 
 | Actividades a Realizar en el Periodo | Orientaciones generales (Orientaciones Metodológicas) | Material de estudio recomendado |
 |---|---|---|
-| Revisión previa individual | Revisar arreglos y funciones probadas de las sesiones 4 a 9. | Guía de la sesión 12 (estructuras estáticas) y esta guía. |
-| Clase presencial | El docente construye en vivo la lista y la pila; cada estudiante las adapta a su proyecto. | Pasos 3.1 a 3.7 de esta guía. |
-| Evaluación formativa | Revisión de las ejecuciones. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+| Revisión previa individual | Revisar arreglos, funciones y recursividad de la Unidad II (S9-S11). | Guías de la Unidad II y esta guía. |
+| Clase presencial (1.1 ABP, 1.2 Estudios de caso, 1.3 Proyectos) | El docente construye en vivo la lista y la pila; cada equipo las adapta a casos de su proyecto y delimita su problema real con beneficiarios. | Pasos 3.1 a 3.8 de esta guía y el [brief técnico](../proyecto-sello/brief.md). |
+| Desarrollo incremental y verificación manual (1.4) | Se implementa por incrementos pequeños y se verifica el comportamiento en consola con casos válidos, inválidos y de borde. | Pasos 3.1 a 3.8 y actividad autónoma (4.1). |
+| Desarrollo guiado por especificaciones (1.5) | Antes de codificar, se precisa qué problema resuelve la estructura y cómo se comprobará. | [Brief técnico](../proyecto-sello/brief.md) y justificación de estructura. |
+| Aprendizaje servicio (1.6) | La estructura se elige para atender la necesidad de un beneficiario real, no para incorporarla de forma artificial. | [Brief técnico](../proyecto-sello/brief.md). |
+| Evaluación formativa | Revisión de las ejecuciones y del brief del equipo. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
 
 ### 1.6 Motivación de la sesión
 
@@ -54,18 +59,17 @@ Una oficina de atención al público usaba un arreglo de 20 posiciones para sus 
 - Unidad: U3 - Estructuras de datos e integración del producto.
 - Producto del curso: Proyecto Integrador Final: solución CLI funcional para un problema real y acotado.
 - Producto de unidad: Proyecto Integrador Final: solución CLI funcional para un problema real y acotado.
-- Avance del producto en esta sesión: una estructura dinámica lineal integrada y probada.
+- Avance del producto en esta sesión: delimitación del problema real y del beneficiario, brief técnico del equipo y elección justificada de al menos una estructura dinámica lineal verificada con casos válidos, de borde e inválidos.
 
 **Figura 1. Roadmap del producto de la unidad**
 
 ```mermaid
 flowchart TB
-    N12["S12: Estructuras estáticas"]
     N13["S13: Dinámicas lineales"]
-    N14["S14: Árboles y grafos"]
-    N15["S15: Integración (Evaluación U3)"]
-    N16["S16: Continuación de la evaluación"]
-    N12 --> N13 --> N14 --> N15 --> N16
+    N14["S14: No lineales"]
+    N15["S15: Integración y Evaluación U3"]
+    N16["S16: Continuación evaluación"]
+    N13 --> N14 --> N15 --> N16
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
     class N13 today;
 ```
@@ -280,7 +284,8 @@ Tiempo: 2h.
 - **3.4** Deshacer acciones con una pila.
 - **3.5** Revisar paréntesis balanceados con una pila.
 - **3.6** Atender turnos con una cola.
-- **3.7** Elegir la estructura de tu proyecto y subir el avance.
+- **3.7** Delimitar el problema real, identificar beneficiarios y preparar el brief técnico del equipo.
+- **3.8** Elegir la estructura de tu proyecto y subir el avance.
 
 ### 3.1 Construir una lista enlazada
 
@@ -531,7 +536,15 @@ El primer intento de atender ocurre con la cola vacía, y el programa lo informa
 2. Haz que la pila de acciones registre de verdad el último producto registrado y lo elimine al deshacer.
 3. Cambia `ColaTurnos` para que los turnos preferentes (opción 5) se atiendan antes.
 
-### 3.7 Elegir la estructura de tu proyecto y subir el avance
+### 3.7 Delimitar el problema real, identificar beneficiarios y preparar el brief técnico del equipo
+
+**Necesidad:** el sílabo ubica en esta semana el hito de delimitación del problema, porque las estructuras se aplican «en casos del proyecto» y la [S15](S15_Integracion_Solucion_CLI.md) exige la especificación de la solución CLI.
+
+**Actividad del equipo:** completen el [brief técnico del proyecto](../proyecto-sello/brief.md) con el problema real y acotado (microempresa, actividad productiva, entorno universitario o comunidad), los beneficiarios, el entorno, los datos que se gestionarán, el alcance y las funciones previstas. Cada integrante registra su aporte para la posterior defensa individual.
+
+**Producto del paso:** el [brief técnico](../proyecto-sello/brief.md) del equipo, validado por el docente, con el problema, los beneficiarios y el alcance acotado.
+
+### 3.8 Elegir la estructura de tu proyecto y subir el avance
 
 **Tabla 5. Qué estructura dinámica usar en tu proyecto**
 
@@ -551,24 +564,24 @@ git tag s13
 git push origin main --tags
 ```
 
-**Producto del paso:** portafolio actualizado con la etiqueta `s13` y tu elección de estructura dinámica escrita en 3 a 5 líneas.
+**Producto del paso:** portafolio actualizado con la etiqueta `s13`, el [brief técnico](../proyecto-sello/brief.md) del equipo y tu elección de estructura dinámica escrita en 3 a 5 líneas.
 
-**Evidencia de aprendizaje:** las 14 pruebas de la lista, las 8 del balanceo, la ejecución de la cola y la justificación escrita de tu elección.
+**Evidencia de aprendizaje:** la verificación manual de la lista, del balanceo y de la cola con casos válidos, de borde e inválidos, el brief y la justificación escrita de tu elección.
 
 ## 4. Crea: actividad autónoma
 
-Tiempo: 3h fuera del aula.
+Tiempo: 2 h 30 min fuera del aula (HAA 2.5 h).
 
 ### 4.1 Actividad
 
-Incorpora **al menos una estructura dinámica lineal** a tu **Proyecto Integrador Final** y justifica su uso. Entrega:
+Actividad autónoma literal del sílabo: «Integrar al menos una estructura dinámica lineal al producto, justificarla y comprobarla con casos válidos, de borde e inválidos». Entrega:
 
 - El módulo con la estructura (lista de Java, pila o cola, o una lista enlazada propia) integrado a la gestión de tu proyecto.
-- Las pruebas de sus operaciones, con casos válidos, de borde e inválidos.
+- La **verificación manual** de sus operaciones con casos válidos, de borde e inválidos (las pruebas automatizadas del ejemplo `market` son un recurso opcional de apoyo, no una exigencia del sílabo).
 - La **justificación escrita**: qué problema resuelve y por qué no bastaba un arreglo.
 - Una **ejecución** con datos propios.
 
-La rúbrica del producto final pide **al menos una** estructura dinámica lineal con uso justificado.
+La rúbrica del producto final pide **al menos una** estructura dinámica lineal con uso justificado; no se admite la incorporación artificial.
 
 ### 4.2 Propósito
 
@@ -584,7 +597,7 @@ Entrega un PDF con el siguiente nombre:
 S13_ApellidoNombre.pdf
 ```
 
-Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.
+Adjunta las salidas de consola o capturas de la verificación manual, con la ejecución de casos válidos, de borde e inválidos.
 
 #### 4.3.1 Estructura del informe
 
@@ -615,10 +628,9 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 - El archivo respeta el nombre solicitado.
 - La estructura dinámica elegida resuelve un problema real del proyecto.
 - La justificación explica por qué no bastaba un arreglo.
-- Hay pruebas con casos válidos, de borde e inválidos, todas en verde.
+- La verificación manual cubre casos válidos, de borde e inválidos con resultados esperados comprobados en consola.
 - Se manejan los casos de estructura vacía.
 - La ejecución muestra datos propios del proyecto.
-- Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
 
 ### 4.5 Preguntas de defensa
@@ -627,7 +639,7 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 2. ¿Qué pasa si intentas sacar un dato de la estructura vacía?
 3. ¿Qué regla de entrada y salida sigue?
 4. ¿Cómo la probaste?
-5. Muestra una prueba en verde y el caso de estructura vacía.
+5. Muestra la verificación manual de un caso válido y del caso de estructura vacía.
 
 ### 4.6 Rúbrica de evaluación
 
@@ -638,9 +650,9 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 | 1. Elección y justificación* | 25 | Justifica con el problema del proyecto y compara con el arreglo. | Justificación correcta sin comparación. | Elige la estructura sin explicar el motivo. | No justifica. | |
 | 2. Funcionamiento de la estructura* | 25 | Agrega, consulta y elimina correctamente, incluidos casos de borde. | Funciona con un caso de borde sin cubrir. | Funciona solo en el caso normal. | No funciona. | |
 | 3. Manejo de la estructura vacía* | 25 | Detecta y comunica el caso vacío sin fallar. | Lo maneja con un mensaje poco claro. | Lo maneja en algunos casos. | Falla al estar vacía. | |
-| 4. Pruebas* | 25 | Casos válidos, de borde e inválidos, todos en verde. | Pruebas correctas con casos parciales. | Solo pruebas del caso normal. | No hay pruebas. | |
+| 4. Verificación manual* | 25 | Casos válidos, de borde e inválidos verificados en consola. | Verificación correcta con casos parciales. | Solo el caso normal. | No verifica. | |
 
-\* Agregado manual (el criterio no es cita literal del sílabo).
+\* Agregado manual (rúbrica formativa de la sesión; la evaluación del producto se rige por [u3-producto.md](../proyecto-sello/u3-producto.md)).
 
 Nota final = suma de (`Peso` / 100 × `Puntos del nivel obtenido`) = ____ / 20.
 
@@ -648,7 +660,7 @@ Para usar la rúbrica con IA, solicita:
 
 ```text
 Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
-Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Justifica cada nivel y verifica la coherencia con las salidas de consola y los commits.
 Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
 ```
 
@@ -666,6 +678,11 @@ Tiempo: 5 min.
 
 ## Bibliografía
 
-- Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill.
-- Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. https://docs.oracle.com/en/java/javase/21/
+Fuentes del sílabo 2027-1 (sección IX):
+
+- Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill. ISBN 978-607-15-1468-4.
+- De la Cueva Hernández, V. M., González Guerra, L. H., & Salinas Gurrión, E. G. (2024). *Estructuras de datos y algoritmos fundamentales*. Editorial Digital del Tecnológico de Monterrey. ISBN 978-607-501-622-1.
+- Lévano Rodríguez, D., & Cerdán León, F. E. (2025). *Fundamentos de programación con Java*. Universidad Peruana Unión. ISBN 978-612-304-792-4.
+- Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. <https://docs.oracle.com/en/java/javase/21/>
+- PSeInt: <https://pseint.sourceforge.net/>
 

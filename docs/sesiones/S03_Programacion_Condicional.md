@@ -1,4 +1,5 @@
-# S1 - Programación condicional
+# S3 - Programación condicional
+Semana 3: 21/03/2027 - 27/03/2027 · HAA: 2.5 h
 
 ## 1. Introducción
 
@@ -6,24 +7,26 @@ Tiempo: 20 min.
 
 ### 1.1 Presentación de la sesión
 
-Un programa que siempre hace lo mismo sirve de poco: la vida real exige decidir. ¿Cuánto descuento corresponde a esta compra? ¿Hay stock suficiente? ¿La nota aprueba? Hoy enseñas a tu programa a decidir, y a no equivocarse justo en los límites.
+Un programa que siempre hace lo mismo sirve de poco: la vida real exige validar datos y decidir. ¿La nota está en el rango permitido? ¿El monto es positivo? Hoy enseñas a tu programa a evaluar expresiones booleanas y a tomar decisiones de una sola alternativa con condicionales simples, comprobando casos válidos, inválidos y de borde.
 
 ### 1.2 Índice
 
 1. Operadores relacionales y lógicos.
 2. Expresiones booleanas.
-3. Condicionales simples, compuestas, múltiples y anidadas.
-4. Validación de datos.
+3. Condicional simple (`si`): decisiones de una sola alternativa.
+4. Validación de datos y casos de prueba.
 
 ### 1.3 Propósito de aprendizaje
 
 Al concluir la clase, estarás en condiciones de:
 
-- **Implementar** decisiones y validaciones para distintos escenarios de un problema, y verificarlas con valores frontera.
+- **Implementar** soluciones con condicionales simples (`si`) para validar datos y resolver decisiones de una sola alternativa, comprobando casos válidos, inválidos y de borde.
+
+> El sílabo 2027-1 nombra `si` / `si-no` en la semana 3. En esta guía se trabaja `si` (decisión de una sola alternativa); la ruta alternativa `si-no` (condicional compuesta) se desarrolla en la [S4](S04_Condicionales_Compuestas_Multiples_Anidadas.md), dentro de las condicionales compuestas, múltiples y anidadas.
 
 ### 1.4 Producto de sesión
 
-Programas `Booleanas`, `ParImpar`, `Bisiesto`, `Evaluacion`, `DescuentoMarket` y `CategoriaProducto` con una tabla de casos frontera ejecutada.
+Programas `Booleanas`, `ParImpar` y `ValidarNota`, con una tabla de casos válidos, inválidos y de borde ejecutada.
 
 ### 1.5 Metodología
 
@@ -31,30 +34,32 @@ Programas `Booleanas`, `ParImpar`, `Bisiesto`, `Evaluacion`, `DescuentoMarket` y
 
 | Actividades a Realizar en el Periodo | Orientaciones generales (Orientaciones Metodológicas) | Material de estudio recomendado |
 |---|---|---|
-| Revisión previa individual | Revisar tu portafolio de S2 y el caso de 1.6. Repasar los operadores aritméticos. | Guía de la sesión 2 y esta guía. |
-| Clase presencial | El docente escribe en vivo las decisiones del `market`; cada estudiante las replica, las modifica y las prueba con valores frontera. | Pasos 3.1 a 3.7 de esta guía. |
-| Evaluación formativa | Revisión de los programas ejecutando. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+| Revisión previa individual — Aprendizaje Basado en Problemas (1.1) | Revisar tu portafolio de S2 y el caso de 1.6; anotar qué condiciones debe cumplir un dato antes de calcular. | Guía de la sesión 2 y esta guía. |
+| Clase presencial — Desarrollo incremental y verificación manual (1.4), Desarrollo guiado por especificaciones (1.5) | Se define primero la regla de decisión y los casos que la prueban; el docente escribe en vivo las condiciones y cada estudiante las replica y las ejecuta. | Pasos 3.1 a 3.5 de esta guía. |
+| Evaluación formativa — Desarrollo incremental y verificación manual (1.4) | Revisión de los programas ejecutando casos válidos, inválidos y de borde. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+
+Estrategias metodológicas del sílabo VI aplicadas en esta sesión: **Aprendizaje Basado en Problemas (1.1)**, **Estudios de caso (1.2)**, **Desarrollo incremental y verificación manual (1.4)** y **Desarrollo guiado por especificaciones (1.5)**.
 
 ### 1.6 Motivación de la sesión
 
-#### 1.6.1 Caso: la promoción que regalaba la tienda
+#### 1.6.1 Caso: el total negativo
 
-Una tienda anunció 15% de descuento desde S/ 500. El programa de caja comparaba con `>` en lugar de `>=`, así que quien compraba exactamente S/ 500 no recibía el descuento y reclamaba. Otro día, una condición mal ordenada aplicaba el 10% a compras de S/ 800. En ambos casos el error estaba en el límite de la condición, no en el cálculo.
+Una tienda validaba que el monto de la compra fuera positivo antes de calcular el IGV. El programa preguntaba `if (monto > 0)`, pero el cajero probó solo compras grandes: un día digitó `-5` y el programa calculó un IGV negativo y un total sin sentido. No faltaba código: faltaba probar un caso inválido y el valor frontera `0`.
 
 **Activación de conocimientos previos**
 
-¿Qué diferencia hay entre «más de S/ 500» y «desde S/ 500»?
+¿Qué diferencia hay entre «mayor que cero» y «mayor o igual que cero»?
 
 **Comprensión**
 
-¿Qué compra tendrías que probar para descubrir el error del descuento de la tienda?
+¿Qué tres tipos de caso deberías probar siempre para verificar una condición?
 
 ### 1.7 Ubicación en el curso
 
 - Unidad: U1 - Estructuras secuenciales y condicionales.
 - Producto del curso: Proyecto Integrador Final: solución CLI funcional para un problema real y acotado.
 - Producto de unidad: Portafolio de Soluciones Algorítmicas: de la secuencia a la toma de decisiones.
-- Avance del producto en esta sesión: decisiones, validaciones y casos frontera.
+- Avance del producto en esta sesión: expresiones booleanas, validación de datos y condicionales simples.
 
 **Figura 1. Roadmap del producto de la unidad**
 
@@ -62,8 +67,8 @@ Una tienda anunció 15% de descuento desde S/ 500. El programa de caja comparaba
 flowchart TB
     N1["S1: Introducción"]
     N2["S2: Secuencial"]
-    N3["S3: Condicional"]
-    N4["S4: Funciones y pruebas"]
+    N3["S3: Condicionales simples"]
+    N4["S4: Condicionales compuestas, múltiples y anidadas"]
     N5["S5: Evaluación U1"]
     N1 --> N2 --> N3 --> N4 --> N5
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
@@ -76,17 +81,17 @@ Tiempo: 25 min.
 
 ### 2.1 Arquitectura de la sesión
 
-**Figura 2. Decisión simple, compuesta y múltiple**
+**Figura 2. Decisión de una sola alternativa**
 
 ```mermaid
 flowchart TB
-    D{"¿Se cumple la condición?"} -->|Sí| A["Bloque verdadero"]
-    D -->|No| B["Bloque falso"]
+    D{"¿Se cumple la condición?"} -->|Sí| A["Ejecuta el bloque"]
+    D -->|No| B["No ejecuta el bloque"]
     A --> F["Continúa el programa"]
     B --> F
 ```
 
-Lectura del diagrama: hasta ahora tu programa seguía un solo camino. Una **condición** divide el camino en dos: si es verdadera se ejecuta un bloque; si es falsa, otro. Después los dos caminos se vuelven a unir.
+Lectura del diagrama: hasta ahora tu programa seguía un solo camino. Una **condición** puede activar un bloque adicional: si es verdadera se ejecuta; si es falsa, el programa continúa sin ejecutarlo. Después, el flujo sigue por la siguiente instrucción.
 
 ### 2.2 Operadores relacionales y lógicos
 
@@ -98,9 +103,9 @@ Un **operador relacional** compara dos valores y produce un `boolean` (`true` o 
 |---|---|---|
 | `==` `!=` | Igual, distinto | `edad == 18` |
 | `>` `<` `>=` `<=` | Mayor, menor, mayor o igual, menor o igual | `nota >= 13` |
-| `&&` | Y: se cumplen las dos | `edad >= 18 && tieneDni` |
-| `||` | O: se cumple al menos una | `edad < 18 || ingresos >= 1000` |
-| `!` | No: invierte el valor | `!tieneDni` |
+| `&&` | Y: se cumplen las dos | `nota >= 13 && nota <= 20` |
+| `||` | O: se cumple al menos una | `nota < 0 || nota > 20` |
+| `!` | No: invierte el valor | `!activo` |
 
 **Tabla 3. Tablas de verdad**
 
@@ -143,46 +148,40 @@ NO tiene DNI            : false
 
 **Error frecuente:** usar `=` en lugar de `==` para comparar. `=` asigna y `==` compara.
 
-### 2.3 Estructuras condicionales
+### 2.3 Condicional simple (`si`)
 
-Una **estructura condicional** ejecuta un bloque según una condición. Java ofrece cuatro formas.
+Una **condicional simple** ejecuta un bloque **solo si** la condición es verdadera; si es falsa, no ejecuta ese bloque y el programa continúa. Sirve para decisiones de una sola alternativa y para informar cuando un dato no es válido.
 
-**Tabla 4. Estructuras condicionales de Java**
+**Tabla 4. Condicional simple en Java y en pseudocódigo**
 
-| Estructura | Úsala cuando | Forma |
+| Lenguaje | Forma | Cuándo la usas |
 |---|---|---|
-| `if` simple | Hay una acción que solo ocurre si se cumple la condición | `if (c) { ... }` |
-| `if` / `else` (compuesta) | Hay dos caminos excluyentes | `if (c) { ... } else { ... }` |
-| `if` / `else if` / `else` (múltiple) | Hay varios rangos o casos, y solo uno aplica | `if (c1) ... else if (c2) ... else ...` |
-| `if` anidado | Una decisión depende de otra | `if (c1) { if (c2) ... }` |
-| `switch` | Se compara una sola variable con valores exactos | `switch (x) { case 1: ... break; }` |
-| Operador ternario | Se asigna uno de dos valores según una condición | `x = c ? a : b;` |
+| Java | `if (condicion) { ... }` | Hay una acción que solo ocurre si se cumple la condición |
+| Pseudocódigo | `SI condicion ENTONCES ... FIN SI` | Misma decisión, antes de traducirla a código |
 
-Reglas que evitan errores: usa siempre llaves `{ }`, ordena los rangos de modo que cada `else if` descarte los anteriores, y en el `switch` clásico cierra cada caso con `break` (si lo olvidas, la ejecución "cae" al caso siguiente).
+Reglas que evitan errores: usa siempre llaves `{ }`, escribe la condición entre paréntesis y comprueba que su resultado sea `boolean`.
 
 ### 2.4 Validar datos antes de usarlos
 
-Una **validación** comprueba que un dato sirve antes de calcular con él. Es la primera decisión de casi todo programa: un precio negativo o una nota de 25 no deben llegar al cálculo. Por eso la validación va **primero** y, si falla, el programa informa el error y no continúa.
+Una **validación** comprueba que un dato sirve antes de calcular con él: un precio negativo o una nota de 25 no deben llegar al cálculo. Con una condicional simple puedes informar el error y comprobar después tres tipos de caso: **válido**, **inválido** y **de borde** (justo en el límite de la condición).
 
 ## 3. Aplica: actividad práctica guiada
 
 Tiempo: 2h.
 
-**Actividad:** programación guiada de decisiones del `market`: clasificar, validar y descontar (Producto de la sesión en 1.4).
+**Actividad:** programación guiada de expresiones booleanas, decisiones simples y validaciones (Producto de la sesión en 1.4).
 
-**Propósito de la actividad:** convertir reglas del negocio en condiciones que el programa evalúa correctamente, incluidos los casos límite.
+**Propósito de la actividad:** convertir reglas de una sola alternativa en condiciones correctas y comprobarlas con casos válidos, inválidos y de borde.
 
 **Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
 
 **Actividades para realizar:**
 
 - **3.1** Evaluar expresiones booleanas.
-- **3.2** Decidir entre dos caminos.
-- **3.3** Elegir entre varios rangos.
-- **3.4** Validar y decidir con condiciones anidadas.
-- **3.5** Usar `switch` y el operador ternario.
-- **3.6** Diseñar casos de prueba con valores frontera.
-- **3.7** Documentar y subir el avance.
+- **3.2** Resolver una decisión de una sola alternativa.
+- **3.3** Validar datos antes de usarlos.
+- **3.4** Diseñar casos válidos, inválidos y de borde.
+- **3.5** Documentar y subir el avance.
 
 ### 3.1 Evaluar expresiones booleanas
 
@@ -190,9 +189,9 @@ Tiempo: 2h.
 
 **Producto del paso:** tus predicciones y las diferencias con lo que mostró el programa.
 
-### 3.2 Decidir entre dos caminos
+### 3.2 Resolver una decisión de una sola alternativa
 
-**Necesidad:** el programa responde distinto según el dato. Dos casos: par o impar con el operador `%`, y año bisiesto con una condición compuesta.
+**Necesidad:** el programa informa una propiedad del dato solo cuando se cumple la condición, sin usar más de una ruta encadenada.
 
 **`ParImpar.java`**
 
@@ -208,7 +207,8 @@ public class ParImpar {
 
         if (numero % 2 == 0) {
             System.out.println(numero + " es par");
-        } else {
+        }
+        if (numero % 2 != 0) {
             System.out.println(numero + " es impar");
         }
     }
@@ -222,277 +222,124 @@ Número entero: 7
 7 es impar
 ```
 
-**`Bisiesto.java`**
-
-```java
-import java.util.Scanner;
-
-public class Bisiesto {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Año: ");
-        int anio = sc.nextInt();
-
-        // Es bisiesto si es divisible por 4 y no por 100, salvo que lo sea por 400
-        boolean esBisiesto = (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0;
-
-        if (esBisiesto) {
-            System.out.println(anio + " es bisiesto");
-        } else {
-            System.out.println(anio + " no es bisiesto");
-        }
-    }
-}
-```
-
-Pruébalo con `2024` (bisiesto), `2023`, `1900` (divisible por 100 y no por 400: no es bisiesto) y `2000`.
-
-Salida esperada:
-
-```text
-Año: 1900
-1900 no es bisiesto
-```
-
-**Producto del paso:** los dos programas con sus pruebas, incluidos `1900` y `2000`.
+**Producto del paso:** el programa probado con `7`, `0` y `-4`.
 
 **Error frecuente:** `if (numero % 2 = 0)`. El operador de comparación es `==`.
 
-### 3.3 Elegir entre varios rangos
+### 3.3 Validar datos antes de usarlos
 
-**Necesidad:** convertir una nota de 0 a 20 en una evaluación cualitativa. Cada rango se prueba de mayor a menor, y el rango inválido se descarta primero.
+**Necesidad:** comprobar que una nota está entre `0` y `20` antes de emitir un resultado, e informar solo lo que corresponda según cada condición simple.
 
-**`Evaluacion.java`**
+**`ValidarNota.java`**
 
 ```java
 import java.util.Scanner;
 
-public class Evaluacion {
+public class ValidarNota {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Nota (0 a 20): ");
         int nota = sc.nextInt();
 
-        String resultado;
+        // Validación: si la nota está fuera de rango, se informa el error
         if (nota < 0 || nota > 20) {
-            resultado = "Nota inválida";
-        } else if (nota >= 18) {
-            resultado = "Excelente";
-        } else if (nota >= 15) {
-            resultado = "Bueno";
-        } else if (nota >= 13) {
-            resultado = "Suficiente";
-        } else {
-            resultado = "Insuficiente";
+            System.out.println("Error: la nota debe estar entre 0 y 20.");
         }
 
-        System.out.println("Resultado: " + resultado);
-    }
-}
-```
-
-Salida esperada:
-
-```text
-Nota (0 a 20): 16
-Resultado: Bueno
-```
-
-**Producto del paso:** el programa probado con `20`, `18`, `17`, `13`, `12`, `0` y `25`.
-
-**Error frecuente:** poner `nota >= 13` antes de `nota >= 18`: toda nota alta caería en "Suficiente" y los rangos siguientes nunca se evaluarían.
-
-### 3.4 Validar y decidir con condiciones anidadas
-
-**Necesidad:** el cajero del `market` calcula el descuento de una compra. Reglas: el monto debe ser mayor que cero; desde S/ 200 se descuenta el 10%, desde S/ 500 el 15%; los clientes frecuentes reciben 5% adicional. La validación va primero.
-
-**`DescuentoMarket.java`**
-
-```java
-import java.util.Locale;
-import java.util.Scanner;
-
-public class DescuentoMarket {
-    public static void main(String[] args) {
-        Locale.setDefault(Locale.US);
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Monto de la compra (S/): ");
-        double monto = sc.nextDouble();
-        System.out.print("¿Cliente frecuente? (s/n): ");
-        char frecuente = sc.next().toLowerCase().charAt(0);
-
-        if (monto <= 0) {
-            System.out.println("Error: el monto debe ser mayor que cero.");
-        } else {
-            double porcentaje;
-            if (monto >= 500) {
-                porcentaje = 15;
-            } else if (monto >= 200) {
-                porcentaje = 10;
-            } else {
-                porcentaje = 0;
-            }
-            if (frecuente == 's') {
-                porcentaje += 5;
-            }
-
-            double descuento = monto * porcentaje / 100;
-            System.out.printf("Descuento: %.0f%% = S/ %.2f%n", porcentaje, descuento);
-            System.out.printf("A pagar  : S/ %.2f%n", monto - descuento);
+        // Decisiones de una sola alternativa sobre valores válidos
+        if (nota >= 13 && nota <= 20) {
+            System.out.println("Aprobado");
+        }
+        if (nota >= 0 && nota < 13) {
+            System.out.println("No aprobado");
         }
     }
 }
 ```
 
-Salida esperada:
+Salida esperada con `13`:
 
 ```text
-Monto de la compra (S/): 250
-¿Cliente frecuente? (s/n): s
-Descuento: 15% = S/ 37.50
-A pagar  : S/ 212.50
+Nota (0 a 20): 13
+Aprobado
 ```
 
-Comprueba a mano: `250` está entre `200` y `500`, o sea `10%`; más `5%` por ser frecuente: `15%` de `250` es `37.50`.
-
-**Producto del paso:** el programa probado con `250` y `s`, con `250` y `n`, con `500`, con `199.99` y con `-5`.
-
-**Error frecuente:** `char frecuente = sc.next();`. `next()` devuelve un `String`; para obtener un `char` usa `.charAt(0)`.
-
-### 3.5 Usar `switch` y el operador ternario
-
-**Necesidad:** traducir un código de categoría a su nombre. Como se compara una sola variable con valores exactos, el `switch` es más claro que una cadena de `if`.
-
-**`CategoriaProducto.java`**
-
-```java
-import java.util.Scanner;
-
-public class CategoriaProducto {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Código de categoría (P, O o L): ");
-        char codigo = sc.next().toUpperCase().charAt(0);
-
-        // switch clásico: cada caso termina con break
-        String categoria;
-        switch (codigo) {
-            case 'P':
-                categoria = "Periféricos";
-                break;
-            case 'O':
-                categoria = "Oficina";
-                break;
-            case 'L':
-                categoria = "Limpieza";
-                break;
-            default:
-                categoria = "Sin categoría";
-        }
-
-        // switch moderno (Java 14 o superior): una expresión que devuelve un valor
-        String iva = switch (codigo) {
-            case 'P', 'O' -> "Gravado con IGV";
-            case 'L' -> "Gravado con IGV";
-            default -> "Verificar";
-        };
-
-        int stock = 0;
-        String estado = stock > 0 ? "Disponible" : "Agotado";   // operador ternario
-
-        System.out.println("Categoría: " + categoria);
-        System.out.println("Tributo   : " + iva);
-        System.out.println("Estado    : " + estado);
-    }
-}
-```
-
-Salida esperada:
+Salida esperada con `25`:
 
 ```text
-Código de categoría (P, O o L): o
-Categoría: Oficina
-Tributo   : Gravado con IGV
-Estado    : Agotado
+Nota (0 a 20): 25
+Error: la nota debe estar entre 0 y 20.
 ```
 
-**Producto del paso:** el programa probado con `P`, `l` y un código inexistente como `X`.
+**Producto del paso:** el programa ejecutado con una nota válida, una inválida y un valor frontera.
 
-### 3.6 Diseñar casos de prueba con valores frontera
+### 3.4 Diseñar casos válidos, inválidos y de borde
 
-Un programa condicional falla casi siempre **en el límite** de una condición. Antes de dar por bueno un programa, prueba los valores justo antes, justo en y justo después de cada límite.
+Un programa condicional falla casi siempre **en el límite** de una condición. Antes de darlo por bueno, prueba los valores justo antes, justo en y justo después de cada límite.
 
-**Tabla 5. Casos de prueba de la función de evaluación (valores frontera)**
+**Tabla 5. Casos de prueba de `ValidarNota`**
 
-| Entrada (`nota`) | Resultado esperado | Qué comprueba |
+| Entrada (`nota`) | Resultado esperado | Tipo de caso |
 |---|---|---|
-| `20` | Excelente | Límite superior del rango válido |
-| `18` | Excelente | Primer valor de "Excelente" |
-| `17` | Bueno | Último valor antes de "Excelente" |
-| `13` | Suficiente | Primer valor que aprueba |
-| `12` | Insuficiente | Último valor que no aprueba |
-| `0` | Insuficiente | Límite inferior del rango válido |
-| `-1` y `21` | Nota inválida | Fuera del rango |
+| `20` | Aprobado | Válido, límite superior |
+| `13` | Aprobado | Válido, frontera de aprobación |
+| `12` | No aprobado | Válido, justo antes de la frontera |
+| `0` | No aprobado | Válido, límite inferior |
+| `-1` | Error: la nota debe estar entre 0 y 20. | Inválido |
+| `21` | Error: la nota debe estar entre 0 y 20. | Inválido |
 
 **Producto del paso:** esta tabla ejecutada contra tu programa, con una marca de aprobado o fallido en cada fila.
 
 **Reto para quien termina antes** (elige uno; no está resuelto en la guía):
 
-1. Clasifica un triángulo como equilátero, isósceles o escaleno, verificando primero que los lados formen un triángulo.
-2. Calcula el índice de masa corporal y clasifícalo.
-3. Calcula la tarifa de un estacionamiento: S/ 3 por cada una de las dos primeras horas y S/ 2 por hora adicional.
+1. Valida que un precio sea mayor que cero usando una sola condición simple.
+2. Informa si un número entero es múltiplo de 5 usando `%`.
+3. Avisa cuando el stock de un producto sea menor que 5 unidades.
 
-### 3.7 Documentar y subir el avance
+### 3.5 Documentar y subir el avance
 
 Guarda los programas en `portafolio/u1/nivel2-intermedio/`, actualiza el `README.md` y sube el avance:
 
 ```powershell
 git add .
-git commit -m "S3: programacion condicional con validaciones"
+git commit -m "S3: expresiones booleanas, condicionales simples y validaciones"
 git tag s03
 git push origin main --tags
 ```
 
 **Producto del paso:** portafolio actualizado con la etiqueta `s03`.
 
-**Evidencia de aprendizaje:** programas con condicionales simples, compuestas, múltiples y anidadas, validación de entradas y una tabla de casos frontera ejecutada.
+**Evidencia de aprendizaje:** programas con expresiones booleanas y condicionales simples, validación de entradas y una tabla de casos válidos, inválidos y de borde ejecutada.
 
 ## 4. Crea: actividad autónoma
 
-Tiempo: 3h fuera del aula.
+Tiempo: 2 h 30 min fuera del aula (HAA 2.5 h).
 
 ### 4.1 Actividad
 
-Agrega **cinco problemas condicionales** al nivel intermedio de tu portafolio: tres del banco siguiente y dos **de tu proyecto**. Para cada uno entrega: el modelo Entrada-Proceso-Salida, el pseudocódigo, el programa, y una tabla de casos de prueba con los valores frontera y su resultado.
+**Resolver ejercicios con expresiones booleanas y condicionales simples, comprobando casos válidos, inválidos y de borde.** Agrega **cuatro problemas** del banco siguiente al nivel intermedio de tu portafolio usando solo la condicional simple (`if`). Para cada uno entrega: modelo Entrada-Proceso-Salida, pseudocódigo, programa y tabla de casos de prueba.
 
-**Tabla 6. Banco de problemas condicionales**
+**Tabla 6. Banco de problemas con condicionales simples**
 
-| N.º | Problema | Estructura que debes usar |
+| N.º | Problema | Condición que debes evaluar |
 |---|---|---|
-| 1 | Aprobado o reprobado (nota de 0 a 20) | `if` / `else` |
-| 2 | Mayoría de edad según el país de origen | Condición compuesta (`&&`) |
-| 3 | División segura (el divisor no puede ser cero) | `if` / `else` con validación |
-| 4 | El mayor de tres números distintos | `if` anidado o compuesto |
-| 5 | Clasificación por etapa de la vida (niño, adolescente, joven, adulto, adulto mayor) | `if` / `else if` |
-| 6 | Calculadora básica con operador `+`, `-`, `*`, `/` | `switch` |
-| 7 | Tipo de triángulo, validando que sea un triángulo | `if` anidado |
-| 8 | Tarifa de estacionamiento por horas | `if` / `else if` |
-| 9 | Beca universitaria según promedio y situación | `if` anidado |
-| 10 | Días de un mes de un año dado | `switch` y `if` |
-| 11 | Índice de masa corporal y su categoría | `if` / `else if` |
-| 12 | Impuesto a la renta por tramos | `if` / `else if` |
+| 1 | Aprobado (nota de 0 a 20) | `nota >= 13` |
+| 2 | Mayoría de edad | `edad >= 18` |
+| 3 | División segura | `divisor != 0` |
+| 4 | Precio válido | `precio > 0` |
+| 5 | Positivo, negativo o cero (tres `if` independientes) | `numero > 0`, `numero < 0`, `numero == 0` |
+| 6 | Múltiplo de 5 | `numero % 5 == 0` |
+| 7 | Aviso de stock mínimo | `stock < 5` |
+| 8 | Año divisible por 4 | `anio % 4 == 0` |
 
-Los dos problemas de tu proyecto deben aplicar **una regla del negocio** con al menos tres caminos distintos (por ejemplo, descuentos por tramos, estado del stock o categoría de un cliente).
+Para cada problema incluye al menos un caso válido, un caso inválido (cuando aplique) y un valor frontera, y verifica el resultado esperado a mano.
 
 ### 4.2 Propósito
 
-Demostrar que puedes traducir reglas de negocio a condiciones correctas y probarlas, incluidos los límites.
+Demostrar que puedes construir expresiones booleanas y decisiones de una sola alternativa, y comprobarlas con casos válidos, inválidos y de borde sin acompañamiento.
 
-Esta actividad autónoma se desarrolla sobre el proyecto de fin de ciclo del equipo. El producto de la unidad se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del proyecto.
+El producto de la Unidad 1 se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del portafolio.
 
 ### 4.3 Indicaciones
 
@@ -501,8 +348,6 @@ Entrega un PDF con el siguiente nombre:
 ```text
 S03_ApellidoNombre.pdf
 ```
-
-Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.
 
 #### 4.3.1 Estructura del informe
 
@@ -515,7 +360,7 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 **Reflexión técnica breve** (5 a 8 líneas):
 
 ```text
-¿Qué condición tuvo un error en el límite en alguno de tus programas? ¿Cómo lo descubriste?
+¿Qué valor frontera cambió el resultado de una de tus condiciones? ¿Cómo lo descubriste?
 ```
 
 **Anexo: Feedback de la sesión** (última hoja del PDF)
@@ -531,42 +376,41 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 ### 4.4 Criterios mínimos de aceptación
 
 - El archivo respeta el nombre solicitado.
-- Se entregan cinco problemas con modelo, pseudocódigo, programa y tabla de casos de prueba.
-- Se usan condicionales simples, compuestas, múltiples y anidadas.
-- La validación de datos va antes del cálculo.
-- Cada tabla de pruebas incluye valores frontera y su resultado.
-- Dos de los problemas aplican reglas del proyecto del estudiante.
-- Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
+- Se entregan cuatro problemas con modelo Entrada-Proceso-Salida, pseudocódigo, programa y tabla de casos de prueba.
+- Se usan operadores relacionales y lógicos y únicamente condicionales simples (`if`).
+- Cada tabla de pruebas incluye casos válidos, inválidos (si aplica) y valores frontera con su resultado verificado.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
 
 ### 4.5 Preguntas de defensa
 
 1. ¿Qué diferencia hay entre `==` y `=`?
-2. ¿Por qué ordenaste los `else if` de esa manera?
-3. ¿Qué valor frontera probaste y qué esperabas?
-4. ¿Por qué validaste antes de calcular?
+2. ¿Qué producen `&&` y `||` en una expresión booleana?
+3. ¿Qué valor frontera probaste y qué esperabas obtener?
+4. ¿Por qué validaste antes de usar el dato?
 5. Cambia en vivo un límite de tu condición y predice qué casos cambian.
 
 ### 4.6 Rúbrica de evaluación
 
-**Tabla 7. Rúbrica de evaluación**
+**Tabla 7. Rúbrica de evaluación de la sesión**
 
 | Criterio | Peso (%) | A (20 pts) | B (15 pts) | C (10 pts) | D (5 pts) | Nivel obtenido |
 |---|---:|---|---|---|---|---:|
-| 1. Condiciones y expresiones booleanas* | 25 | Las expresiones son correctas y coherentes con las reglas del problema. | Expresiones correctas con detalles menores. | Errores de lógica en algún límite. | Las condiciones son incorrectas. | |
-| 2. Uso de estructuras condicionales* | 25 | Elige y usa correctamente condicionales simples, compuestas, múltiples y anidadas. | Usa las estructuras con alguna elección mejorable. | Usa una sola estructura para todo. | No usa condicionales. | |
-| 3. Validación y casos frontera* | 25 | Valida antes de calcular y prueba los valores frontera con resultados verificados. | Valida y prueba, con casos frontera parciales. | Valida o prueba, pero no ambas. | No valida ni prueba. | |
-| 4. Reglas del proyecto propio* | 25 | Dos problemas del proyecto con reglas claras y tres o más caminos. | Problemas del proyecto correctos con detalles menores. | Reglas simples o poco relacionadas con el proyecto. | No hay problemas del proyecto. | |
+| 1. Expresiones booleanas* | 25 | Usa correctamente operadores relacionales y lógicos, con `==` y `=` bien distinguidos. | Expresiones correctas con detalles menores. | Errores de lógica en algún límite o comparación. | Las expresiones son incorrectas. | |
+| 2. Condicionales simples* | 25 | Aplica `if` para decisiones de una sola alternativa y validaciones, sin ambigüedad. | Condicionales correctas con detalles menores. | Condiciones incompletas o mal formuladas. | No usa condicionales simples. | |
+| 3. Validación y casos de prueba* | 25 | Valida antes de usar los datos y prueba casos válidos, inválidos y de borde con resultados verificados. | Prueba casos con cobertura parcial. | Prueba solo casos válidos o sin verificar resultados. | No valida ni prueba. | |
+| 4. Coherencia y documentación del portafolio* | 25 | Modelo, pseudocódigo, programa y resultados son coherentes, con progresión verificable desde el nivel inicial. | Coherencia correcta con detalles menores de documentación. | Documentación incompleta o resultados inconsistentes. | No documenta ni muestra coherencia. | |
 
 \* Agregado manual (el criterio no es cita literal del sílabo).
 
-Nota final = suma de (`Peso` / 100 × `Puntos del nivel obtenido`) = ____ / 20.
+Nota de la sesión = suma de (`Peso` / 100 × `Puntos del nivel obtenido`) = ____ / 20.
+
+Esta rúbrica califica la **Evaluación de Sesiones (ES)** de S3, de carácter individual y con peso **5% en la semana 5** dentro de la Unidad I; **no es la nota final del curso** ni la rúbrica del producto de la unidad (EP, 20% en S5).
 
 Para usar la rúbrica con IA, solicita:
 
 ```text
 Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
-Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Justifica cada nivel y verifica los casos válidos, inválidos y de borde.
 Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
 ```
 
@@ -574,17 +418,15 @@ Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomenda
 
 Tiempo: 5 min.
 
-**Resumen breve:** tus programas ahora deciden: comparan, combinan condiciones, validan datos y se prueban en los límites.
+**Resumen breve:** tus programas ahora comparan, combinan condiciones, validan datos y se prueban en los límites.
 
 **Dinámica participativa:** en una ronda, cada estudiante dice un valor frontera que probó y qué esperaba obtener.
 
 **Metacognición:** ¿en qué límite cometiste un error y cómo lo corregiste?
 
-**Proyección:** en S4 organizarás estas decisiones en funciones y las probarás de forma automática.
+**Proyección:** en S4 trabajarás condicionales compuestas, múltiples y anidadas para atender escenarios con varias rutas de decisión.
 
 ## Bibliografía
 
 - Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill.
 - Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. https://docs.oracle.com/en/java/javase/21/
-- Condori Coaquira, A. R. (2026). *Java Programming Basics 2: estructuras condicionales* [Diapositivas del curso]. Universidad Peruana Unión.
-

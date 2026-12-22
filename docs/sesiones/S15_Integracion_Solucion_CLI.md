@@ -1,13 +1,40 @@
 # S15 - Integración de una solución CLI y Evaluación de la Unidad III
 
+Semana 15: 13/06/2027 - 19/06/2027 · HAA: 2.5 h
+
 ## 1. Propósito de la sesión
 
-Esta sesión integra todo lo aprendido en una **solución CLI** funcional y cierra la Unidad III de **Fundamentos de Programación**. El sílabo (sesión 15) define:
+Esta sesión integra todo lo aprendido en una **solución CLI** funcional y evalúa la Unidad III de **Fundamentos de Programación**. El sílabo (semana 15) define:
 
-1. Integrar estructuras de datos, flujo principal, validaciones, persistencia básica, pruebas y documentación.
-2. Resolver la evaluación teórico-práctica de los temas de la Unidad III (sesiones S12-S14).
-3. Presentar y sustentar el **Proyecto Integrador Final**.
-4. Registrar las observaciones del docente y actualizar las evidencias y la entrega final.
+- **Contenido:** Integración de una solución CLI: especificación, estructuras de datos, flujo principal, validaciones, persistencia básica, verificación manual y documentación. Evaluación de la Unidad III: 1. Resolver la evaluación teórico-práctica individual de los temas de la Unidad III. 2. Presentar y sustentar el Proyecto Integrador Final.
+- **Práctica:** Registrar las observaciones del docente y actualizar las evidencias y la entrega final del producto.
+- **Autónoma:** Comprobación de los conceptos claves de la unidad 3.
+
+**Evaluación del periodo 2027-1:** la Evaluación de Sesiones (ES) de la Unidad III aporta **10%** a la nota final (evaluación individual); la Evaluación del Producto (EP) aporta **25%**, con demostración grupal y **defensa individual del 20% dentro de la rúbrica**, que califica CE023. La Evaluación de Competencia General (ECG) de **Servicio y Misión (10%, individual, rúbrica específica)** se realiza en la [S16](S16_Continuacion_Evaluacion.md) y **no** se vuelve a ponderar dentro de las rúbricas de producto.
+
+### 1.1 Metodología de la sesión (estrategias VI del sílabo 2027-1)
+
+| Estrategia | Aplicación en S15 |
+|---|---|
+| 1.1 Aprendizaje Basado en Problemas | La solución responde al problema real y acotado delimitado en el [brief técnico](../proyecto-sello/brief.md) (S13). |
+| 1.2 Estudios de caso | Se analiza el ejemplo guía `market` y se contrasta con el caso del equipo. |
+| 1.3 Proyectos | Se consolida el Proyecto Integrador Final en equipo, con aporte individual verificable. |
+| 1.4 Desarrollo incremental y verificación manual | Se verifica el flujo completo en consola con casos válidos, inválidos y de borde. |
+| 1.5 Desarrollo guiado por especificaciones | Se valida el producto contra `ESPECIFICACION.md` antes de la sustentación. |
+| 1.6 Aprendizaje servicio | Se sustenta el impacto en el beneficiario real y la responsabilidad social del equipo. |
+
+**Figura 0. Roadmap del producto de la unidad**
+
+```mermaid
+flowchart TB
+    N13["S13: Dinámicas lineales"]
+    N14["S14: No lineales"]
+    N15["S15: Integración y Evaluación U3"]
+    N16["S16: Continuación evaluación"]
+    N13 --> N14 --> N15 --> N16
+    classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
+    class N15 today;
+```
 
 ## 2. Integración de la solución CLI
 
@@ -425,9 +452,11 @@ public class MarketCli {
 }
 ```
 
-### 2.4 Pruebas de la solución
+### 2.4 Verificación manual de la solución
 
-**Tabla 2. Qué cubren las 28 pruebas de la solución de referencia**
+El énfasis del sílabo para la semana 15 es la **verificación manual** en consola con **casos válidos, inválidos y de borde**, registrando la entrada, el resultado esperado y el resultado obtenido. Las pruebas automatizadas del ejemplo `market` (`MarketTest.java`, 28 pruebas) se conservan como **recurso opcional de apoyo** para el proyecto guía; **no son una exigencia del sílabo** ni del producto final.
+
+**Tabla 2. Qué cubre la verificación manual de la solución de referencia**
 
 | Grupo | Casos que cubre |
 |---|---|
@@ -438,7 +467,7 @@ public class MarketCli {
 | Catálogo vacío | Más caro y valor del inventario sin productos |
 | Persistencia | Guardar y cargar, archivo inexistente, carga inicial que reemplaza el catálogo |
 
-**`MarketTest.java`**
+**Recurso opcional: `MarketTest.java`**
 
 ```java
 import java.io.IOException;
@@ -507,7 +536,7 @@ javac -d out Pruebas.java Producto.java Catalogo.java ArchivoCsv.java MarketTest
 java -cp out MarketTest
 ```
 
-Salida esperada:
+Salida esperada del recurso opcional:
 
 ```text
 OK    registrar válido
@@ -517,7 +546,7 @@ OK    código repetido (otra capitalización)
 28 de 28 pruebas correctas
 ```
 
-### 2.5 Ejecución con entradas inválidas y casos límite
+### 2.5 Verificación manual con entradas inválidas y casos límite
 
 El programa se ejecuta **dos veces** para comprobar la persistencia. La primera corrida mezcla casos de éxito con errores: un código repetido, un precio con letras, una venta mayor al stock y una opción fuera del menú. La segunda corrida abre el programa de nuevo, busca un producto y un código que no existe.
 
@@ -569,7 +598,7 @@ Opción:   Código:   No existe ese código.
 Opción: Estado guardado: 2 productos. Hasta pronto.
 ```
 
-Observa que ninguna entrada inválida rompe el programa: cada una recibe un mensaje claro y el menú continúa. En la segunda corrida los productos de la primera siguen ahí gracias al archivo `data/productos.csv`.
+Observa que ninguna entrada inválida rompe el programa: cada una recibe un mensaje claro y el menú continúa. En la segunda corrida los productos de la primera siguen ahí gracias al archivo `data/productos.csv`. Esta secuencia documenta la verificación manual exigida por el sílabo.
 
 ### 2.6 Documentación y repositorio
 
@@ -580,25 +609,27 @@ Observa que ninguna entrada inválida rompe el programa: cada una recibe un mens
 | `README.md` | Problema, beneficiarios, cómo compilar y ejecutar, ejemplo de uso |
 | `ESPECIFICACION.md` | El documento de 2.2 adaptado a tu problema |
 | `src/` | Las clases del producto |
-| `test/` | Las pruebas y la clase `Pruebas` |
+| `test/` | Opcional: pruebas automatizadas de apoyo y la clase `Pruebas` |
 | `data/` | Archivo de ejemplo (el archivo con datos reales no se versiona) |
 | `.gitignore` | Excluye `out/` y los archivos de datos reales |
 
-**Tabla 4. Lista de verificación de la integración**
+**Tabla 4. Lista de verificación manual de la integración**
 
 | Criterio de la rúbrica | Cómo verificarlo antes de sustentar |
 |---|---|
 | Problema, beneficiarios y coherencia | La especificación nombra a quién ayuda y qué no incluye |
 | Flujo principal | Recorres cada opción del menú sin errores |
-| Estructuras justificadas | Cada estructura tiene una frase de justificación |
-| Árboles y grafos | Tienes la práctica guiada de S14 y la decisión de integrar o no |
-| Entradas inválidas y límite | Pruebas una letra donde va un número, un archivo inexistente y el catálogo vacío |
+| Estructuras justificadas | Arreglos consolidados de U2 y al menos una dinámica lineal justificada; sin incorporación artificial |
+| Árboles y grafos | Tienes la práctica guiada de S14 y la decisión de integrarlos solo si aportan valor |
+| Entradas inválidas y límite | Compruebas una letra donde va un número, un archivo inexistente y el catálogo vacío |
 
 ## 3. Producto evaluado
 
-Del sílabo, el producto de la Unidad III es:
+Del sílabo 2027-1, el producto de la Unidad III es:
 
-> Aplicación CLI para atender una necesidad acotada de una microempresa, actividad productiva, entorno universitario o comunidad. Consolida los aprendizajes de las unidades anteriores, presenta resultados por consola e incorpora persistencia básica por reemplazo completo del archivo, sin exigir bases de datos, exportaciones ni la incorporación artificial de todas las estructuras estudiadas.
+> Aplicación CLI para atender una necesidad acotada de una microempresa, actividad productiva, entorno universitario o comunidad. Consolida los aprendizajes de las unidades anteriores, presenta resultados por consola e incorpora persistencia básica por reemplazo completo del archivo, sin exigir bases de datos, exportaciones ni la incorporación artificial de todas las estructuras estudiadas. La solución se desarrolla en equipo y se sustenta con una demostración grupal y una defensa individual.
+
+En coherencia con el resultado de aprendizaje de la Unidad III, se consolidan los **arreglos** trabajados en la Unidad II y se integra **al menos una estructura dinámica lineal justificada** (lista, pila o cola). La integración de **árboles y grafos es opcional** y se evalúa mediante la práctica guiada de S14; solo se integran cuando aportan valor al caso. No se admite la incorporación artificial de estructuras.
 
 El producto completo vive en [`u3-producto.md`](../proyecto-sello/u3-producto.md).
 
@@ -608,64 +639,85 @@ El producto completo vive en [`u3-producto.md`](../proyecto-sello/u3-producto.md
 
 | Sesión | Qué produjiste en tu proyecto | Dónde queda en el producto |
 |---|---|---|
-| S12 | Elección y justificación de estructuras estáticas, con matrices y arreglos paralelos probados. | Estructuras de datos del producto |
-| S13 | Estructura dinámica lineal (lista, pila o cola) integrada y justificada. | Estructuras de datos del producto |
-| S14 | Práctica guiada de árboles y grafos y decisión de integrarlos o no. | Evidencia de comprensión |
-| S6-S10 | Menú, validaciones, funciones, ordenamiento, búsqueda y persistencia por reemplazo completo. | Flujo principal y archivo |
+| S13 | Brief técnico del equipo (problema real, beneficiarios y alcance) y estructura dinámica lineal integrada y justificada. | Delimitación del problema y estructura dinámica lineal |
+| S14 | Práctica guiada de árboles y grafos y decisión de integrarlos solo si aportan valor. | Evidencia de comprensión |
+| S6-S11, S15 | Arreglos consolidados de U2, menú, validaciones, funciones, búsqueda, ordenamiento, procesamiento, carga inicial y guardado completo; verificación manual y documentación. | Flujo principal, persistencia y verificación |
 
-## 4. Evaluación teórico-práctica (S12-S14)
+## 4. Evaluación teórico-práctica individual de la Unidad III
 
-El docente puede tomarla escrita, oral o mixta, con programas por completar o corregir.
+El docente puede tomarla escrita, oral o mixta, con programas por completar o corregir. Según el sílabo, abarca la **integración de fundamentos de programación** (algoritmos y estructuras de control), **arreglos y estructuras de datos dinámicas lineales y no lineales**, **persistencia básica** y **verificación manual** (casos válidos, inválidos y de borde).
 
-**Tabla 6. Temario de la evaluación teórico-práctica**
+**Tabla 6. Temario de la evaluación teórico-práctica individual**
 
-| Sesión | Tema | Qué puede evaluar el docente |
+| Eje | Temas | Qué puede evaluar el docente |
 |---|---|---|
-| S12 | Estructuras de datos estáticas | Índices, recorridos, capacidad, matrices, elección entre arreglos paralelos y matriz. |
-| S13 | Estructuras dinámicas lineales | Lista enlazada, pila y cola; reglas de entrada y salida; casos de estructura vacía. |
-| S14 | Estructuras dinámicas no lineales | Árbol binario de búsqueda, recorridos, grafo, anchura y profundidad. |
+| Fundamentos y estructuras de control | Algoritmos, condicionales, ciclos, menús y validaciones | Diseño del flujo principal y condiciones de parada |
+| Arreglos y estructuras dinámicas lineales | Arreglos de U2; listas, pilas y colas (S13) | Índices, reglas de entrada y salida, casos de estructura vacía, justificación de uso |
+| Estructuras no lineales | Árboles y grafos: representación y recorridos (S14) | ABB, recorridos, lista de adyacencia, anchura y profundidad; cuándo aportan valor |
+| Persistencia básica y verificación manual | Carga inicial y reemplazo completo del archivo; casos válidos, inválidos y de borde | Conservación del estado, tolerancia a archivo inexistente o líneas dañadas, comprobación en consola |
 
 <!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
 Preguntas de referencia:
 
-1. En `VentasMatriz` (S12), ¿cómo calculas el total de una columna y qué índice recorre cada ciclo?
-2. En `Paralelos` y `MatrizBasica` (S12), ¿en qué caso usarías cada estructura?
-3. En `ListaEnlazada` (S13), dibuja los nodos después de agregar `P02`, `P03` y luego `P01` al inicio.
-4. En `PilaDeshacer` y `ColaTurnos` (S13), ¿qué regla de salida sigue cada una y qué devuelve `poll` con la cola vacía?
-5. En `ArbolBinario` (S14), ¿qué recorrido deja los datos ordenados y por qué?
-6. En `Grafo` (S14), ¿por qué los recorridos necesitan marcar los vértices visitados?
-7. Explica por qué `Catalogo` no imprime nada por pantalla y qué ventaja tiene para las pruebas.
+1. En `ListaEnlazada` (S13), dibuja los nodos después de agregar `P02`, `P03` y luego `P01` al inicio.
+2. En `PilaDeshacer` y `ColaTurnos` (S13), ¿qué regla de salida sigue cada una y qué devuelve `poll` con la cola vacía?
+3. En `ArbolBinario` (S14), ¿qué recorrido deja los datos ordenados y por qué?
+4. En `Grafo` (S14), ¿por qué los recorridos necesitan marcar los vértices visitados?
+5. ¿En qué caso un arreglo de la Unidad II basta y cuándo se justifica una dinámica lineal en el flujo principal?
+6. ¿Cómo compruebas manualmente la carga inicial, el guardado completo y un archivo inexistente?
+7. Explica por qué `Catalogo` no imprime nada por pantalla y qué ventaja tiene para la verificación.
 
-## 5. Sustentación
+## 5. Sustentación: demostración grupal y defensa individual
 
-La sustentación es **individual**.
+La sustentación del Proyecto Integrador Final combina una **demostración grupal** y una **defensa individual** del aporte de cada integrante (20% dentro de la rúbrica de producto, que califica CE023). La ECG Servicio y Misión no se evalúa aquí: se evalúa individualmente en la [S16](S16_Continuacion_Evaluacion.md) con rúbrica específica.
 
-**Tabla 7. Distribución de tiempo por estudiante**
+**Tabla 7. Distribución de tiempo del equipo y de cada estudiante**
 
 | Momento | Tiempo | Propósito |
 |---|---:|---|
-| Presentación técnica | 3 min | Explicar el producto, las decisiones y su evolución. |
-| Demostración | 4 min | Ejecutar en vivo, con un caso de éxito y uno de error. |
-| Preguntas individuales | 3 min | Verificar dominio y autoría. |
+| Demostración grupal | 5 min | Ejecutar el flujo principal en vivo: caso de éxito, entradas inválidas y casos límite. |
+| Defensa individual | 3 min por estudiante | Explicar el aporte propio, decisiones de estructuras y autoría; responder preguntas técnicas. |
 
 **Tabla 8. Entregables obligatorios**
 
 | Entregable | Evidencia mínima | Criterio de aceptación |
 |---|---|---|
-| Producto de unidad | Repositorio con el código y la documentación breve del producto | Coherente con el sílabo y ejecutable por otra persona. |
-| Pruebas | Código de pruebas y su ejecución | Las pruebas pasan y cubren casos válidos, de borde e inválidos. |
-| Sustentación individual | Demostración y defensa | Autoría demostrada con el reloj del sistema y tu usuario visibles en las capturas. |
+| Producto de unidad | Repositorio con el código y la documentación breve del producto | Coherente con el sílabo 2027-1 y ejecutable por otra persona. |
+| Verificación manual | Registro de casos válidos, inválidos y de borde con resultados observados en consola | El flujo responde correctamente sin romperse ante entradas inválidas ni casos límite. |
+| Demostración grupal y defensa individual | Ejecución en vivo y sustentación del aporte de cada integrante | Autoría y dominio técnico demostrados; impacto en el beneficiario explicitado. |
 
 Criterios mínimos de aceptación:
 
 - El producto funciona de principio a fin: menú, validaciones, gestión en memoria, búsqueda, ordenamiento, procesamiento, carga inicial y guardado completo.
-- La demostración incluye entradas inválidas y casos límite.
-- Cada estudiante responde individualmente al menos una pregunta de la tabla del temario.
+- La demostración incluye entradas inválidas y casos límite verificados manualmente.
+- Cada integrante responde individualmente sobre su aporte y al menos una pregunta del temario.
 
-## 6. Rúbrica de evaluación
+## 6. Evaluación y rúbrica
 
-La rúbrica (criterios cita literal del sílabo) vive en [`u3-producto.md`](../proyecto-sello/u3-producto.md); no se duplica aquí.
+| Componente | Momento | Modalidad | Peso |
+|---|---|---|---:|
+| Evaluación de sesiones (ES), Unidad III | S15 y S16 (según programación docente) | Individual | 10% |
+| Evaluación del producto (EP), Unidad III | S15 (y continuación en S16) | Grupal + defensa individual (20% dentro de la rúbrica, CE023) | 25% |
+| ECG: Servicio y Misión | [S16](S16_Continuacion_Evaluacion.md) | Individual, rúbrica específica separada | 10% |
+
+La ECG **no** se vuelve a ponderar dentro de las rúbricas de producto. La rúbrica del producto (criterios 1 a 5, cita literal del sílabo 2027-1) vive en [`u3-producto.md`](../proyecto-sello/u3-producto.md); no se duplica aquí.
 
 ## 7. Observaciones y entrega final
 
 Al terminar tu sustentación, el docente registra observaciones. Antes de la sesión 16 actualiza las evidencias y la entrega final con esas observaciones incorporadas.
+
+## 8. Actividad autónoma
+
+Tiempo: 2 h 30 min fuera del aula (HAA 2.5 h).
+
+Actividad autónoma literal del sílabo: «Comprobación de los conceptos claves de la unidad 3». Revisa el temario de la sección 4 y verifica manualmente en consola los casos válidos, inválidos y de borde de tu producto antes de la [S16](S16_Continuacion_Evaluacion.md).
+
+## Bibliografía
+
+Fuentes del sílabo 2027-1 (sección IX):
+
+- Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill. ISBN 978-607-15-1468-4.
+- De la Cueva Hernández, V. M., González Guerra, L. H., & Salinas Gurrión, E. G. (2024). *Estructuras de datos y algoritmos fundamentales*. Editorial Digital del Tecnológico de Monterrey. ISBN 978-607-501-622-1.
+- Lévano Rodríguez, D., & Cerdán León, F. E. (2025). *Fundamentos de programación con Java*. Universidad Peruana Unión. ISBN 978-612-304-792-4.
+- Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. <https://docs.oracle.com/en/java/javase/21/>
+- PSeInt: <https://pseint.sourceforge.net/>

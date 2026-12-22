@@ -1,4 +1,6 @@
-# S1 - Operaciones con arreglos
+# S9 - Operaciones con arreglos
+
+Semana 9: 02/05/2027 - 08/05/2027 · HAA: 2.5 h
 
 ## 1. Introducción
 
@@ -6,7 +8,7 @@ Tiempo: 20 min.
 
 ### 1.1 Presentación de la sesión
 
-Un sistema que solo registra datos no sirve: hay que poder consultarlos, corregirlos y borrarlos, sin duplicar y sin romper nada cuando el arreglo está vacío o lleno. Hoy construyes las operaciones de gestión de tu inventario, y las pruebas que garantizan que funcionan en los casos difíciles.
+Un sistema que solo registra datos no sirve: hay que poder consultarlos, corregirlos y borrarlos, sin duplicar y sin romper nada cuando el arreglo está vacío o lleno. Hoy construyes las operaciones de gestión de tu inventario y verificas manualmente que funcionan en los casos difíciles.
 
 ### 1.2 Índice
 
@@ -23,17 +25,19 @@ Al concluir la clase, estarás en condiciones de:
 
 ### 1.4 Producto de sesión
 
-Clase `Inventario` con las funciones `buscarPorCodigo`, `registrar`, `actualizarPrecio`, `eliminar` y `buscarPorNombre`, con 18 pruebas en verde, y el programa `TextoProducto`.
+Clase `Inventario` con las funciones `buscarPorCodigo`, `registrar`, `actualizarPrecio`, `eliminar` y `buscarPorNombre`, con 18 verificaciones manuales en consola, y el programa `TextoProducto`.
 
 ### 1.5 Metodología
+
+Se articulan las estrategias del apartado VI del sílabo: **Aprendizaje Basado en Problemas (ABP)**, **Estudios de caso**, **Proyectos**, **Desarrollo incremental y verificación manual**, **Desarrollo guiado por especificaciones** y **Aprendizaje servicio**, con el portafolio orientado a un beneficiario real y una reflexión sobre el impacto y la responsabilidad social.
 
 **Tabla 1. Metodología de la sesión**
 
 | Actividades a Realizar en el Periodo | Orientaciones generales (Orientaciones Metodológicas) | Material de estudio recomendado |
 |---|---|---|
-| Revisión previa individual | Revisar el portafolio de S8 y repasar el registro en arreglos paralelos. | Guías de las sesiones 6 y 8 y esta guía. |
-| Clase presencial | El docente escribe en vivo las pruebas y las funciones; cada estudiante las replica y las adapta a los datos de su proyecto. | Pasos 3.1 a 3.7 de esta guía. |
-| Evaluación formativa | Revisión de las pruebas en verde. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
+| Revisión previa individual | Revisar el portafolio de S8 y repasar la búsqueda y el ordenamiento sobre arreglos. | Guías de las sesiones 7 y 8 y esta guía. |
+| Clase presencial | Bajo **Aprendizaje Basado en Problemas (ABP)** y **Desarrollo incremental y verificación manual**, el docente escribe en vivo las funciones de gestión; cada estudiante las replica y las adapta a los datos de su proyecto. Se aplica **Desarrollo guiado por especificaciones** al definir entradas, salidas y casos límite antes de codificar. | Pasos 3.1 a 3.7 de esta guía. |
+| Evaluación formativa | Revisión de la verificación manual de cada operación y de sus casos límite. La evidencia se completa fuera del aula. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
 
 ### 1.6 Motivación de la sesión
 
@@ -54,19 +58,20 @@ Una tienda registró dos veces el mismo producto: una vez como `P01` y otra como
 - Unidad: U2 - Estructuras repetitivas y operaciones algorítmicas.
 - Producto del curso: Proyecto Integrador Final: solución CLI funcional para un problema real y acotado.
 - Producto de unidad: Portafolio de Soluciones Modulares y Procesamiento Iterativo de Datos.
-- Avance del producto en esta sesión: inventario completo con pruebas de casos límite.
+- Avance del producto en esta sesión: inventario completo con verificación de casos límite.
 
 **Figura 1. Roadmap del producto de la unidad**
 
 ```mermaid
 flowchart TB
-    N6["S6: Repetitivas y arreglos"]
-    N7["S7: Centinelas y menús"]
-    N8["S8: Anidados y recursividad"]
+    N6["S6: Repetitivas definidas"]
+    N7["S7: Repetitivas condicionales y menús"]
+    N8["S8: Ciclos anidados y procesamiento"]
     N9["S9: Operaciones con arreglos"]
-    N10["S10: Refactorización y archivos"]
-    N11["S11: Evaluación U2"]
-    N6 --> N7 --> N8 --> N9 --> N10 --> N11
+    N10["S10: Funciones y procedimientos"]
+    N11["S11: Recursividad"]
+    N12["S12: Evaluación U2"]
+    N6 --> N7 --> N8 --> N9 --> N10 --> N11 --> N12
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
     class N9 today;
 ```
@@ -174,7 +179,7 @@ Gestionar los datos significa poder **registrar**, **consultar**, **actualizar**
 | Actualizar | Buscar la posición y cambiar el valor | `true` o `false` |
 | Eliminar | Buscar, desplazar a la izquierda y reducir la cantidad | La nueva cantidad |
 
-Estas funciones **no usan variables globales**: reciben los arreglos y la cantidad como parámetros y devuelven lo que cambió. Por eso se pueden probar.
+Estas funciones **no usan variables globales**: reciben los arreglos y la cantidad como parámetros y devuelven lo que cambió. Por eso se pueden verificar por separado.
 
 ### 2.4 Control de duplicados y casos límite
 
@@ -269,16 +274,16 @@ public class Inventario {
 
 Tiempo: 2h.
 
-**Actividad:** construcción del inventario del `market`: consulta, actualización, eliminación y control de duplicados, con pruebas (Producto de la sesión en 1.4).
+**Actividad:** construcción del inventario del `market`: consulta, actualización, eliminación y control de duplicados, con verificación manual en consola (Producto de la sesión en 1.4).
 
 **Propósito de la actividad:** integrar las operaciones de gestión sobre arreglos y comprobarlas con conjuntos de datos y casos límite.
 
-**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una prueba. Compila los archivos de cada paso juntos: `javac -d out *.java`.
+**Orientaciones metodológicas:** se avanza por incrementos pequeños: una necesidad, poco código y una verificación manual en consola. Compila los archivos de cada paso juntos: `javac -d out *.java`.
 
 **Actividades para realizar:**
 
 - **3.1** Manipular texto con `String`.
-- **3.2** Escribir las pruebas del inventario.
+- **3.2** Verificar las operaciones del inventario.
 - **3.3** Registrar sin duplicar.
 - **3.4** Consultar por código y por nombre.
 - **3.5** Actualizar y eliminar.
@@ -289,18 +294,50 @@ Tiempo: 2h.
 
 **Necesidad:** que `Arroz`, `arroz ` y `ARROZ` se reconozcan como el mismo nombre. Ejecuta `TextoProducto.java` (2.2) y predice cada línea antes de ver la salida. Escribe dos funciones nuevas: `esVacio(String)` y `contarVocales(String)`.
 
-**Producto del paso:** las funciones nuevas con tres casos de prueba cada una.
+**Producto del paso:** las funciones nuevas con tres casos de verificación cada una.
 
 **Error frecuente:** `texto == "arroz"` da `false` aunque ambos digan lo mismo. Usa `equals` o `equalsIgnoreCase`.
 
-### 3.2 Escribir las pruebas del inventario
+### 3.2 Verificar las operaciones del inventario
 
-**Necesidad:** fijar el comportamiento esperado antes de programarlo. Las pruebas cubren las cuatro operaciones y los casos límite de 2.4.
+**Necesidad:** fijar el comportamiento esperado antes de programarlo. La verificación manual cubre las cuatro operaciones y los casos límite de 2.4, con un auxiliar sencillo en el mismo archivo.
 
 **`InventarioTest.java`**
 
 ```java
+import java.util.Objects;
+
 public class InventarioTest {
+    private static int total = 0;
+    private static int fallidas = 0;
+
+    static void verificar(String caso, Object esperado, Object obtenido) {
+        total++;
+        if (Objects.equals(esperado, obtenido)) {
+            System.out.println("OK    " + caso);
+        } else {
+            fallidas++;
+            System.out.println("FALLA " + caso + " -> esperado " + esperado + " pero fue " + obtenido);
+        }
+    }
+
+    static void verificarDecimal(String caso, double esperado, double obtenido) {
+        total++;
+        if (Math.abs(esperado - obtenido) < 0.005) {
+            System.out.println("OK    " + caso);
+        } else {
+            fallidas++;
+            System.out.println("FALLA " + caso + " -> esperado " + esperado + " pero fue " + obtenido);
+        }
+    }
+
+    static void resumen() {
+        System.out.println((total - fallidas) + " de " + total + " verificaciones correctas");
+        if (fallidas > 0) {
+            System.exit(1);
+        }
+    }
+
     public static void main(String[] args) {
         String[] codigos = new String[3];
         String[] nombres = new String[3];
@@ -310,44 +347,44 @@ public class InventarioTest {
 
         // registrar
         cantidad = Inventario.registrar(codigos, nombres, precios, stocks, cantidad, "p01", "Teclado mecánico", 180.50, 25);
-        Pruebas.verificar("registrar el primero", 1, cantidad);
-        Pruebas.verificar("el código se guarda en mayúsculas", "P01", codigos[0]);
+        verificar("registrar el primero", 1, cantidad);
+        verificar("el código se guarda en mayúsculas", "P01", codigos[0]);
         cantidad = Inventario.registrar(codigos, nombres, precios, stocks, cantidad, "P02", "Mouse óptico", 45.00, 60);
         cantidad = Inventario.registrar(codigos, nombres, precios, stocks, cantidad, "P03", "Cuaderno A4", 8.90, 120);
-        Pruebas.verificar("tres productos registrados", 3, cantidad);
-        Pruebas.verificar("código duplicado se rechaza", -1,
+        verificar("tres productos registrados", 3, cantidad);
+        verificar("código duplicado se rechaza", -1,
                 Inventario.registrar(codigos, nombres, precios, stocks, cantidad, "p01", "Otro", 1, 1));
-        Pruebas.verificar("sin espacio se rechaza", -2,
+        verificar("sin espacio se rechaza", -2,
                 Inventario.registrar(codigos, nombres, precios, stocks, cantidad, "P04", "Otro", 1, 1));
 
         // consultar
-        Pruebas.verificar("buscar p02 sin importar mayúsculas", 1, Inventario.buscarPorCodigo(codigos, cantidad, "p02"));
-        Pruebas.verificar("buscar un código que no existe", -1, Inventario.buscarPorCodigo(codigos, cantidad, "P99"));
+        verificar("buscar p02 sin importar mayúsculas", 1, Inventario.buscarPorCodigo(codigos, cantidad, "p02"));
+        verificar("buscar un código que no existe", -1, Inventario.buscarPorCodigo(codigos, cantidad, "P99"));
         int[] halladas = new int[3];
-        Pruebas.verificar("buscar por parte del nombre", 1, Inventario.buscarPorNombre(nombres, cantidad, "ECLA", halladas));
-        Pruebas.verificar("posición hallada por nombre", 0, halladas[0]);
-        Pruebas.verificar("nombre que no existe", 0, Inventario.buscarPorNombre(nombres, cantidad, "zapato", halladas));
+        verificar("buscar por parte del nombre", 1, Inventario.buscarPorNombre(nombres, cantidad, "ECLA", halladas));
+        verificar("posición hallada por nombre", 0, halladas[0]);
+        verificar("nombre que no existe", 0, Inventario.buscarPorNombre(nombres, cantidad, "zapato", halladas));
 
         // actualizar
-        Pruebas.verificar("actualizar precio existente", true, Inventario.actualizarPrecio(codigos, precios, cantidad, "P02", 50));
-        Pruebas.verificarDecimal("el precio cambió", 50, precios[1]);
-        Pruebas.verificar("actualizar un código que no existe", false, Inventario.actualizarPrecio(codigos, precios, cantidad, "P99", 10));
-        Pruebas.verificar("precio negativo se rechaza", false, Inventario.actualizarPrecio(codigos, precios, cantidad, "P02", -1));
+        verificar("actualizar precio existente", true, Inventario.actualizarPrecio(codigos, precios, cantidad, "P02", 50));
+        verificarDecimal("el precio cambió", 50, precios[1]);
+        verificar("actualizar un código que no existe", false, Inventario.actualizarPrecio(codigos, precios, cantidad, "P99", 10));
+        verificar("precio negativo se rechaza", false, Inventario.actualizarPrecio(codigos, precios, cantidad, "P02", -1));
 
         // eliminar
         cantidad = Inventario.eliminar(codigos, nombres, precios, stocks, cantidad, "P02");
-        Pruebas.verificar("eliminar el del medio", 2, cantidad);
-        Pruebas.verificar("el siguiente ocupa su lugar", "P03", codigos[1]);
-        Pruebas.verificar("la última posición queda vacía", null == codigos[2], true);
-        Pruebas.verificar("eliminar un código que no existe", -1, Inventario.eliminar(codigos, nombres, precios, stocks, cantidad, "P99"));
+        verificar("eliminar el del medio", 2, cantidad);
+        verificar("el siguiente ocupa su lugar", "P03", codigos[1]);
+        verificar("la última posición queda vacía", null == codigos[2], true);
+        verificar("eliminar un código que no existe", -1, Inventario.eliminar(codigos, nombres, precios, stocks, cantidad, "P99"));
 
-        Pruebas.resumen();
+        resumen();
     }
 }
 ```
 
 ```powershell
-javac -d out Pruebas.java Inventario.java InventarioTest.java
+javac -d out Inventario.java InventarioTest.java
 java -cp out InventarioTest
 ```
 
@@ -358,16 +395,16 @@ OK    registrar el primero
 OK    el código se guarda en mayúsculas
 OK    tres productos registrados
    ...
-18 de 18 pruebas correctas
+18 de 18 verificaciones correctas
 ```
 
-**Producto del paso:** las 18 pruebas correctas.
+**Producto del paso:** las 18 verificaciones correctas.
 
 ### 3.3 Registrar sin duplicar
 
 **Necesidad:** que el mismo código no entre dos veces ni se desborde el arreglo. La función `registrar` busca primero y recién después guarda; devuelve valores distintos para cada falla, de modo que el menú pueda mostrar el mensaje correcto.
 
-**Producto del paso:** las pruebas de `registrar` en verde.
+**Producto del paso:** las verificaciones de `registrar` correctas.
 
 **Error frecuente:** registrar sin verificar la capacidad: `ArrayIndexOutOfBoundsException`. La función compara `cantidad` con `codigos.length` antes de guardar. El duplicado se revisa **primero**: si el código ya existe, ese es el aviso más útil aunque además no quede espacio.
 
@@ -450,7 +487,7 @@ Después de eliminar P01 (2 productos)
 
 Agrega a `InventarioTest.java` los casos de esta tabla que todavía no estén (arreglo vacío y eliminar el primero y el último) y comprueba que pasan.
 
-**Producto del paso:** pruebas de al menos tres casos límite nuevos, en verde.
+**Producto del paso:** verificaciones de al menos tres casos límite nuevos, correctas.
 
 **Reto para quien termina antes** (elige uno; no está resuelto en la guía):
 
@@ -460,7 +497,7 @@ Agrega a `InventarioTest.java` los casos de esta tabla que todavía no estén (a
 
 ### 3.7 Documentar y subir el avance
 
-Guarda los archivos en `portafolio/u2/nivel3-avanzado/`, con un `README.md` que explique cómo compilar y ejecutar las pruebas.
+Guarda los archivos en `portafolio/u2/nivel2-intermedio/`, con un `README.md` que explique cómo compilar y verificar cada operación.
 
 ```powershell
 git add .
@@ -471,15 +508,17 @@ git push origin main --tags
 
 **Producto del paso:** portafolio actualizado con la etiqueta `s09`.
 
-**Evidencia de aprendizaje:** funciones del inventario con sus pruebas en verde, incluida la tabla de casos límite, y la demostración del desplazamiento al eliminar.
+**Evidencia de aprendizaje:** funciones del inventario con su verificación en consola, incluida la tabla de casos límite, y la demostración del desplazamiento al eliminar.
 
 ## 4. Crea: actividad autónoma
 
-Tiempo: 3h fuera del aula.
+Tiempo: 2 h 30 min fuera del aula (HAA 2.5 h).
 
 ### 4.1 Actividad
 
-Construye el **inventario de tu proyecto** con sus cuatro operaciones (registrar, consultar, actualizar y eliminar) y control de duplicados, usando funciones que reciban los arreglos como parámetros. Entrega el código, las pruebas con al menos **tres casos límite** por operación y la salida de su ejecución.
+Validar las operaciones con diferentes conjuntos de datos y casos límite.
+
+Toma el **inventario de tu proyecto** con sus cuatro operaciones (registrar, consultar, actualizar y eliminar) y su control de duplicados, usando funciones que reciban los arreglos como parámetros. Verifica cada operación con **diferentes conjuntos de datos** y al menos **tres casos límite** por operación, y entrega el código junto con la salida de consola de cada verificación.
 
 Además, resuelve **dos ejercicios** del banco siguiente.
 
@@ -499,7 +538,7 @@ Tu inventario debe trabajar con **al menos tres datos por registro** del dominio
 
 ### 4.2 Propósito
 
-Demostrar que puedes gestionar los datos de tu proyecto con funciones probadas, incluidos los casos difíciles.
+Demostrar que puedes gestionar los datos de tu proyecto con funciones verificadas, incluidos los casos difíciles.
 
 Esta actividad autónoma se desarrolla sobre el proyecto de fin de ciclo del equipo. El producto de la unidad se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del proyecto.
 
@@ -511,7 +550,7 @@ Entrega un PDF con el siguiente nombre:
 S09_ApellidoNombre.pdf
 ```
 
-Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla.
+Cada captura o salida de consola del informe debe mostrar los casos de entrada y los resultados obtenidos, sin recortar la ejecución.
 
 #### 4.3.1 Estructura del informe
 
@@ -524,7 +563,7 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 **Reflexión técnica breve** (5 a 8 líneas):
 
 ```text
-¿Qué caso límite habías olvidado y qué prueba lo descubrió?
+¿Qué caso límite habías olvidado y con qué conjunto de datos lo descubriste?
 ```
 
 **Anexo: Feedback de la sesión** (última hoja del PDF)
@@ -542,10 +581,9 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 - El archivo respeta el nombre solicitado.
 - El inventario del proyecto tiene las cuatro operaciones como funciones con parámetros y retornos.
 - El registro rechaza duplicados y controla la capacidad.
-- Cada operación tiene pruebas con al menos tres casos límite.
+- Cada operación se verifica con diferentes conjuntos de datos y al menos tres casos límite.
 - Se usan métodos de `String` para comparar sin distinguir mayúsculas.
 - Dos ejercicios del banco están resueltos.
-- Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
 
 ### 4.5 Preguntas de defensa
@@ -564,7 +602,7 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 |---|---:|---|---|---|---|---:|
 | 1. Operaciones de gestión sobre arreglos* | 25 | Registro, consulta, actualización y eliminación funcionan y devuelven valores claros. | Las cuatro operaciones funcionan con un caso sin cubrir. | Alguna operación falla en un caso. | No implementa las operaciones. | |
 | 2. Control de duplicados y capacidad* | 25 | Rechaza duplicados y controla el espacio con códigos de retorno distintos. | Controla uno de los dos de forma completa. | El control falla en algún caso. | No controla duplicados. | |
-| 3. Pruebas y casos límite* | 25 | Pruebas con vacío, lleno, primero, último e inexistente, todas en verde. | Pruebas correctas con casos límite parciales. | Solo pruebas de casos normales. | No hay pruebas. | |
+| 3. Verificación con casos límite* | 25 | Verifica con varios conjuntos de datos: vacío, lleno, primero, último e inexistente. | Verificación correcta con casos límite parciales. | Solo verifica casos normales. | No verifica casos límite. | |
 | 4. Uso de `String` y organización* | 25 | Compara texto correctamente y organiza el código en funciones sin estado global. | Uso correcto con detalles menores. | Compara con `==` o usa estado global. | No usa funciones. | |
 
 \* Agregado manual (el criterio no es cita literal del sílabo).
@@ -575,7 +613,7 @@ Para usar la rúbrica con IA, solicita:
 
 ```text
 Evalúa el PDF usando la rúbrica de la sesión (A=20, B=15, C=10, D=5).
-Justifica cada nivel, verifica reloj y usuario visibles y coherencia con los commits.
+Justifica cada nivel y comprueba la coherencia entre entradas, operaciones y resultados.
 Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomendaciones.
 ```
 
@@ -583,17 +621,20 @@ Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomenda
 
 Tiempo: 5 min.
 
-**Resumen breve:** tu inventario ya registra, consulta, actualiza y elimina, sin duplicar y con pruebas para los casos límite.
+**Resumen breve:** tu inventario ya registra, consulta, actualiza y elimina, sin duplicar y con verificación manual de los casos límite.
 
 **Dinámica participativa:** en una ronda, cada estudiante dice un caso límite que su inventario debe resolver.
 
-**Metacognición:** ¿qué prueba te salvó de un error que no habías previsto?
+**Metacognición:** ¿qué conjunto de datos te ayudó a descubrir un error que no habías previsto?
 
-**Proyección:** en S10 mejorarás la estructura del código, medirás su eficiencia y guardarás los datos en un archivo.
+**Proyección:** en S10 organizarás tus soluciones en funciones y procedimientos cohesivos, medirás la complejidad y guardarás el estado completo en un archivo.
 
 ## Bibliografía
 
 - Joyanes Aguilar, L. (2020). *Fundamentos de programación: algoritmos, estructura de datos y objetos* (5.ª ed.). McGraw-Hill.
+- De la Cueva Hernández, V. M., González Guerra, L. H., & Salinas Gurrión, E. G. (2024). *Estructuras de datos y algoritmos fundamentales*. Editorial Digital del Tecnológico de Monterrey.
+- Lévano Rodríguez, D., & Cerdán León, F. E. (2025). *Fundamentos de programación con Java*. Universidad Peruana Unión.
 - Oracle. (s. f.). *Java Platform, Standard Edition 21 documentation*. https://docs.oracle.com/en/java/javase/21/
-- Condori Coaquira, A. R. (2026). *Java Programming Basics 5: la clase String* [Diapositivas del curso]. Universidad Peruana Unión.
+- Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to Algorithms* (4.ª ed.). The MIT Press.
+- PSeInt: https://pseint.sourceforge.net/
 
